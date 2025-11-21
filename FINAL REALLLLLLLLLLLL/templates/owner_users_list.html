@@ -1,0 +1,429 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern Header */
+  .page-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .page-header-content h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-content p {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  /* Button styling */
+  .btn-custom-primary {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-custom-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+  }
+  
+  /* Users card */
+  .users-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .users-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .users-card .card-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    padding: 1.5rem;
+  }
+  
+  .users-card .card-header h5 {
+    color: white;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  
+  .users-card .card-header i {
+    font-size: 1.5rem;
+  }
+  
+  /* Table styling */
+  .users-card .table {
+    margin: 0;
+  }
+  
+  .users-card thead th {
+    background: rgba(14, 165, 233, 0.05);
+    border-bottom: 3px solid #0ea5e9;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    padding: 1rem 1.5rem;
+  }
+  
+  .users-card tbody td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.05);
+  }
+  
+  .users-card tbody tr {
+    transition: all 0.3s ease;
+  }
+  
+  .users-card tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(255,255,255,1));
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+  }
+  
+  .users-card tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .username-cell {
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #0f172a, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .role-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .role-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  
+  .role-badge.owner {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+  }
+  
+  .role-badge.customer {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+  
+  /* Delete button */
+  .btn-delete-user {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  .btn-delete-user:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+  }
+  
+  .btn-delete-user:active {
+    transform: translateY(0);
+  }
+  
+  .btn-delete-user i {
+    font-size: 0.9rem;
+  }
+  
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .empty-state-card i {
+    font-size: 5rem;
+    color: #d1d5db;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .empty-state-card h5 {
+    color: #1f2937;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-state-card p {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .empty-state-card .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header-wrapper">
+  <div class="page-header-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h3 class="mb-0"><i class="bi bi-people-fill me-2"></i>Danh sách người dùng</h3>
+      <p class="mb-0">Quản lý tài khoản trong hệ thống</p>
+    </div>
+    <a class="btn btn-custom-primary" href="{{ url_for('owner.create_user') }}">
+      <i class="bi bi-person-plus me-1"></i> Tạo tài khoản mới
+    </a>
+  </div>
+</div>
+
+{% if users %}
+  <div class="users-card">
+    <div class="card-header">
+      <h5 class="mb-0"><i class="bi bi-table me-2"></i>Chi tiết người dùng</h5>
+    </div>
+    <div class="card-body" style="padding: 0;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><i class="bi bi-person-badge me-2"></i>Tên người dùng</th>
+            <th><i class="bi bi-shield-check me-2"></i>Vai trò</th>
+            <th style="width: 150px; text-align: center;"><i class="bi bi-gear me-2"></i>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr id="user-row-{{ u.username }}">
+              <td><span class="username-cell">{{ u.username }}</span></td>
+              <td>
+                {% if u.role == 'owner' %}
+                  <span class="role-badge owner">
+                    <i class="bi bi-shield-fill me-1"></i>{{ u.role|title }}
+                  </span>
+                {% else %}
+                  <span class="role-badge customer">
+                    <i class="bi bi-person-fill me-1"></i>{{ u.role|title }}
+                  </span>
+                {% endif %}
+              </td>
+              <td class="text-center">
+                {% if u.username != session.get('user', {}).get('name', '') %}
+                  <button 
+                    class="btn-delete-user" 
+                    data-username="{{ u.username }}"
+                    data-role="{{ u.role }}"
+                    title="Xóa tài khoản">
+                    <i class="bi bi-trash3"></i> Xóa
+                  </button>
+                {% else %}
+                  <span class="text-muted small">
+                    <i class="bi bi-info-circle me-1"></i>Tài khoản của bạn
+                  </span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="empty-state-card">
+    <i class="bi bi-people"></i>
+    <h5>Chưa có người dùng</h5>
+    <p>Tạo tài khoản mới để bắt đầu quản lý.</p>
+    <a href="{{ url_for('owner.create_user') }}" class="btn btn-primary">
+      <i class="bi bi-person-plus me-1"></i> Tạo tài khoản ngay
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const deleteButtons = document.querySelectorAll('.btn-delete-user');
+  
+  deleteButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      const username = this.getAttribute('data-username');
+      const role = this.getAttribute('data-role');
+      
+      // Confirm dialog
+      const confirmMsg = `Bạn có chắc chắn muốn xóa tài khoản "${username}"?\n\n` +
+        `Vai trò: ${role === 'owner' ? 'Quản trị viên' : 'Khách hàng'}\n\n` +
+        `Hành động này không thể hoàn tác!`;
+      
+      if (!confirm(confirmMsg)) {
+        return;
+      }
+      
+      // Double confirm for owner
+      if (role === 'owner') {
+        const doubleConfirm = confirm(`⚠️ CẢNH BÁO ⚠️\n\n` +
+          `Bạn đang cố xóa tài khoản QUẢN TRỊ VIÊN!\n\n` +
+          `Xác nhận lần cuối: Bạn chắc chắn muốn xóa "${username}"?`);
+        if (!doubleConfirm) {
+          return;
+        }
+      }
+      
+      // Disable button during request
+      this.disabled = true;
+      this.innerHTML = '<i class="bi bi-hourglass-split"></i> Đang xóa...';
+      
+      // Send delete request
+      fetch(`{{ url_for('owner.delete_user') }}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `username=${encodeURIComponent(username)}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Remove row with animation
+          const row = document.getElementById(`user-row-${username}`);
+          if (row) {
+            row.style.transition = 'opacity 0.3s, transform 0.3s';
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(-20px)';
+            setTimeout(() => {
+              row.remove();
+              // Check if table is empty
+              const tbody = row.parentElement;
+              if (tbody && tbody.children.length === 0) {
+                location.reload();
+              }
+            }, 300);
+          }
+          
+          // Show success message
+          alert('Xóa tài khoản thành công!');
+        } else {
+          alert('Lỗi: ' + (data.error || 'Không thể xóa tài khoản'));
+          this.disabled = false;
+          this.innerHTML = '<i class="bi bi-trash3"></i> Xóa';
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Lỗi khi xóa tài khoản. Vui lòng thử lại.');
+        this.disabled = false;
+        this.innerHTML = '<i class="bi bi-trash3"></i> Xóa';
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

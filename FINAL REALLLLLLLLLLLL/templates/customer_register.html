@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đăng ký Khách hàng - Untouchable</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%,กำลัง transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
+      animation: particleFloat 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes particleFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+    
+    /* Floating orbs */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+      top: -250px;
+      right: -250px;
+      animation: orbFloat 25s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      50% { transform: translate(-100px, 100px) scale(1.2); opacity: 0.8; }
+    }
+    
+    .register-container {
+      display: flex;
+      width: 100%;
+      max-width: 1200px;
+      min-height: 600px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      position: relative;
+      z-index: 1;
+      animation: containerFadeIn 0.8s ease-out;
+      transform: translateY(0);
+    }
+    
+    @keyframes containerFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .left-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #f093fb 80%, #ec4899 100%);
+      background-size: 300% 300%;
+      animation: panelGradient 12s ease infinite;
+      color: white;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      animation: rotateOrb 20s linear infinite;
+    }
+    
+    @keyframes rotateOrb {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="冤案 http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+      animation: gridMove 20s linear infinite;
+    }
+    
+    @keyframes gridMove {
+      from { transform: translate(0, 0); }
+      to { transform: translate(100px, 100px); }
+    }
+    
+    .brand-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+      animation: fadeInLeft 0.8s ease-out 0.2s both;
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .hero-text {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+      animation: fadeInLeft 0.8s ease-out 0.4s both;
+    }
+    
+    .hero-description {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 40px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      animation: fadeInLeft 0.8s ease-out 0.6s both;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+    
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      font-size: 1.2rem;
+    }
+    
+    .right-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInRight 0.8s ease-out 0.3s both;
+    }
+    
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .right-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+      animation: gradient-float 15s ease-in-out infinite;
+    }
+    
+    @keyframes gradient-float {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.3); }
+    }
+    
+    .right-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -30%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulseGlow 8s ease-in-out infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+    
+    .form-header {
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInDown 0.6s ease-out 0.5s both;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .back-to-login {
+      margin-bottom: 24px;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .back-btn:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateX(-4px);
+    }
+    
+    .form-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+    
+    .form-subtitle {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .form-label {
+      display: block;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .input-wrapper {
+      position: relative;
+    }
+    
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.5);
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 14px 15px 14px 50px;
+      background: rgba(255,255,255,0.1) !important;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: white !important;
+      font-size: 1rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Đảm bảo tất cả input có cùng style, kể cả autofill */
+    .form-control:-webkit-autofill,
+    .form-control:-webkit-autofill:hover,
+    .form-control:-webkit-autofill:focus,
+    .form-control:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 30px rgba(255,255,255,0.1) inset !important;
+      -webkit-text-fill-color: white !important;
+      background-color: rgba(255,255,255,0.1) !important;
+      border: 2px solid rgba(255,255,255,0.1) !important;
+    }
+    
+    .form-control::placeholder {
+      color: rgba(255,255,255,0.4);
+      transition: opacity 0.3s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: #ec4899;
+      background: rgba(255,255,255,0.18) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+      color: white !important;
+    }
+    
+    .form-control:focus::placeholder {
+      opacity: 0.6;
+    }
+    
+    .form-control:focus ~ .input-icon,
+    .input-wrapper:focus-within .input-icon {
+      color: #ec4899;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    /* Đảm bảo autofill khi focus cũng đồng bộ */
+    .form-control:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 30px rgba(255,255,255,0.18) inset !important,
+                          0 8px 25px rgba(236, 72, 153, 0.3);
+      -webkit-text-fill-color: white !important;
+      background-color: rgba(255,255,255,0.18) !important;
+      border-color: #ec4899 !important;
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      transition: all 0.3s;
+    }
+    
+    .password-toggle:hover {
+      color: white;
+    }
+    
+    .form-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+    }
+    
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .remember-me {
+      display: flex;
+      align-items: center;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    
+    .remember-me input {
+      margin-right: 8px;
+    }
+    
+    .forgot-link {
+      color: #ec4899;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    
+    .forgot-link:hover {
+      color: #f472b6;
+      text-decoration: underline;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      z-index: -1;
+    }
+    
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-primary:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+    
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(236, 72, 153, 0.5);
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    }
+    
+    .register-link {
+      text-align: center;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+    
+    .register-link a {
+      color: #ec4899 !important;
+      text-decoration: underline !important;
+      font-weight: 600;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+      position: relative;
+      z-index: 1000 !important;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    
+    .register-link a:hover {
+      color: #f472b6 !important;
+      text-decoration: underline !important;
+      transform: translateY(-2px);
+    }
+    
+    .alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+    
+    .alert-info {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+    }
+    
+    @media (max-width: 992px) {
+      .register-container {
+        flex-direction: column;
+        max-width: 500px;
+      }
+      
+      .left-panel {
+        min-height: 300px;
+        padding: 40px;
+      }
+      
+      .right-panel {
+        padding: 40px;
+      }
+      
+      .hero-text {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="brand-logo">Untouchable</div>
+      <h1 class="hero-text">Chào mừng đến với<br>Untouchable!</h1>
+      <p class="hero-description">
+        Đăng ký ngay để bắt đầu trải nghiệm dịch vụ logistics hàng đầu. 
+        Quản lý đơn hàng, theo dõi lịch giao hàng và tận hưởng dịch vụ tối ưu.
+      </p>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <span>Theo dõi thời gian thực</span>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span>Bảo mật thông tin tuyệt đối</span>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <span>Thông báo nhanh chóng</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="form-header">
+        <h2 class="form-title">Đăng ký</h2>
+        <p class="form-subtitle">Tạo tài khoản để bắt đầu sử dụng dịch vụ</p>
+  </div>
+
+    {% for c,m in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ 'danger' if c=='error' else 'info' }}">{{ m }}</div>
+    {% endfor %}
+
+      <form method="post" id="registerForm">
+        <div class="form-group">
+        <label class="form-label">Tên đăng nhập</label>
+          <div class="input-wrapper">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" 
+                   required value="{{ request.form.get('username','') }}">
+          </div>
+      </div>
+
+        <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock input-icon"></i>
+            <input type="password" name="password" class="form-control" id="pw1" 
+                   placeholder="••••••" required minlength="6">
+          </div>
+          <div class="form-text">Mật khẩu tối thiểu 6 ký tự</div>
+      </div>
+
+        <div class="form-group">
+        <label class="form-label">Nhập lại mật khẩu</label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock-fill input-icon"></i>
+            <input type="password" name="confirm" class="form-control" id="pw2" 
+                   placeholder="••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3">
+          <i class="bi bi-person-plus me-2"></i>Đăng ký
+        </button>
+
+        <div class="register-link">
+          Đã có tài khoản? <a href="{{ url_for('customer.login') }}" id="loginLink" style="color: #ec4899; font-weight: 600; text-decoration: underline; pointer-events: auto !important; cursor: pointer !important; z-index: 1000 !important;">Đăng nhập ngay</a>
+        </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Kiểm tra mật khẩu khớp
+  const pw1 = document.getElementById('pw1');
+  const pw2 = document.getElementById('pw2');
+  const form = document.getElementById('registerForm');
+
+  function checkPw(){
+      if (pw1.value !== pw2.value && pw2.value) {
+        pw2.setCustomValidity('Mật khẩu không khớp');
+        pw2.style.borderColor = '#ef4444';
+      } else {
+        pw2.setCustomValidity('');
+        pw2.style.borderColor = 'rgba(255,255,255,0.1)';
+      }
+    }
+    
+  pw1.addEventListener('input', checkPw);
+  pw2.addEventListener('input', checkPw);
+
+  form.addEventListener('submit', e => {
+      if (pw1.value !== pw2.value) {
+        e.preventDefault();
+        alert('Mật khẩu không khớp!');
+        return false;
+      }
+    });
+    
+    // Ensure login link works properly
+    const loginLink = document.getElementById('loginLink');
+    if (loginLink) {
+      loginLink.addEventListener('click', function(e) {
+        // Prevent any form submission
+      e.preventDefault();
+      e.stopPropagation();
+        // Navigate to login page
+        window.location.href = this.href;
+      });
+    }
+</script>
+</body>
+</html>

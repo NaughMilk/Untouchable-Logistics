@@ -1,0 +1,2085 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  /* Modern Dashboard Styling */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern card animations */
+  .card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  
+  .card:hover::before {
+    opacity: 1;
+  }
+  
+  .card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(13, 110, 253, 0.1);
+  }
+  
+  /* Smooth image loading */
+  img {
+    opacity: 0;
+    animation: fadeInImage 0.5s ease-in-out forwards;
+  }
+  
+  @keyframes fadeInImage {
+    to { opacity: 1; }
+  }
+  
+  /* Modern KPI Cards with Glassmorphism */
+  .kpi-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    border-left: 5px solid;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  
+  .kpi-card:nth-child(1) {
+    border-left-color: #3b82f6;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(255,255,255,0.95));
+  }
+  
+  .kpi-card:nth-child(2) {
+    border-left-color: #f59e0b;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(255,255,255,0.95));
+  }
+  
+  .kpi-card:nth-child(3) {
+    border-left-color: #ef4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(255,255,255,0.95));
+  }
+  
+  
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    right: -100%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(13,110,253,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .kpi-card:hover::before {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { 
+      transform: translate(0, 0) scale(1);
+      opacity: 0.3; 
+    }
+    50% { 
+      transform: translate(-10%, -10%) scale(1.1);
+      opacity: 0.7; 
+    }
+  }
+  
+  .kpi-icon {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.9;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+  }
+  
+  .kpi-card:nth-child(1) .kpi-icon {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .kpi-card:nth-child(2) .kpi-icon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.3));
+  }
+  
+  .kpi-card:nth-child(3) .kpi-icon {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.3));
+  }
+  
+  .kpi-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  
+  .kpi-card:hover .kpi-icon {
+    transform: scale(1.25) rotate(10deg);
+    filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.4));
+  }
+  
+  /* Enhanced card headers */
+  .card-header {
+    border-bottom: 2px solid #e9ecef;
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    position: relative;
+  }
+  
+  .card-header i {
+    font-size: 1.25rem;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Enhanced table styling */
+  .table {
+    font-size: 0.9rem;
+  }
+  
+  .table thead th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #6c757d;
+    border-bottom: 2px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+  }
+  
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  
+  .table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+    transform: scale(1.01);
+  }
+  
+  /* Enhanced badges */
+  .badge {
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+  }
+  
+  .badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .badge.bg-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+  }
+  
+  .badge.bg-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  }
+  
+  .badge.bg-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  }
+  
+  .badge.bg-info {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+  }
+  
+  /* Modern gradient buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  .btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  }
+  
+  .btn-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn-success:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  }
+  
+  .btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.625rem 1.25rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+  
+  /* KPI Values animation */
+  .kpi-value {
+    font-weight: 800;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .kpi-label {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  
+  /* Empty states */
+  .empty-state {
+    padding: 3rem 2rem;
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .empty-state i {
+    font-size: 4rem;
+    color: #dee2e6;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  
+  /* Clickable table rows */
+  .table-row-clickable {
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .table-row-clickable:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+  }
+  
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const rows = document.querySelectorAll('.table-row-clickable');
+  rows.forEach(row => {
+    row.addEventListener('click', function() {
+      window.location.href = "{{ url_for('owner.orders') }}";
+    });
+  });
+});
+</script>
+{% endblock %}
+{% block content %}
+
+<!-- Dashboard Header Section -->
+<div class="dashboard-header-wrapper mb-4">
+  <div class="dashboard-header-card">
+    <div class="dashboard-title-section">
+      <div class="dashboard-icon-wrapper">
+        <i class="bi bi-speedometer2 dashboard-icon"></i>
+      </div>
+      <div class="dashboard-text">
+        <h3 class="dashboard-title mb-0">
+          Dashboard
+        </h3>
+        <p class="dashboard-subtitle mb-0">Tổng quan hệ thống quản trị</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Dashboard Header Styling */
+  .dashboard-header-wrapper {
+    position: relative;
+  }
+  
+  .dashboard-header-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+    padding: 2rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  .dashboard-header-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .dashboard-header-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  
+  .dashboard-title-section {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+    justify-content: flex-start;
+  }
+  
+  .dashboard-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.3);
+    animation: icon-pulse 3s ease-in-out infinite;
+  }
+  
+  @keyframes icon-pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(255, 255, 255, 0.5);
+    }
+  }
+  
+  .dashboard-icon {
+    font-size: 2.5rem;
+    color: white;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: icon-rotate 4s ease-in-out infinite;
+  }
+  
+  @keyframes icon-rotate {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(5deg);
+    }
+    75% {
+      transform: rotate(-5deg);
+    }
+  }
+  
+  .dashboard-text {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    animation: title-slide 0.8s ease-out;
+  }
+  
+  @keyframes title-slide {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .dashboard-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    animation: subtitle-fade 1s ease-out 0.3s both;
+  }
+  
+  @keyframes subtitle-fade {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .dashboard-header-card {
+      padding: 1.5rem;
+    }
+    
+    .dashboard-icon-wrapper {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .dashboard-icon {
+      font-size: 2rem;
+    }
+    
+    .dashboard-title {
+      font-size: 1.8rem;
+    }
+    
+    .dashboard-subtitle {
+      font-size: 0.95rem;
+    }
+    
+    .dashboard-title-section {
+      gap: 1rem;
+    }
+  }
+</style>
+
+<!-- ==== Top KPIs / Quick glance ==== -->
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-4">
+    <div class="card kpi-card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="kpi-label text-uppercase text-secondary small">ĐƠN CHỜ DUYỆT</div>
+          <div class="kpi-value h3 mb-0">
+            {{ (snapshot.get('orders_waiting') or 0) }}
+          </div>
+        </div>
+        <i class="bi bi-clipboard-check kpi-icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-lg-4">
+    <div class="card kpi-card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="kpi-label text-uppercase text-secondary small">ĐƠN HÀNG ĐANG XỬ LÝ</div>
+          <div class="kpi-value h3 mb-0">
+            {{ (snapshot.get('orders_processing') or 0) }}
+          </div>
+        </div>
+        <i class="bi bi-hourglass-split kpi-icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-lg-4">
+    <a href="{{ url_for('owner.stock_alerts') }}" class="text-decoration-none" style="color: inherit;">
+    <div class="card kpi-card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <div class="kpi-label text-uppercase text-secondary small">CẢNH BÁO TỒN KHO</div>
+          <div class="kpi-value h3 mb-0">
+            {% set low = snapshot.get('low_stock_alerts') or 0 %}
+            {% set out = snapshot.get('out_of_stock_alerts') or 0 %}
+            {{ low + out }}
+          </div>
+        </div>
+        <i class="bi bi-exclamation-octagon kpi-icon"></i>
+      </div>
+    </div>
+    </a>
+  </div>
+
+</div>
+
+<!-- ==== Data Visualization Charts ==== -->
+<div class="row g-3 mb-4">
+  <!-- Orders Trend Chart -->
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold">
+          <i class="bi bi-graph-up-arrow me-2"></i>Xu hướng đơn hàng 7 ngày qua
+        </h6>
+        <small class="text-muted">Cập nhật theo thời gian thực</small>
+      </div>
+      <div class="card-body">
+        <canvas id="ordersTrendChart" height="80"></canvas>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Status Distribution Chart -->
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent">
+        <h6 class="mb-0 fw-bold">
+          <i class="bi bi-pie-chart me-2"></i>Phân bố trạng thái đơn hàng
+        </h6>
+      </div>
+      <div class="card-body">
+        <canvas id="statusDistributionChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==== Quick actions ==== -->
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-primary" href="{{ url_for('owner.orders') }}">
+    <i class="bi bi-receipt-cutoff me-1"></i> Duyệt đơn
+  </a>
+
+  <!-- Nút Xuất báo cáo -->
+  <a class="btn btn-success" href="{{ url_for('owner_report') }}" target="_blank">
+    <i class="bi bi-file-earmark-text me-1"></i> Xuất báo cáo
+  </a>
+
+  <a class="btn btn-info text-white" href="{{ url_for('process', pid='P2') }}" style="background: linear-gradient(135deg, #17a2b8, #138496); border: none;">
+    <i class="bi bi-graph-up me-1"></i>Dự báo nhu cầu
+  </a>
+  <a class="btn btn-warning text-white" href="{{ url_for('process', pid='P4') }}" style="background: linear-gradient(135deg, #ffc107, #e0a800); border: none;">
+    <i class="bi bi-box-seam me-1"></i>Kế hoạch nhập
+  </a>
+  <a class="btn text-white" href="{{ url_for('process', pid='P6') }}" style="background: linear-gradient(135deg, #8338ec, #6a2bb8); border: none;">
+    <i class="bi bi-calendar-check me-1"></i>Lập lịch ưu tiên
+  </a>
+  
+</div>
+
+<style>
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Dropdown chi tiết đơn hàng */
+  .order-details-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .order-details-btn {
+    background: none;
+    border: none;
+    color: #0ea5e9;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+  
+  .order-details-btn:hover {
+    background-color: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+  }
+  
+  .order-details-content {
+    display: none;
+    position: fixed;
+    background: white;
+    min-width: 380px;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    z-index: 9999;
+    padding: 1.25rem;
+    animation: slideDown 0.3s ease;
+    border: 1px solid #e2e8f0;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .order-details-dropdown:hover .order-details-content {
+    display: block;
+  }
+  
+  .order-details-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    margin: 0 -1.25rem 0 -1.25rem;
+    border-radius: 12px 12px 0 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  
+  .order-details-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .order-details-item:last-of-type {
+    border-bottom: none;
+  }
+  
+  .order-details-items-wrapper {
+    margin-bottom: 1rem;
+  }
+  
+  .order-details-item-name {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+  }
+  
+  .order-details-item-sku {
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+  
+  .order-details-item-qty {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .order-details-footer {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-radius: 8px;
+    border: 2px solid #22c55e;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #16a34a;
+    text-align: center;
+  }
+  
+  /* Modern P2, P4, P6 Cards Styling */
+  .soft-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: none;
+  }
+  
+  .soft-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+  
+  .soft-card:hover::before {
+    opacity: 1;
+  }
+  
+  .soft-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* P2 Card - Blue gradient */
+  .col:nth-child(1) .soft-card {
+    border-top: 4px solid #0ea5e9;
+  }
+  
+  .col:nth-child(1) .soft-card::before {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.3), rgba(191, 219, 254, 0.3));
+  }
+  
+  .col:nth-child(1) .card-header {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    color: #0369a1;
+    border-bottom: 3px solid #0ea5e9;
+  }
+  
+  .col:nth-child(1) .card-header i {
+    color: #0369a1;
+    font-size: 1.5rem;
+  }
+  
+  .col:nth-child(1) .btn-outline-secondary {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  }
+  
+  .col:nth-child(1) .btn-outline-secondary:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+  }
+  
+  .col:nth-child(1) .bg-light {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.4), rgba(186, 230, 253, 0.3)) !important;
+    border-left: 3px solid #0ea5e9;
+  }
+  
+  /* P4 Card - Amber gradient */
+  .col:nth-child(2) .soft-card {
+    border-top: 4px solid #f59e0b;
+  }
+  
+  .col:nth-child(2) .soft-card::before {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.3), rgba(253, 230, 138, 0.3));
+  }
+  
+  .col:nth-child(2) .card-header {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    border-bottom: 3px solid #f59e0b;
+  }
+  
+  .col:nth-child(2) .card-header i {
+    color: #92400e;
+    font-size: 1.5rem;
+  }
+  
+  .col:nth-child(2) .btn-outline-secondary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: none;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+  
+  .col:nth-child(2) .btn-outline-secondary:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+  }
+  
+  .col:nth-child(2) .bg-light {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 0.4), rgba(253, 230, 138, 0.3)) !important;
+    border-left: 3px solid #f59e0b;
+  }
+  
+  /* P6 Card - Purple gradient */
+  .col:nth-child(3) .soft-card {
+    border-top: 4px solid #a855f7;
+  }
+  
+  .col:nth-child(3) .soft-card::before {
+    background: linear-gradient(135deg, rgba(250, 232, 255, 0.3), rgba(243, 232, 255, 0.3));
+  }
+  
+  .col:nth-child(3) .card-header {
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+    color: #6b21a8;
+    border-bottom: 3px solid #a855f7;
+  }
+  
+  .col:nth-child(3) .card-header i {
+    color: #6b21a8;
+    font-size: 1.5rem;
+  }
+  
+  .col:nth-child(3) .btn-outline-secondary {
+    background: linear-gradient(135deg, #a855f7, #9333ea);
+    border: none;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+  }
+  
+  .col:nth-child(3) .btn-outline-secondary:hover {
+    background: linear-gradient(135deg, #9333ea, #7c3aed);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+  }
+  
+  .col:nth-child(3) .bg-light {
+    background: linear-gradient(135deg, rgba(250, 232, 255, 0.4), rgba(243, 232, 255, 0.3)) !important;
+    border-left: 3px solid #a855f7;
+  }
+  
+  /* Improve card content styling */
+  .card-header {
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.3px;
+  }
+  
+  .card-body .text-success {
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .card-body .text-muted {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  .card-body ul {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+  }
+  
+  .card-body ul li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  
+  .card-body ul li b {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  /* Icon animations */
+  .soft-card:hover .card-header i {
+    transform: scale(1.2) rotate(5deg);
+    transition: all 0.3s ease;
+  }
+  
+  /* Icon boxes styling */
+  .header-icon-box, .btn-icon-box {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+  }
+  
+  .header-icon-box i, .btn-icon-box i {
+    font-size: 1.2rem;
+    line-height: 1;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+    width: auto;
+    height: auto;
+    vertical-align: middle;
+    text-align: center;
+  }
+  
+  /* Force icon to center */
+  .header-icon-box, .btn-icon-box {
+    text-align: center;
+  }
+  
+  /* Blue theme icon boxes */
+  .col-12.col-lg-6:nth-child(1) .header-icon-box {
+    background: rgba(14, 165, 233, 0.15);
+    border: 2px solid rgba(14, 165, 233, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .header-icon-box i {
+    color: #0ea5e9;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-icon-box {
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-icon-box i {
+    color: #0ea5e9;
+  }
+  
+  /* Purple theme icon boxes */
+  .col-12.col-lg-6:nth-child(2) .header-icon-box {
+    background: rgba(168, 85, 247, 0.15);
+    border: 2px solid rgba(168, 85, 247, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .header-icon-box i {
+    color: #a855f7;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-icon-box {
+    background: rgba(168, 85, 247, 0.1);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-icon-box i {
+    color: #a855f7;
+  }
+  
+  /* Hover effects */
+  .col-12.col-lg-6:nth-child(1) .header-icon-box:hover {
+    background: rgba(14, 165, 233, 0.25);
+    transform: scale(1.1) rotate(5deg);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .header-icon-box:hover {
+    background: rgba(168, 85, 247, 0.25);
+    transform: scale(1.1) rotate(-5deg);
+  }
+  
+  /* Main Panel Cards Styling - Đơn hàng chờ duyệt & Lịch giao */
+  
+  /* Scrollbar cho 2 panel chính */
+  .main-panel-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 126, 234, 0.5) rgba(0, 0, 0, 0.1);
+  }
+  
+  .main-panel-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .main-panel-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+  }
+  
+  .main-panel-scroll::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+  
+  .main-panel-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.7);
+  }
+  
+  /* Blue theme scrollbar cho card Đơn hàng chờ duyệt */
+  .col-12.col-lg-6:nth-child(1) .main-panel-scroll::-webkit-scrollbar-thumb {
+    background: rgba(14, 165, 233, 0.5);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .main-panel-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(14, 165, 233, 0.7);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .main-panel-scroll {
+    scrollbar-color: rgba(14, 165, 233, 0.5) rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Purple theme scrollbar cho card Lịch giao */
+  .col-12.col-lg-6:nth-child(2) .main-panel-scroll::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.5);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .main-panel-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.7);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .main-panel-scroll {
+    scrollbar-color: rgba(168, 85, 247, 0.5) rgba(0, 0, 0, 0.1);
+  }
+  
+  
+  /* Đơn hàng chờ duyệt - Blue theme */
+  .col-12.col-lg-6:nth-child(1) .card {
+    border-top: 4px solid #0ea5e9;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.1), rgba(191, 219, 254, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .card:hover::before {
+    opacity: 1;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .card-header {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    border-bottom: 3px solid #0ea5e9;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .card-header {
+    color: #0369a1;
+    font-weight: 700;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-outline-primary {
+    border: 2px solid #0ea5e9;
+    color: #0ea5e9;
+    font-weight: 600;
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-outline-primary:hover {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border-color: #0ea5e9;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-outline-primary:hover .btn-icon-box {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .col-12.col-lg-6:nth-child(1) .btn-outline-primary:hover .btn-icon-box i {
+    color: white;
+  }
+  
+  /* Lịch giao - Purple theme */
+  .col-12.col-lg-6:nth-child(2) .card {
+    border-top: 4px solid #a855f7;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(250, 232, 255, 0.1), rgba(243, 232, 255, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .card:hover::before {
+    opacity: 1;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .card-header {
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+    border-bottom: 3px solid #a855f7;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .card-header {
+    color: #6b21a8;
+    font-weight: 700;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-outline-primary {
+    border: 2px solid #a855f7;
+    color: #a855f7;
+    font-weight: 600;
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-outline-primary:hover {
+    background: linear-gradient(135deg, #a855f7, #9333ea);
+    border-color: #a855f7;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-outline-primary:hover .btn-icon-box {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .col-12.col-lg-6:nth-child(2) .btn-outline-primary:hover .btn-icon-box i {
+    color: white;
+  }
+  
+  /* Table hover effects */
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  
+  .table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02);
+    transform: scale(1.01);
+  }
+  
+  /* Badge improvements */
+  .badge.bg-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  }
+  
+  .badge.bg-success {
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+  }
+  
+  .badge.bg-danger {
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  }
+  
+  .badge.bg-info {
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+  }
+  
+  /* Empty state improvements */
+  .empty-state {
+    padding: 3rem 2rem;
+    border: 2px dashed #e2e8f0;
+    border-radius: 12px;
+    margin: 1rem 0;
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .empty-state i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Date column styling */
+  .text-primary.fw-bold {
+    color: #0ea5e9 !important;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  
+  /* Fix date column trong Lịch giao table */
+  .table tbody td:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+  }
+  
+  /* Đảm bảo table columns không bị wrap */
+  .main-panel-scroll table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  
+  .main-panel-scroll table td,
+  .main-panel-scroll table th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+  }
+  
+  /* Cột ngày đặc biệt - không wrap */
+  .main-panel-scroll table td:first-child {
+    white-space: nowrap;
+    min-width: 120px;
+  }
+  
+  /* Customer badge styling */
+  .badge.bg-light {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0) !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+  }
+  
+  /* Order total styling */
+  .fw-bold.text-primary {
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Code styling */
+  code.text-muted {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+  
+</style>
+
+<!-- ==== Main grids ==== -->
+<div class="row g-3">
+  <!-- Panel: Đơn cần duyệt -->
+  <div class="col-12 col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <div class="fw-semibold d-flex align-items-center">
+          <div class="header-icon-box me-3">
+            <i class="bi bi-inboxes"></i>
+          </div>
+          Đơn hàng chờ duyệt
+        </div>
+        <a class="btn btn-sm btn-outline-primary d-flex align-items-center" href="{{ url_for('owner.orders') }}">
+          <div class="btn-icon-box me-2">
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+          Xem tất cả
+        </a>
+      </div>
+      <div class="card-body">
+        {% set waiting = snapshot.get('orders_waiting_list') or [] %}
+        {% if waiting %}
+          <div class="table-responsive main-panel-scroll">
+            <table class="table table-sm align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Khách</th>
+                  <th>Tổng</th>
+                  <th>Thời gian</th>
+                  <th class="text-center">Chi tiết</th>
+                  <th class="text-center">TT</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for o in waiting[:8] %}
+                <tr class="table-row-clickable">
+                  <td class="text-muted fw-semibold">{{ o.id }}</td>
+                  <td><span class="badge bg-light text-dark">{{ o.customer }}</span></td>
+                  <td class="fw-bold text-primary">{{ "{:,}".format(o.total or 0) }} đ</td>
+                  <td class="text-muted small">{{ o.created_at.split('T')[0] if o.created_at else '' }}</td>
+                  <td class="text-center">
+                    <div class="order-details-dropdown" data-order-id="{{ o.id }}">
+                      <button class="order-details-btn">
+                        <i class="bi bi-chevron-down"></i>
+                      </button>
+                      <div class="order-details-content">
+                        <div class="order-details-header">
+                          <i class="bi bi-box-seam me-2"></i>Chi tiết đơn hàng #{{ o.id }}
+                        </div>
+                        {% if o.get('lines') %}
+                        <div class="order-details-items-wrapper">
+                          {% for line in o.lines %}
+                          {% set product_name = (sku_lookup.get(line.sku, {})).get('name', line.sku) %}
+                          <div class="order-details-item">
+                            <div>
+                              <div class="order-details-item-name">{{ product_name }}</div>
+                              <div class="order-details-item-sku">SKU: {{ line.sku }} | Qty: {{ line.qty }} × {{ "{:,}".format(line.price) }}₫</div>
+                            </div>
+                            <div class="order-details-item-qty">{{ "{:,}".format(line.qty * line.price) }}₫</div>
+                          </div>
+                          {% endfor %}
+                        </div>
+                        <div class="order-details-footer">
+                          Tổng: {{ "{:,}".format(o.total) }}₫
+                        </div>
+                        {% else %}
+                          <div class="text-muted">Không có chi tiết</div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>NEW</span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state text-center">
+            <i class="bi bi-inbox d-block mb-3"></i>
+            <h6 class="text-muted">Không có đơn chờ duyệt</h6>
+            <p class="text-muted small mb-0">Tất cả đơn hàng đã được xử lý.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel: Lịch giao (từ P6) -->
+  <div class="col-12 col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <div class="fw-semibold d-flex align-items-center">
+          <div class="header-icon-box me-3">
+            <i class="bi bi-truck-front"></i>
+          </div>
+          Lịch giao
+        </div>
+        <a class="btn btn-sm btn-outline-primary d-flex align-items-center" href="{{ url_for('owner.schedule') }}">
+          <div class="btn-icon-box me-2">
+            <i class="bi bi-arrow-right-circle"></i>
+          </div>
+          Xem tất cả
+        </a>
+      </div>
+      <div class="card-body">
+        {% set schedule = snapshot.schedule.delivery_schedule or [] %}
+        {% if schedule %}
+          <div class="table-responsive main-panel-scroll">
+            <table class="table table-sm align-middle" style="table-layout: fixed;">
+              <thead class="table-light" style="position: sticky; top: 0; z-index: 10;">
+                <tr>
+                  <th width="18%" style="min-width: 120px;">Ngày</th>
+                  <th width="20%" style="min-width: 100px;">Khách</th>
+                  <th width="18%" style="min-width: 100px;">Đơn #</th>
+                  <th style="min-width: 180px;">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in schedule %}
+                <tr>
+                  <td class="text-primary fw-bold" style="white-space: nowrap; font-size: 0.9rem;">
+                    {% if s.get('ship_date') %}
+                      {{ s.get('ship_date', 'N/A') }}
+                    {% else %}
+                      <span class="text-muted">—</span>
+                    {% endif %}
+                  </td>
+                  <td>{{ s.get('customer', 'N/A') }}</td>
+                  <td><code class="text-muted">{{ s.get('order_id', 'N/A') }}</code></td>
+                  <td>
+                    {% if s.get('rejected') or s.get('status') == 'rejected' %}
+                      <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>KHÔNG ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>
+                    {% elif s.get('order_status') == 'Đủ khả năng đáp ứng' or s.get('order_status') == 'CONFIRMED' or s.get('status_approved') %}
+                      <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>
+                    {% elif s.get('status_pending') or s.get('status_processing') %}
+                      <span class="badge bg-info"><i class="bi bi-gear me-1"></i>Đang xử lý</span>
+                    {% elif s.get('late') %}
+                      <span class="badge bg-danger"><i class="bi bi-clock-history me-1"></i>TRỄ</span>
+                    {% elif not s.get('stock_ok', True) %}
+                      <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Đang chờ nguồn cung</span>
+                    {% else %}
+                      <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Đang vận chuyển</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state text-center">
+            <i class="bi bi-calendar2-x d-block mb-3" style="font-size: 3rem; color: #ccc;"></i>
+            <h6 class="text-muted">Chưa có lịch giao</h6>
+            <p class="text-muted small mb-2">Chạy tiến trình P6 để tạo lịch giao hàng.</p>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('process', pid='P6') }}">
+              <i class="bi bi-calendar-check me-1"></i> Chạy P6
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+ <!-- Panel: Tóm tắt dữ liệu DSS (P2, P4, P6) -->
+<style>
+  /* Scrollbar styling cho các card DSS */
+  .dss-card-content {
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 126, 234, 0.5) rgba(0, 0, 0, 0.1);
+  }
+  
+  .dss-card-content::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .dss-card-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+  }
+  
+  .dss-card-content::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+  
+  .dss-card-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.7);
+  }
+  
+</style>
+<div class="row row-cols-1 row-cols-md-3 g-3 align-items-stretch">
+  <!-- P2: Dự báo -->
+  <div class="col">
+    <div class="card h-100 soft-card">
+      <div class="card-header bg-transparent">
+        <i class="bi bi-graph-up-arrow me-2"></i>Dự báo nhu cầu
+      </div>
+      <div class="card-body d-flex flex-column">
+        <div class="p-3 bg-light rounded mb-3 flex-grow-1 dss-card-content">
+          {% if snapshot.forecast and snapshot.forecast|length > 0 %}
+            <p class="text-success mb-2 fw-bold">📊 Đã có dữ liệu dự báo</p>
+            {% if snapshot.p2_last_run %}
+              <p class="small text-muted mb-2">
+                <i class="bi bi-clock me-1"></i>
+                Chạy lần cuối: {{ snapshot.p2_last_run.ts[:16] if snapshot.p2_last_run.ts else '—' }}
+              </p>
+            {% endif %}
+            <div class="small">
+              {% for sku, forecast_info in snapshot.forecast.items() %}
+                {% if forecast_info is mapping %}
+                  <div class="mb-2 p-2 bg-white rounded border">
+                    <div class="fw-bold text-primary mb-1">
+                      <i class="bi bi-upc-scan me-1"></i>{{ sku }}
+                      {% if sku_lookup %}
+                        <span class="text-muted small">({{ sku_lookup.get(sku, {}).get('name', '') }})</span>
+                      {% endif %}
+                    </div>
+                    <div class="small">
+                      <div><i class="bi bi-arrow-up-circle me-1"></i>TB/ngày: <strong>{{ forecast_info.avg_per_day|round(2) if forecast_info.avg_per_day else '—' }}</strong></div>
+                      {% if forecast_info.demand_next %}
+                        <div><i class="bi bi-graph-up me-1"></i>Nhu cầu dự kiến: <strong>{{ forecast_info.demand_next }}</strong></div>
+                      {% endif %}
+                      {% if forecast_info.horizon_days %}
+                        <div><i class="bi bi-calendar-range me-1"></i>Tầm nhìn: <strong>{{ forecast_info.horizon_days }}</strong> ngày</div>
+                      {% endif %}
+                      {% if forecast_info.method %}
+                        <div><i class="bi bi-calculator me-1"></i>Phương pháp: <strong>{{ forecast_info.method }}</strong></div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">⚠️ Chưa có dữ liệu dự báo</p>
+            <p class="small text-muted mt-1">Chạy tiến trình "Dự báo nhu cầu" để tạo dự báo nhu cầu</p>
+          {% endif %}
+        </div>
+        <a class="btn btn-outline-secondary btn-sm mt-auto" href="{{ url_for('process', pid='P2') }}">Chạy tiến trình</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- P4: Kế hoạch nhập -->
+  <div class="col">
+    <div class="card h-100 soft-card">
+      <div class="card-header bg-transparent">
+        <i class="bi bi-box-seam me-2"></i>Kế hoạch nhập
+      </div>
+      <div class="card-body d-flex flex-column">
+        <div class="small bg-light p-3 rounded mb-3 flex-grow-1 dss-card-content">
+          {% if snapshot.plan_rows and snapshot.plan_rows|length > 0 %}
+            <p class="text-success mb-2 fw-bold">📦 Đã có kế hoạch nhập</p>
+            {% if snapshot.p4_last_run %}
+              <p class="small text-muted mb-2">
+                <i class="bi bi-clock me-1"></i>
+                Chạy lần cuối: {{ snapshot.p4_last_run.ts[:16] if snapshot.p4_last_run.ts else '—' }}
+              </p>
+            {% endif %}
+            <div class="small">
+              {% set displayed_count = 0 %}
+              {% for plan_row in snapshot.plan_rows %}
+                {% if displayed_count < 5 %}
+                  {% set displayed_count = displayed_count + 1 %}
+                  <div class="mb-2 p-2 bg-white rounded border">
+                    <div class="fw-bold text-primary mb-1">
+                      <i class="bi bi-upc-scan me-1"></i>{{ plan_row.sku }}
+                      {% if sku_lookup %}
+                        <span class="text-muted small">({{ sku_lookup.get(plan_row.sku, {}).get('name', '') }})</span>
+                      {% endif %}
+                    </div>
+                    <div class="small">
+                      {% if plan_row.date %}
+                        <div><i class="bi bi-calendar-event me-1"></i>Ngày: <strong>{{ plan_row.date }}</strong></div>
+                      {% endif %}
+                      {% if plan_row.qty %}
+                        <div><i class="bi bi-box-arrow-in-down me-1"></i>Số lượng đề xuất: <strong class="text-success">{{ plan_row.qty }}</strong></div>
+                      {% endif %}
+                      {% if plan_row.order_up_to %}
+                        <div><i class="bi bi-arrow-up-circle me-1"></i>Đặt tới mức: <strong>{{ plan_row.order_up_to }}</strong></div>
+                      {% endif %}
+                      {% if plan_row.rop %}
+                        <div><i class="bi bi-exclamation-triangle me-1"></i>Điểm đặt lại (ROP): <strong class="text-warning">{{ plan_row.rop }}</strong></div>
+                      {% endif %}
+                      {% if plan_row.safety_stock %}
+                        <div><i class="bi bi-shield-check me-1"></i>Tồn an toàn: <strong>{{ plan_row.safety_stock }}</strong></div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+              {% if snapshot.plan_rows|length > 5 %}
+                <div class="text-muted small mt-2">
+                  <i class="bi bi-three-dots"></i> và {{ snapshot.plan_rows|length - 5 }} mục khác...
+                </div>
+              {% endif %}
+            </div>
+          {% elif snapshot.plan_by_sku and snapshot.plan_by_sku|length > 0 %}
+            <p class="text-success mb-2 fw-bold">📦 Đã có kế hoạch nhập</p>
+            <div class="small">
+              {% set displayed_count = 0 %}
+              {% for sku, plan_info in snapshot.plan_by_sku.items() %}
+                {% if displayed_count < 5 %}
+                  {% set displayed_count = displayed_count + 1 %}
+                  <div class="mb-2 p-2 bg-white rounded border">
+                    <div class="fw-bold text-primary mb-1">
+                      <i class="bi bi-upc-scan me-1"></i>{{ sku }}
+                      {% if sku_lookup %}
+                        <span class="text-muted small">({{ sku_lookup.get(sku, {}).get('name', '') }})</span>
+                      {% endif %}
+                    </div>
+                    <div class="small">
+                      {% if plan_info.qty_suggest %}
+                        <div><i class="bi bi-box-arrow-in-down me-1"></i>Số lượng đề xuất: <strong class="text-success">{{ plan_info.qty_suggest }}</strong></div>
+                      {% endif %}
+                      {% if plan_info.order_up_to %}
+                        <div><i class="bi bi-arrow-up-circle me-1"></i>Đặt tới mức: <strong>{{ plan_info.order_up_to }}</strong></div>
+                      {% endif %}
+                      {% if plan_info.rop %}
+                        <div><i class="bi bi-exclamation-triangle me-1"></i>Điểm đặt lại (ROP): <strong class="text-warning">{{ plan_info.rop }}</strong></div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+              {% if snapshot.plan_by_sku|length > 5 %}
+                <div class="text-muted small mt-2">
+                  <i class="bi bi-three-dots"></i> và {{ snapshot.plan_by_sku|length - 5 }} mục khác...
+                </div>
+              {% endif %}
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">⚠️ Chưa có kế hoạch nhập</p>
+            <p class="small text-muted mt-1">Chạy tiến trình "Kế hoạch nhập" để tạo kế hoạch nhập hàng</p>
+          {% endif %}
+        </div>
+        <a class="btn btn-outline-secondary btn-sm mt-auto" href="{{ url_for('process', pid='P4') }}">Chạy tiến trình</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- P6: Lịch giao -->
+  <div class="col">
+    <div class="card h-100 soft-card">
+      <div class="card-header bg-transparent">
+        <i class="bi bi-truck me-2"></i>Lịch giao
+      </div>
+      <div class="card-body d-flex flex-column">
+        <div class="small bg-light p-3 rounded mb-3 flex-grow-1 dss-card-content">
+          {% if snapshot.schedule.delivery_schedule %}
+            <p class="text-success mb-1">🚚 Có {{ snapshot.schedule.delivery_schedule|length }} đơn giao</p>
+            <ul class="mb-0">
+              {% for sch in snapshot.schedule.delivery_schedule %}
+                <li>Đơn <b>{{ sch.order_id }}</b> – Giao ngày {{ sch.ship_date }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-muted mb-0">⚠️ Chưa có lịch giao</p>
+          {% endif %}
+        </div>
+        <a class="btn btn-outline-secondary btn-sm mt-auto" href="{{ url_for('process', pid='P6') }}">Chạy tiến trình</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart Data from Backend -->
+<script type="application/json" id="chartData">
+{{ {
+  "statuses": snapshot.get("orders_by_status", {}),
+  "trend": snapshot.get("orders_trend", {}),
+}|tojson }}
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // ==========================================
+    // Data Visualization - Charts
+    // ==========================================
+    
+    // Get chart data from JSON
+    const chartDataEl = document.getElementById('chartData');
+    const chartData = chartDataEl ? JSON.parse(chartDataEl.textContent) : {};
+    const trendData = chartData.trend || {};
+    const statusData = chartData.statuses || {};
+    
+    // Orders Trend Chart (Line Chart)
+    const ordersTrendCtx = document.getElementById('ordersTrendChart');
+    if (ordersTrendCtx) {
+      const fallbackLabels = [];
+      const today = new Date();
+      for (let i = 6; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        fallbackLabels.push(date.toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' }));
+      }
+      const labels = (trendData.labels && trendData.labels.length ? trendData.labels : fallbackLabels);
+      const ordersData = (trendData.totals && trendData.totals.some(val => val !== null) ? trendData.totals : [12, 19, 15, 25, 22, 30, 28]);
+      const confirmedData = (trendData.confirmed && trendData.confirmed.some(val => val !== null) ? trendData.confirmed : [8, 12, 10, 18, 16, 22, 20]);
+      
+      new Chart(ordersTrendCtx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Tổng đơn hàng',
+              data: ordersData,
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#3b82f6',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2
+            },
+            {
+              label: 'Đã xác nhận',
+              data: confirmedData,
+              borderColor: '#22c55e',
+              backgroundColor: 'rgba(34, 197, 94, 0.1)',
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#22c55e',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              labels: {
+                usePointStyle: true,
+                padding: 15,
+                font: {
+                  size: 12,
+                  weight: '600'
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              padding: 12,
+              titleFont: {
+                size: 14,
+                weight: 'bold'
+              },
+              bodyFont: {
+                size: 13
+              },
+              borderColor: 'rgba(255, 255, 255, 0.1)',
+              borderWidth: 1,
+              displayColors: true,
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': ' + context.parsed.y + ' đơn';
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 5,
+                font: {
+                  size: 11
+                }
+              },
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            },
+            x: {
+              ticks: {
+                font: {
+                  size: 11
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          },
+          interaction: {
+            intersect: false,
+            mode: 'index'
+          },
+          animation: {
+            duration: 1000,
+            easing: 'easeInOutQuart'
+          }
+        }
+      });
+    }
+    
+    // Status Distribution Chart (Doughnut Chart)
+    const statusDistCtx = document.getElementById('statusDistributionChart');
+    if (statusDistCtx) {
+      // Lấy dữ liệu từ chartData
+      const waiting = statusData.waiting || 0;
+      const processing = statusData.processing || 0;
+      const confirmed = statusData.confirmed || 0;
+      const rejected = statusData.rejected || 0;
+      
+      // Chỉ hiển thị các trạng thái có dữ liệu
+      const labels = [];
+      const data = [];
+      const backgroundColors = [];
+      const borderColors = [];
+      
+      if (waiting > 0) {
+        labels.push('Chờ duyệt');
+        data.push(waiting);
+        backgroundColors.push('rgba(250, 204, 21, 0.8)');
+        borderColors.push('#facc15');
+      }
+      
+      if (processing > 0) {
+        labels.push('Đang xử lý');
+        data.push(processing);
+        backgroundColors.push('rgba(59, 130, 246, 0.8)');
+        borderColors.push('#3b82f6');
+      }
+      
+      if (confirmed > 0) {
+        labels.push('Đã xác nhận');
+        data.push(confirmed);
+        backgroundColors.push('rgba(34, 197, 94, 0.8)');
+        borderColors.push('#22c55e');
+      }
+      
+      if (rejected > 0) {
+        labels.push('Từ chối');
+        data.push(rejected);
+        backgroundColors.push('rgba(239, 68, 68, 0.8)');
+        borderColors.push('#ef4444');
+      }
+      
+      // Nếu không có dữ liệu, hiển thị thông báo
+      if (data.length === 0) {
+        labels.push('Chưa có dữ liệu');
+        data.push(1);
+        backgroundColors.push('rgba(156, 163, 175, 0.5)');
+        borderColors.push('#9ca3af');
+      }
+      
+      new Chart(statusDistCtx, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: backgroundColors,
+            borderColor: borderColors,
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 15,
+                usePointStyle: true,
+                font: {
+                  size: 12,
+                  weight: '600'
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              padding: 12,
+              titleFont: {
+                size: 14,
+                weight: 'bold'
+              },
+              bodyFont: {
+                size: 13
+              },
+              borderColor: 'rgba(255, 255, 255, 0.1)',
+              borderWidth: 1,
+              callbacks: {
+                label: function(context) {
+                  const label = context.label || '';
+                  const value = context.parsed || 0;
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                  return label + ': ' + value + ' (' + percentage + '%)';
+                }
+              }
+            }
+          },
+          animation: {
+            animateRotate: true,
+            animateScale: true,
+            duration: 1000,
+            easing: 'easeInOutQuart'
+          },
+          cutout: '60%'
+        }
+      });
+    }
+    
+    // ==========================================
+    // Xử lý positioning cho order details dropdown
+    // ==========================================
+    const dropdowns = document.querySelectorAll('.order-details-dropdown');
+    
+    if (!dropdowns) {
+      return;
+    }
+    
+    dropdowns.forEach(function(dropdown) {
+      const btn = dropdown.querySelector('.order-details-btn');
+      const content = dropdown.querySelector('.order-details-content');
+      
+      // Check if elements exist
+      if (!btn || !content) {
+        return;
+      }
+      
+      dropdown.addEventListener('mouseenter', function() {
+        try {
+          const btnRect = btn.getBoundingClientRect();
+          const viewportWidth = window.innerWidth;
+          const dropdownWidth = 400;
+          
+          let left = btnRect.right - dropdownWidth;
+          let top = btnRect.bottom + 10;
+          
+          // Adjust if too far left
+          if (left < 20) {
+            left = 20;
+          }
+          
+          // Adjust if too far right
+          if (left + dropdownWidth > viewportWidth - 20) {
+            left = viewportWidth - dropdownWidth - 20;
+          }
+          
+          // Adjust if not enough space below
+          if (top + 300 > window.innerHeight - 20) {
+            top = btnRect.top - 300;
+          }
+          
+          content.style.left = left + 'px';
+          content.style.top = top + 'px';
+        } catch (err) {
+          console.error('Error positioning dropdown:', err);
+        }
+      });
+    });
+    
+    // ==========================================
+    // Auto-refresh Dashboard (mỗi 60 giây)
+    // ==========================================
+    let autoRefreshInterval = null;
+    let lastRefreshTime = Date.now();
+    
+    function refreshDashboardData() {
+      // Chỉ refresh nếu đã qua ít nhất 60 giây
+      const now = Date.now();
+      if (now - lastRefreshTime < 60000) return;
+      
+      lastRefreshTime = now;
+      
+      // Show refresh indicator
+      const indicator = document.getElementById('refreshIndicator');
+      if (indicator) {
+        indicator.style.display = 'block';
+        setTimeout(() => {
+          if (indicator) indicator.style.display = 'none';
+        }, 2000);
+      }
+      
+      // Soft reload - chỉ reload các phần cần thiết
+      // Có thể mở rộng để chỉ reload KPI cards và charts
+      location.reload();
+    }
+    
+    // Start auto-refresh (mỗi 60 giây)
+    autoRefreshInterval = setInterval(refreshDashboardData, 60000);
+    
+    // Pause khi tab không active
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) {
+        if (autoRefreshInterval) {
+          clearInterval(autoRefreshInterval);
+          autoRefreshInterval = null;
+        }
+      } else {
+        if (!autoRefreshInterval) {
+          autoRefreshInterval = setInterval(refreshDashboardData, 60000);
+        }
+      }
+    });
+  });
+</script>
+
+<!-- Refresh Indicator -->
+<div id="refreshIndicator" style="position: fixed; top: 80px; right: 20px; z-index: 9999; display: none; transition: opacity 0.3s;">
+  <div class="badge bg-info shadow-lg" style="padding: 0.5rem 1rem; border-radius: 20px;">
+    <i class="bi bi-arrow-clockwise spin me-2"></i>Đang làm mới dữ liệu...
+  </div>
+</div>
+
+<style>
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .spin {
+    animation: spin 1s linear infinite;
+    display: inline-block;
+  }
+</style>
+
+{% endblock %}

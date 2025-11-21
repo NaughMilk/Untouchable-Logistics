@@ -1,0 +1,74 @@
+══════════════════════════════════════════════════════════
+   UNTOUCHABLE LOGISTICS DSS - HƯỚNG DẪN CHẠY APP
+══════════════════════════════════════════════════════════
+
+📋 CÁCH CHẠY NHANH (Không cần MySQL):
+
+1. Mở terminal/PowerShell
+2. Chạy: python app.py
+3. Truy cập: http://localhost:5000
+
+──────────────────────────────────────────────────────────
+✅ ĐĂNG NHẬP DEMO
+
+Admin:
+  Username: admin
+  Password: admin123
+
+Customer:
+  Username: alice  
+  Password: alice123
+
+──────────────────────────────────────────────────────────
+🛠️ NẾU CÀI MySQL (Tùy chọn):
+
+1. Cài MySQL:
+   Windows: choco install mysql
+   Mac: brew install mysql && brew services start mysql
+
+2. Import database:
+   mysql -u root -p < database.sql
+
+3. Run migration:
+   python migrate_data.py
+
+4. App tự động chuyển sang MySQL!
+
+──────────────────────────────────────────────────────────
+📂 CẤU TRÚC DỰ ÁN
+
+app.py              → Main Flask app
+stores/store.py     → In-memory database (fallback)
+database.py         → MySQL models
+database_driver.py  → MySQL compatibility layer
+customer/          → Customer views
+owner/             → Owner views  
+processes/         → DSS processes (P2, P4, P6)
+services/          → Business logic
+
+──────────────────────────────────────────────────────────
+🔧 TROUBLESHOOTING
+
+Q: ModuleNotFoundError?
+A: pip install -r requirements.txt
+
+Q: Can't connect to MySQL?
+A: Không sao! App tự dùng database in-memory (dict)
+
+Q: Lỗi port 5000 đã dùng?
+A: Thay đổi port: app.run(port=5001)
+
+──────────────────────────────────────────────────────────
+💡 TÍNH NĂNG
+
+✅ Đăng ký/đăng nhập khách hàng
+✅ Quản lý đơn hàng
+✅ DSS P2 (Dự báo nhu cầu)
+✅ DSS P4 (Kế hoạch nhập)  
+✅ DSS P6 (Lập lịch giao hàng)
+✅ Quản lý tồn kho real-time
+✅ Thông báo
+✅ Dashboard KPI
+
+══════════════════════════════════════════════════════════
+

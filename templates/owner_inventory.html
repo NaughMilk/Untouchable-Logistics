@@ -1,0 +1,537 @@
+{% extends "owner_base.html" %}
+
+{% block title %}Tồn kho{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Header nâng cấp-->
+    <div class="d-lg-flex align-items-center justify-content-between gap-4 mb-4 flex-wrap">
+      <div class="d-flex align-items-center gap-3 mb-3 mb-lg-0">
+        <span class="inventory-header-icon d-flex align-items-center justify-content-center shadow-sm">
+          <i class="bi bi-box-seam"></i>
+        </span>
+        <div>
+          <h1 class="inventory-title mb-1">Quản lý Tồn kho</h1>
+          <div class="inventory-desc mb-0">Theo dõi số lượng tồn kho thực tế của các mặt hàng</div>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-inv-gradient fw-bold px-4 py-2" onclick="location.reload()">
+          <i class="bi bi-arrow-clockwise me-2"></i>Làm mới
+        </button>
+        {% if inventory %}
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline-success fw-bold px-3 py-2" onclick="exportInventory('csv')" title="Xuất CSV">
+            <i class="bi bi-filetype-csv me-2"></i>CSV
+          </button>
+          <button type="button" class="btn btn-outline-primary fw-bold px-3 py-2" onclick="exportInventory('excel')" title="Xuất Excel">
+            <i class="bi bi-file-earmark-spreadsheet me-2"></i>Excel
+          </button>
+        </div>
+        {% endif %}
+        <form action="{{ url_for('owner.inventory_rebalance') }}" method="post" onsubmit="return confirm('Cân bằng tồn kho theo tỉ lệ 10% hết hàng, 30% thấp, 60% bình thường?');" style="display: inline;">
+          <button type="submit" class="btn btn-inv-danger fw-bold px-4 py-2">
+            <i class="bi bi-sliders me-2"></i>Cân bằng tồn kho
+          </button>
+        </form>
+      </div>
+    </div>
+
+    {% if inventory %}
+    <!-- Info-box tổng quan nâng cấp -->
+    <div class="row gx-3 mb-4">
+      <div class="col-md-3 col-6 mb-3 mb-md-0">
+        <div class="inv-infobox border-0 bg-white shadow-sm">
+          <div class="inv-infobox-icon bg-gradient-primary text-white"><i class="bi bi-collection"></i></div>
+          <div class="inv-infobox-content">
+            <div class="inv-infobox-num text-gradient-blue">{{ inventory|length }}</div>
+            <div class="inv-infobox-label">Mặt hàng</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3 mb-md-0">
+        <div class="inv-infobox border-0 bg-white shadow-sm">
+          <div class="inv-infobox-icon bg-gradient-green text-white"><i class="bi bi-archive"></i></div>
+          <div class="inv-infobox-content">
+            <div class="inv-infobox-num text-gradient-green">{{ inventory|sum(attribute='qty') }}</div>
+            <div class="inv-infobox-label">Tổng tồn kho</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-md-0">
+        <div class="inv-infobox border-0 bg-white shadow-sm">
+          <div class="inv-infobox-icon bg-gradient-warning text-warning"><i class="bi bi-exclamation-triangle"></i></div>
+          <div class="inv-infobox-content">
+            <div class="inv-infobox-num text-warning">{% set low_stock = inventory|selectattr('qty', 'lt', 30)|list %}{{ low_stock|length }}</div>
+            <div class="inv-infobox-label">Tồn kho thấp (&lt;30)</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="inv-infobox border-0 bg-white shadow-sm">
+          <div class="inv-infobox-icon bg-gradient-danger text-danger"><i class="bi bi-x-circle"></i></div>
+          <div class="inv-infobox-content">
+            <div class="inv-infobox-num text-danger">{% set out_of_stock = inventory|selectattr('qty', 'eq', 0)|list %}{{ out_of_stock|length }}</div>
+            <div class="inv-infobox-label">Hết hàng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Search and Filter Section -->
+    <div class="card shadow-sm mb-4" style="background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05)); border: none; border-radius: 16px;">
+        <div class="card-body p-3">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold mb-2"><i class="bi bi-search me-2"></i>Tìm kiếm</label>
+                    <input type="text" id="searchInventory" class="form-control" placeholder="Tìm theo SKU, tên sản phẩm...">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold mb-2"><i class="bi bi-funnel me-2"></i>Lọc theo trạng thái</label>
+                    <select id="filterStockStatus" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="out">Hết hàng (0)</option>
+                        <option value="low">Tồn kho thấp (&lt;30)</option>
+                        <option value="normal">Đủ hàng (≥30)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold mb-2"><i class="bi bi-sort-down me-2"></i>Sắp xếp</label>
+                    <select id="sortInventory" class="form-select">
+                        <option value="qty-asc">Số lượng tăng dần</option>
+                        <option value="qty-desc">Số lượng giảm dần</option>
+                        <option value="name-asc">Tên A-Z</option>
+                        <option value="name-desc">Tên Z-A</option>
+                        <option value="sku-asc">SKU A-Z</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" id="resetInventoryFilters" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                    </button>
+                </div>
+            </div>
+            <div class="mt-2">
+                <small class="text-muted">
+                    <span id="inventoryResultCount">{{ inventory|length }}</span> sản phẩm
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giữ nguyên bảng tồn kho phía dưới -->
+    <div class="card shadow-lg">
+        <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+            <h5 class="mb-0 text-white fw-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                <i class="bi bi-box-seam me-2 fs-4"></i>Chi tiết tồn kho
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã SKU</th>
+                            <th>Tên sản phẩm</th>
+                            <th class="text-center">Số lượng hiện tại</th>
+                            <th class="text-center">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in inventory %}
+                        <tr class="inventory-row"
+                            data-sku="{{ item.sku|lower }}"
+                            data-name="{{ item.name|lower }}"
+                            data-qty="{{ item.qty }}"
+                            data-status="{% if item.qty == 0 %}out{% elif item.qty < 30 %}low{% else %}normal{% endif %}">
+                            <td class="row-index">{{ loop.index }}</td>
+                            <td><code>{{ item.sku }}</code></td>
+                            <td>{{ item.name }}</td>
+                            <td class="text-center">
+                                <span class="badge rounded-pill fs-6 px-3 {% if item.qty == 0 %}bg-danger{% elif item.qty < 30 %}bg-warning{% else %}bg-success{% endif %}">
+                                    {{ item.qty }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                {% if item.qty == 0 %}
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Hết hàng</span>
+                                {% elif item.qty < 30 %}
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>Tồn kho thấp</span>
+                                {% else %}
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Đủ hàng</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <p class="text-muted mt-3">Chưa có dữ liệu tồn kho</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.inventory-header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ede9fe 0%, #d1c4e9 100%);
+  font-size: 2.2rem;
+  color: #8b5cf6;
+  box-shadow:0 2px 10px #ede9fe80;
+}
+.inventory-title {
+  font-size: 2.15rem;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: #181929;
+}
+.inventory-desc {
+  font-size:1.07rem;
+  color:#666a8f;
+}
+.btn-inv-gradient {
+  background:linear-gradient(90deg, #2563eb, #1890ff);
+  color:#fff; border:none; border-radius:10px;
+  transition: background 0.2s;
+}
+.btn-inv-gradient:hover, .btn-inv-gradient:focus {
+  background:linear-gradient(90deg, #1890ff, #2563eb);
+  color:#fff;
+}
+.btn-inv-danger {
+  background:linear-gradient(90deg, #ef4444, #ffa000 90%);
+  color:#fff; border: none; border-radius:10px;
+  transition: background 0.2s;
+}
+.btn-inv-danger:hover, .btn-inv-danger:focus {
+  background:linear-gradient(87deg, #ffa000, #ef4444 90%);
+  color:#fff;
+}
+.inv-infobox {
+  border-radius: 1.2rem;
+  display: flex; align-items: center; gap: 1.3rem;
+  padding: 1.2rem 1.25rem;
+  min-height: 96px;
+  border: 2px solid #f3f5ff;
+  transition: box-shadow .25s, border-color .22s;
+}
+.inv-infobox:hover { border-color: #6366f1; box-shadow:0 4px 36px #6366f14d;}
+.inv-infobox-icon {
+  width: 48px; height: 48px; border-radius: 13px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.05rem; box-shadow:0 2px 10px #e0e7ff49;
+}
+.bg-gradient-primary { background: linear-gradient(135deg, #667eea 0%, #a5b4fc 100%) !important;}
+.bg-gradient-green { background: linear-gradient(135deg, #22d3ee, #16a34a 95%) !important;}
+.bg-gradient-warning { background: linear-gradient(135deg,#ffe082,#f59e42)!important;}
+.bg-gradient-danger { background: linear-gradient(135deg,#f87171 0%,#f59e42 80%)!important;}
+.inv-infobox-content {flex:1;}
+.inv-infobox-num {
+  font-size: 2rem; line-height:1;
+  font-weight:800; padding-bottom:3px;
+}
+.text-gradient-blue { background: linear-gradient(90deg,#2563eb,#6d28d9); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+.text-gradient-green {background: linear-gradient(90deg,#16a34a,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+.inv-infobox-label {font-size:.99em; color:#495180; margin-top:0.17em;}
+@media (max-width: 900px) {.inv-infobox{padding:.7rem .7rem;gap:.7rem;}.inv-infobox-num{font-size:1.42rem;}}
+
+/* Card header nổi bật */
+.card-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+    cursor: pointer;
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
+
+.table code {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+[data-theme="dark"] .table-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+[data-theme="dark"] code {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    color: white;
+}
+
+/* Dark mode cho inventory header */
+[data-theme="dark"] .inventory-title {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .inventory-desc {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .inventory-header-icon {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+    color: #a78bfa;
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+}
+
+/* Dark mode cho card header gradient */
+[data-theme="dark"] .card-header {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--card-bg) 100%) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Dark mode cho infobox labels */
+[data-theme="dark"] .inv-infobox-label {
+    color: var(--text-secondary);
+}
+
+/* Dark mode cho buttons */
+[data-theme="dark"] .btn-inv-gradient {
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .btn-inv-gradient:hover {
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+[data-theme="dark"] .btn-inv-danger {
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="dark"] .btn-inv-danger:hover {
+    background: linear-gradient(87deg, #ef4444, #f87171);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+/* Dark mode cho inv-infobox border */
+[data-theme="dark"] .inv-infobox {
+    border-color: var(--border-color);
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .inv-infobox:hover {
+    border-color: #6366f1;
+    box-shadow: 0 4px 36px rgba(99, 102, 241, 0.3);
+}
+
+/* Dark mode cho card */
+[data-theme="dark"] .card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+/* Dark mode cho table */
+[data-theme="dark"] .table {
+    color: var(--text-primary);
+}
+
+/* Badge số lượng nổi bật */
+.badge {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ==========================================
+  // Search, Filter, and Sort Functionality
+  // ==========================================
+  const searchInput = document.getElementById('searchInventory');
+  const filterStatus = document.getElementById('filterStockStatus');
+  const sortSelect = document.getElementById('sortInventory');
+  const resetBtn = document.getElementById('resetInventoryFilters');
+  const resultCount = document.getElementById('inventoryResultCount');
+  const inventoryRows = document.querySelectorAll('.inventory-row');
+  const tbody = document.querySelector('tbody');
+  
+  let originalRows = Array.from(inventoryRows);
+  
+  function filterAndSortInventory() {
+    const searchTerm = (searchInput?.value || '').toLowerCase();
+    const statusFilter = filterStatus?.value || '';
+    const sortValue = sortSelect?.value || 'qty-asc';
+    
+    // Filter rows
+    let filteredRows = originalRows.filter(row => {
+      const sku = (row.dataset.sku || '').toLowerCase();
+      const name = (row.dataset.name || '').toLowerCase();
+      const status = row.dataset.status || '';
+      
+      // Search filter
+      const matchesSearch = !searchTerm || 
+        sku.includes(searchTerm) ||
+        name.includes(searchTerm);
+      
+      // Status filter
+      const matchesStatus = !statusFilter || status === statusFilter;
+      
+      return matchesSearch && matchesStatus;
+    });
+    
+    // Sort rows
+    filteredRows.sort((a, b) => {
+      switch(sortValue) {
+        case 'qty-asc':
+          return parseInt(a.dataset.qty || 0) - parseInt(b.dataset.qty || 0);
+        case 'qty-desc':
+          return parseInt(b.dataset.qty || 0) - parseInt(a.dataset.qty || 0);
+        case 'name-asc':
+          return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        case 'name-desc':
+          return (b.dataset.name || '').localeCompare(a.dataset.name || '');
+        case 'sku-asc':
+          return (a.dataset.sku || '').localeCompare(b.dataset.sku || '');
+        default:
+          return 0;
+      }
+    });
+    
+    // Update table
+    if (tbody) {
+      // Remove all rows
+      tbody.innerHTML = '';
+      
+      // Add filtered and sorted rows
+      filteredRows.forEach((row, index) => {
+        // Update row index
+        const indexCell = row.querySelector('.row-index');
+        if (indexCell) {
+          indexCell.textContent = index + 1;
+        }
+        tbody.appendChild(row);
+      });
+      
+      // Show empty state if no results
+      if (filteredRows.length === 0) {
+        const emptyRow = document.createElement('tr');
+        emptyRow.className = 'empty-inventory-row';
+        emptyRow.innerHTML = `
+          <td colspan="5" class="text-center py-5">
+            <i class="bi bi-search" style="font-size: 3rem; color: var(--text-secondary); opacity: 0.3;"></i>
+            <h6 class="mt-3 text-muted">Không tìm thấy sản phẩm nào</h6>
+            <p class="text-muted">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+          </td>
+        `;
+        tbody.appendChild(emptyRow);
+      }
+    }
+    
+    // Update result count
+    if (resultCount) {
+      resultCount.textContent = filteredRows.length;
+    }
+  }
+  
+  function resetInventoryFilters() {
+    if (searchInput) searchInput.value = '';
+    if (filterStatus) filterStatus.value = '';
+    if (sortSelect) sortSelect.value = 'qty-asc';
+    filterAndSortInventory();
+  }
+  
+  // Event listeners
+  if (searchInput) {
+    searchInput.addEventListener('input', filterAndSortInventory);
+  }
+  if (filterStatus) {
+    filterStatus.addEventListener('change', filterAndSortInventory);
+  }
+  if (sortSelect) {
+    sortSelect.addEventListener('change', filterAndSortInventory);
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetInventoryFilters);
+  }
+  
+  // ==========================================
+  // Export Inventory to CSV/Excel
+  // ==========================================
+  window.exportInventory = function(format) {
+    const visibleRows = Array.from(document.querySelectorAll('.inventory-row'));
+    const data = [];
+    
+    // Header
+    data.push(['STT', 'Mã SKU', 'Tên sản phẩm', 'Số lượng', 'Trạng thái']);
+    
+    // Data rows
+    visibleRows.forEach((row, index) => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length >= 4) {
+        const stt = index + 1;
+        const sku = cells[1].textContent.trim();
+        const name = cells[2].textContent.trim();
+        const qty = cells[3].textContent.trim();
+        const status = cells[4].textContent.trim();
+        
+        data.push([stt, sku, name, qty, status]);
+      }
+    });
+    
+    // Convert to CSV
+    const csvContent = data.map(row => 
+      row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+    ).join('\n');
+    
+    // Add BOM for Excel UTF-8 support
+    const BOM = '\uFEFF';
+    const blob = new Blob([BOM + csvContent], { 
+      type: format === 'excel' ? 'application/vnd.ms-excel;charset=utf-8;' : 'text/csv;charset=utf-8;' 
+    });
+    
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `ton_kho_${new Date().toISOString().split('T')[0]}.${format === 'excel' ? 'xls' : 'csv'}`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+});
+</script>
+{% endblock %}

@@ -1,0 +1,450 @@
+{% extends "owner_base.html" %}
+{% block content %}
+
+<style>
+  /* Import dashboard style consistency */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Page header styling */
+  .page-header-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  
+  .page-header-card {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+    padding: 2rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(239, 68, 68, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  .page-header-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+  }
+  
+  .page-header-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+  }
+
+  /* Alert card styling */
+  .alert-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alert-card.out-of-stock {
+    border-left: 4px solid #ef4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(239, 68, 68, 0.02));
+  }
+
+  .alert-card.low-stock {
+    border-left: 4px solid #f59e0b;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(245, 158, 11, 0.02));
+  }
+
+  .alert-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--border-color);
+  }
+
+  .alert-sku-section {
+    flex: 1;
+  }
+
+  .alert-sku {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .alert-product-name {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .alert-status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .alert-status-badge.out-of-stock {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  }
+
+  .alert-status-badge.low-stock {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+
+  .alert-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .alert-detail-item {
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+  }
+
+  .alert-detail-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+  }
+
+  .alert-detail-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .alert-detail-value.danger {
+    color: #ef4444;
+  }
+
+  .alert-detail-value.warning {
+    color: #f59e0b;
+  }
+
+  /* Supplier info styling */
+  .supplier-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+  }
+
+  .supplier-item {
+    padding: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color);
+  }
+
+  [data-theme="dark"] .supplier-item {
+    background: var(--card-dark);
+  }
+
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  [data-theme="dark"] .empty-state-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+
+  .empty-state-card i {
+    font-size: 4rem;
+    color: #22c55e;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-header-card {
+      padding: 1.5rem;
+    }
+    
+    .page-header-title {
+      font-size: 1.8rem;
+    }
+    
+    .page-header-subtitle {
+      font-size: 0.95rem;
+    }
+
+    .alert-card-header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .alert-details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Page Header -->
+<div class="page-header-wrapper mb-4">
+  <div class="page-header-card">
+    <div class="page-header-content">
+      <h1 class="page-header-title">
+        <i class="bi bi-exclamation-octagon me-2"></i>Cảnh báo tồn kho
+      </h1>
+      <p class="page-header-subtitle">
+        Theo dõi các sản phẩm đang thiếu hoặc tồn kho thấp
+      </p>
+    </div>
+  </div>
+</div>
+
+{% if not shortages %}
+<!-- Empty State -->
+<div class="empty-state-card">
+  <i class="bi bi-check-circle"></i>
+  <h5 class="fw-bold mb-3">Không có cảnh báo</h5>
+  <p class="text-muted mb-4">Tất cả sản phẩm đều có đủ tồn kho. Tuyệt vời!</p>
+  <a href="{{ url_for('owner.dashboard') }}" class="btn btn-primary btn-lg">
+    <i class="bi bi-house me-2"></i>Về Dashboard
+  </a>
+</div>
+{% else %}
+
+<!-- Summary Card -->
+<div class="card mb-4" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 1.5rem;">
+  <div class="d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+      <h6 class="mb-0" style="color: var(--text-primary); font-weight: 700;">
+        <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+        Tổng số sản phẩm cảnh báo: <span class="text-danger">{{ total_shortages }}</span>
+      </h6>
+      <small class="text-muted">
+        {% set out_of_stock = shortages|selectattr('stock', 'equalto', 0)|list|length %}
+        {% set low_stock = shortages|rejectattr('stock', 'equalto', 0)|list|length %}
+        {{ out_of_stock }} hết hàng • {{ low_stock }} tồn kho thấp
+      </small>
+    </div>
+    <div>
+      <a href="{{ url_for('owner.dashboard') }}" class="btn btn-outline-primary">
+        <i class="bi bi-house me-1"></i>Về Dashboard
+      </a>
+      <a href="{{ url_for('owner.inventory') }}" class="btn btn-primary">
+        <i class="bi bi-box-seam me-1"></i>Quản lý tồn kho
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Shortages List -->
+<div class="container-fluid px-0">
+  {% for item in shortages %}
+    <div class="alert-card {% if item.stock == 0 %}out-of-stock{% else %}low-stock{% endif %}">
+      <!-- Card Header -->
+      <div class="alert-card-header">
+        <div class="alert-sku-section">
+          <div class="alert-sku">
+            <i class="bi bi-upc-scan me-2 {% if item.stock == 0 %}text-danger{% else %}text-warning{% endif %}"></i>
+            {{ item.sku }}
+          </div>
+          <div class="alert-product-name">
+            {% if item.name and item.name != item.sku %}
+              {{ item.name }}
+            {% else %}
+              <span class="text-muted">Chưa có tên sản phẩm</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="alert-status-badge {% if item.stock == 0 %}out-of-stock{% else %}low-stock{% endif %}">
+          {% if item.stock == 0 %}
+            <i class="bi bi-x-circle me-1"></i>Hết hàng
+          {% else %}
+            <i class="bi bi-exclamation-triangle me-1"></i>Tồn kho thấp
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Alert Details -->
+      <div class="alert-details-grid">
+        <div class="alert-detail-item">
+          <div class="alert-detail-label">Tồn kho hiện tại</div>
+          <div class="alert-detail-value {% if item.stock == 0 %}danger{% else %}warning{% endif %}">
+            {{ item.stock }}
+          </div>
+        </div>
+        
+        {% if item.get('deficit') %}
+          <div class="alert-detail-item">
+            <div class="alert-detail-label">Số lượng thiếu</div>
+            <div class="alert-detail-value danger">
+              {{ item.deficit }}
+            </div>
+          </div>
+        {% endif %}
+        
+        {% if item.get('need') %}
+          <div class="alert-detail-item">
+            <div class="alert-detail-label">Nhu cầu</div>
+            <div class="alert-detail-value">
+              {{ item.need }}
+            </div>
+          </div>
+        {% endif %}
+        
+        {% if item.get('available') is defined %}
+          <div class="alert-detail-item">
+            <div class="alert-detail-label">Có sẵn</div>
+            <div class="alert-detail-value {% if item.available == 0 %}danger{% else %}warning{% endif %}">
+              {{ item.available }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Supplier Information -->
+      {% if item.get('suppliers') and item.suppliers|length > 0 %}
+        <div class="supplier-info mt-3">
+          <h6 class="fw-bold mb-2" style="color: var(--text-primary);">
+            <i class="bi bi-truck me-1"></i>Nhà cung cấp đề xuất
+          </h6>
+          {% for supplier in item.suppliers[:3] %}
+            <div class="supplier-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-bold small" style="color: var(--text-primary);">
+                    {{ supplier.get('name', 'N/A') }}
+                    {% if supplier.get('_role') == 'primary' %}
+                      <span class="badge bg-primary ms-1">Chính</span>
+                    {% else %}
+                      <span class="badge bg-secondary ms-1">Dự phòng</span>
+                    {% endif %}
+                  </div>
+                  <div class="small text-muted mt-1">
+                    <i class="bi bi-clock me-1"></i>Thời gian giao: {{ supplier.get('leadtime', '—') }} ngày
+                    <span class="ms-2">
+                      <i class="bi bi-currency-dollar me-1"></i>Giá: {{ "{:,}".format(supplier.get('cost', 0)) }} đ
+                    </span>
+                  </div>
+                </div>
+                <div class="ms-2">
+                  <span class="badge bg-success">
+                    Độ tin cậy: {{ "{:.0%}".format(supplier.get('reliability', 0)) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% elif item.get('primary_supplier') %}
+        <div class="supplier-info mt-3">
+          <h6 class="fw-bold mb-2" style="color: var(--text-primary);">
+            <i class="bi bi-truck me-1"></i>Nhà cung cấp
+          </h6>
+          <div class="supplier-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold small" style="color: var(--text-primary);">
+                  {{ item.primary_supplier.get('name', 'N/A') }}
+                  <span class="badge bg-primary ms-1">Chính</span>
+                </div>
+                <div class="small text-muted mt-1">
+                  <i class="bi bi-clock me-1"></i>Thời gian giao: {{ item.primary_supplier.get('leadtime', '—') }} ngày
+                  <span class="ms-2">
+                    <i class="bi bi-currency-dollar me-1"></i>Giá: {{ "{:,}".format(item.primary_supplier.get('cost', 0)) }} đ
+                  </span>
+                </div>
+              </div>
+              <div class="ms-2">
+                <span class="badge bg-success">
+                  Độ tin cậy: {{ "{:.0%}".format(item.primary_supplier.get('reliability', 0)) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+{% endif %}
+
+{% endblock %}
+

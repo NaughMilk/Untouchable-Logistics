@@ -1,0 +1,730 @@
+[
+  {
+    "date": "2025-10-29",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO000"
+  },
+  {
+    "date": "2025-10-28",
+    "sku": "FF01",
+    "qty": 2,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO001"
+  },
+  {
+    "date": "2025-10-27",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO002"
+  },
+  {
+    "date": "2025-10-26",
+    "sku": "FF01",
+    "qty": 2,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO003"
+  },
+  {
+    "date": "2025-10-25",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO004"
+  },
+  {
+    "date": "2025-10-24",
+    "sku": "FF01",
+    "qty": 2,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO005"
+  },
+  {
+    "date": "2025-10-23",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 189000,
+    "customer": "alice",
+    "order_id": "DEMO006"
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "FF04",
+    "qty": 4,
+    "price": 110000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "FF08",
+    "qty": 1,
+    "price": 96000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "MF01",
+    "qty": 2,
+    "price": 480000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "SF01",
+    "qty": 5,
+    "price": 380000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "SF05",
+    "qty": 3,
+    "price": 220000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "E65B6745",
+    "sku": "SF07",
+    "qty": 5,
+    "price": 189000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "FF04",
+    "qty": 5,
+    "price": 110000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "FF06",
+    "qty": 3,
+    "price": 90000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "FF07",
+    "qty": 7,
+    "price": 110000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "MF05",
+    "qty": 4,
+    "price": 125000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "SF01",
+    "qty": 10,
+    "price": 380000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "9B7E3F4B",
+    "sku": "SF12",
+    "qty": 1,
+    "price": 195000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "B530B465",
+    "sku": "MF01",
+    "qty": 1,
+    "price": 480000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "D8D15AC5",
+    "sku": "FF07",
+    "qty": 1,
+    "price": 110000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "99949D9F",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 170000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "15FF98AB",
+    "sku": "SF04",
+    "qty": 1,
+    "price": 125000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "BFDB777D",
+    "sku": "MF06",
+    "qty": 1,
+    "price": 98000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "260D97BD",
+    "sku": "FF05",
+    "qty": 1,
+    "price": 130000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "260D97BD",
+    "sku": "FF06",
+    "qty": 5,
+    "price": 90000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "260D97BD",
+    "sku": "FF08",
+    "qty": 1,
+    "price": 96000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "260D97BD",
+    "sku": "SF09",
+    "qty": 1,
+    "price": 185000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF01",
+    "qty": 1,
+    "price": 480000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF02",
+    "qty": 1,
+    "price": 258000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF03",
+    "qty": 1,
+    "price": 370000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF04",
+    "qty": 1,
+    "price": 420000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF05",
+    "qty": 1,
+    "price": 125000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MF06",
+    "qty": 1,
+    "price": 98000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MP01",
+    "qty": 1,
+    "price": 150000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "MP02",
+    "qty": 1,
+    "price": 145000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF02",
+    "qty": 15,
+    "price": 195000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF05",
+    "qty": 1,
+    "price": 220000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF06",
+    "qty": 1,
+    "price": 450000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF07",
+    "qty": 1,
+    "price": 189000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF08",
+    "qty": 1,
+    "price": 95000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "00DEE00B",
+    "sku": "SF09",
+    "qty": 1,
+    "price": 185000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "7F7F6BD8",
+    "sku": "FF03",
+    "qty": 1,
+    "price": 150000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "7F7F6BD8",
+    "sku": "MF01",
+    "qty": 1,
+    "price": 480000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "bob",
+    "order_id": "7F7F6BD8",
+    "sku": "MF05",
+    "qty": 1,
+    "price": 125000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "FF02",
+    "qty": 1,
+    "price": 240000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "MF04",
+    "qty": 1,
+    "price": 420000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "MF05",
+    "qty": 1,
+    "price": 125000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "MP01",
+    "qty": 1,
+    "price": 150000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "SF02",
+    "qty": 2,
+    "price": 195000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "SF06",
+    "qty": 1,
+    "price": 450000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "lengochao",
+    "order_id": "80DB5926",
+    "sku": "SF11",
+    "qty": 1,
+    "price": 175000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "FF04",
+    "qty": 2,
+    "price": 110000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "FF05",
+    "qty": 1,
+    "price": 130000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "FF06",
+    "qty": 1,
+    "price": 90000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "FF08",
+    "qty": 6,
+    "price": 96000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "SF06",
+    "qty": 1,
+    "price": 450000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "kt+t^2",
+    "order_id": "E143DA80",
+    "sku": "SF12",
+    "qty": 6,
+    "price": 195000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "FF01",
+    "qty": 1,
+    "price": 170000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "SF02",
+    "qty": 1,
+    "price": 195000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "SF03",
+    "qty": 1,
+    "price": 85000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "SF06",
+    "qty": 1,
+    "price": 450000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "SF07",
+    "qty": 1,
+    "price": 189000
+  },
+  {
+    "date": "2025-10-29",
+    "customer": "pipi~~",
+    "order_id": "BFC3C069",
+    "sku": "SF11",
+    "qty": 1,
+    "price": 175000
+  },
+  {
+    "date": "2025-11-05",
+    "customer": "bob",
+    "order_id": "8251667E",
+    "sku": "MF05",
+    "qty": 1,
+    "price": 125000
+  },
+  {
+    "date": "2025-11-05",
+    "customer": "bob",
+    "order_id": "40680EB6",
+    "sku": "MF02",
+    "qty": 1,
+    "price": 258000
+  },
+  {
+    "date": "2025-11-05",
+    "customer": "bob",
+    "order_id": "67DDEEAD",
+    "sku": "MP01",
+    "qty": 1,
+    "price": 150000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MF01",
+    "qty": 1,
+    "price": 480000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MF02",
+    "qty": 1,
+    "price": 258000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MF03",
+    "qty": 1,
+    "price": 370000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MF05",
+    "qty": 17,
+    "price": 125000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MF06",
+    "qty": 64,
+    "price": 98000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "MP01",
+    "qty": 1,
+    "price": 150000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "tuibinhthuong",
+    "order_id": "303FB111",
+    "sku": "SF01",
+    "qty": 73,
+    "price": 380000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "MP02",
+    "qty": 41,
+    "price": 145000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "SF05",
+    "qty": 12,
+    "price": 220000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "SF06",
+    "qty": 14,
+    "price": 450000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "SF07",
+    "qty": 12,
+    "price": 189000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "SF08",
+    "qty": 11,
+    "price": 95000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "bob",
+    "order_id": "7FA5E6D4",
+    "sku": "SF09",
+    "qty": 16,
+    "price": 185000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "FF01",
+    "qty": 18,
+    "price": 170000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "FF02",
+    "qty": 21,
+    "price": 240000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "FF03",
+    "qty": 9,
+    "price": 150000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "FF04",
+    "qty": 19,
+    "price": 110000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "SF10",
+    "qty": 21,
+    "price": 165000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "SF11",
+    "qty": 10,
+    "price": 175000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "alice",
+    "order_id": "B892A327",
+    "sku": "SF12",
+    "qty": 8,
+    "price": 195000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "pipi~~",
+    "order_id": "41B1A1DC",
+    "sku": "FF05",
+    "qty": 8,
+    "price": 130000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "pipi~~",
+    "order_id": "41B1A1DC",
+    "sku": "FF06",
+    "qty": 7,
+    "price": 90000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "pipi~~",
+    "order_id": "41B1A1DC",
+    "sku": "FF07",
+    "qty": 7,
+    "price": 110000
+  },
+  {
+    "date": "2025-11-06",
+    "customer": "pipi~~",
+    "order_id": "41B1A1DC",
+    "sku": "FF08",
+    "qty": 8,
+    "price": 96000
+  }
+]

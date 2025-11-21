@@ -1,0 +1,42 @@
+{
+  "admin": {
+    "password_hash": "scrypt:32768:8:1$jk1JTlaYHpS63NwW$d15756beca1c5e86e880134897796c94453e60d6c1b289719ebc81b0e1c157c8968a306170fc87b139a88b691e4238f49642f6dcc098a91648ccc86e06375da9",
+    "role": "owner",
+    "created_at": "2025-10-29T15:27:51"
+  },
+  "alice": {
+    "password_hash": "scrypt:32768:8:1$YhrPJAgcOQIFRSNq$7ae330cc1c080c74da2e3229d60ed7c5284b60c89a39ccc898def837fa257decda8583503dc99b1a14e75cbeb4b838b7a98ea14efd0204d2b998754874b136d8",
+    "role": "customer",
+    "created_at": "2025-10-29T15:27:51"
+  },
+  "bob": {
+    "password_hash": "scrypt:32768:8:1$gwd18aXTWx2CiPT0$524e26bd601a5d3b55a5ef1ad1cff5666c2fc52502948b813a5c38b11c012a065eedbd5f058d21a3f88b83a0ce8cf791880fa9eb4a9d3fdbf23791aa99f91196",
+    "role": "customer",
+    "created_at": "2025-10-29T15:27:51"
+  },
+  "lengochao": {
+    "password_hash": "scrypt:32768:8:1$sHOHZgtkWViNcDtl$a7d19c4de0ef6824f6b68317db20f0b41be26feb513631e5f0ee5c034efbf6fd8ba1ce775a0013d1bb479669420d4056409f1a1a2399deedcb2a5ef598f2954b",
+    "role": "customer",
+    "created_at": "2025-10-29T15:47:50"
+  },
+  "huydeptrai": {
+    "password_hash": "scrypt:32768:8:1$j9KYgvKvqLZYpWeO$8c9e0a238a803998f6d54cf7fb5aeb95113800c78c140e5c7dd8fb7ae99314603c729676420ec098faea08c1cf158df2aa1fd463e2e71766582a670af8d7b1b4",
+    "role": "customer",
+    "created_at": "2025-10-29T15:57:47"
+  },
+  "pipi~~": {
+    "password_hash": "scrypt:32768:8:1$ldTS5KhWyBfHLCDA$d7ca32fcaab53ab4a884741487f5d481d09891f0819ace01777294e1fdc86d7549f52aa6c1e5b9bd2ce5d5c0298259a3e6db4d871cdb0b8b7d525632f3e442b7",
+    "role": "customer",
+    "created_at": "2025-10-29T22:26:47"
+  },
+  "kt+t^2": {
+    "password_hash": "scrypt:32768:8:1$02E5Odo4Bc7xpukf$deac1d5f0394e6991711ea36dd7ab00dfd47c959afc4f1102991c9c21bf9c14b1064aba8a6e6dd53f8b405bcebe33841c32b97ba541a06558761d58348b9d7cf",
+    "role": "customer",
+    "created_at": "2025-10-29T22:30:28"
+  },
+  "tuibinhthuong": {
+    "password_hash": "scrypt:32768:8:1$mQaW7G2YYgvSj7cL$95c7d59a1aa6c5d5ea62874503dd7ed7b64cb7c58d43cc0686ae4d1c264ae6a2a6ea97f705e51e46793cce964e601d59b1c68b9a49c20e0c1dd3cfa377358622",
+    "role": "customer",
+    "created_at": "2025-11-05T23:08:56"
+  }
+}

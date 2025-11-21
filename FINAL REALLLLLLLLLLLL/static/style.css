@@ -1,0 +1,67 @@
+/* ===== NAV danh mục đẹp hơn ===== */
+.catalog-wrapper{
+  position: sticky; top: 60px; z-index: 5;
+}
+.catalog-card{
+  border-radius: 16px; border: 1px solid #e9ecef;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  background: linear-gradient(180deg,#ffffff,#f8fbff);
+}
+.catalog-cats{
+  gap: .5rem; row-gap: .6rem;
+}
+.catalog-cats .nav-link{
+  border-radius: 999px;
+  padding: .5rem .9rem;
+  font-weight: 600;
+  letter-spacing: .1px;
+  background: #fff;
+  color: #0d6efd;
+  border: 1px solid #e1e7ef;
+  box-shadow: 0 2px 6px rgba(13,110,253,.06);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+}
+.catalog-cats .nav-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13,110,253,.18);
+  background: #0d6efd; color:#fff;
+}
+.catalog-cats .nav-link.active{
+  background: #0d6efd; color: #fff;
+  border-color: #0d6efd;
+  box-shadow: 0 6px 14px rgba(13,110,253,.25);
+}
+.catalog-sep{
+  width:1px; height:26px; background:#e5e9f0; margin:0 .25rem;
+}
+
+/* ==== Bộ lọc bên trái: phóng to ==== */
+.filter-card {
+  font-size: 1.15rem;      /* tăng toàn bộ cỡ chữ */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.filter-card h6 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.filter-card label {
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.filter-card .form-check-input {
+  width: 1.3em; 
+  height: 1.3em;   /* checkbox to rõ hơn */
+  margin-right: .6rem;
+}
+
+.filter-card .vstack div {
+  padding: .25rem 0; /* tạo khoảng cách giữa các dòng */
+}
+
+
+

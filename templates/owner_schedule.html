@@ -1,0 +1,405 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern Header */
+  .page-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .page-header-content h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-content p {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  /* Button styling */
+  .btn-custom-primary {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-custom-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+  }
+  
+  .btn-custom-secondary {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-custom-secondary:hover {
+    background: rgba(255,255,255,0.3);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-3px);
+  }
+  
+  /* Card styling */
+  .schedule-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .schedule-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  
+  .schedule-card .card-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    padding: 1.5rem;
+  }
+  
+  .schedule-card .card-header h5 {
+    color: white;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  
+  .schedule-card .card-header i {
+    font-size: 1.5rem;
+  }
+  
+  /* Schedule items */
+  .schedule-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .schedule-item {
+    border-bottom: 2px solid rgba(14, 165, 233, 0.1);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  
+  .schedule-item:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(255,255,255,1));
+    transform: translateX(8px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(14, 165, 233, 0.2);
+    border-left: 5px solid #0ea5e9;
+  }
+  
+  .schedule-item:last-child {
+    border-bottom: none;
+  }
+  
+  .ship-date {
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .ship-date-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 0.25rem;
+  }
+  
+  .customer-badge {
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .customer-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  
+  .customer-badge.alice {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+  
+  .customer-badge.bob {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+  }
+  
+  .order-id {
+    font-weight: 900;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #0f172a, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .order-id-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 0.25rem;
+  }
+  
+  .order-items {
+    font-size: 1rem;
+    color: #6b7280;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .order-items i {
+    color: #0ea5e9;
+    font-size: 1.2rem;
+  }
+  
+  .badge-late, .badge-ontime {
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+  }
+  
+  .badge-late:hover, .badge-ontime:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+  
+  .badge-late {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+  }
+  
+  .badge-ontime {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+  
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .empty-state-card i {
+    font-size: 5rem;
+    color: #d1d5db;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .empty-state-card h5 {
+    color: #1f2937;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-state-card p {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .empty-state-card .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header-wrapper">
+  <div class="page-header-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h3 class="mb-0"><i class="bi bi-calendar3-range me-2"></i>Lịch giao đề xuất</h3>
+      <p class="mb-0">Thời gian giao hàng được lập từ tiến trình P6</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-custom-secondary" href="{{ url_for('owner.dashboard') }}">
+        <i class="bi bi-arrow-left me-1"></i> Dashboard
+      </a>
+      <a class="btn btn-custom-primary" href="{{ url_for('process', pid='P6') }}">
+        <i class="bi bi-calendar-check me-1"></i> Chạy lại P6
+      </a>
+    </div>
+  </div>
+</div>
+
+{% set delivery_schedule = [] %}
+{% if snapshot and snapshot.schedule and snapshot.schedule.delivery_schedule %}
+  {% if snapshot.schedule.delivery_schedule is iterable and snapshot.schedule.delivery_schedule is not string %}
+    {% set delivery_schedule = snapshot.schedule.delivery_schedule %}
+  {% endif %}
+{% endif %}
+
+{% if delivery_schedule %}
+  <!-- Schedule List -->
+  <div class="schedule-card">
+    <div class="card-header">
+      <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Chi tiết lịch giao</h5>
+    </div>
+    <div class="card-body" style="background: linear-gradient(to bottom, rgba(14, 165, 233, 0.02), rgba(255,255,255,1));">
+      {% for schedule in delivery_schedule %}
+        <div class="schedule-item">
+          <div class="row align-items-center">
+            <div class="col-md-2">
+              <div class="ship-date">{{ schedule.ship_date or 'N/A' }}</div>
+              <div class="ship-date-label">Ngày giao</div>
+            </div>
+            
+            <div class="col-md-2">
+              {% if schedule.customer == 'alice' %}
+                <span class="customer-badge alice">
+                  <i class="bi bi-person-fill me-1"></i>{{ schedule.customer|upper }}
+                </span>
+              {% elif schedule.customer == 'bob' %}
+                <span class="customer-badge bob">
+                  <i class="bi bi-person-fill me-1"></i>{{ schedule.customer|upper }}
+                </span>
+              {% else %}
+                <span class="badge bg-secondary">{{ schedule.customer|upper }}</span>
+              {% endif %}
+            </div>
+            
+            <div class="col-md-2">
+              <div class="order-id">#{{ schedule.order_id }}</div>
+              <div class="order-id-label">Mã đơn</div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="order-items">
+                <i class="bi bi-box-seam"></i>
+                <span>Có mặt hàng</span>
+              </div>
+            </div>
+            
+            <div class="col-md-2 text-end">
+              {% if schedule.late %}
+                <span class="badge-late badge"><i class="bi bi-exclamation-triangle me-1"></i>Có thể trễ</span>
+              {% else %}
+                <span class="badge-ontime badge"><i class="bi bi-check-circle me-1"></i>Đúng hạn</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+{% else %}
+  <div class="empty-state-card">
+    <i class="bi bi-calendar-x"></i>
+    <h5>Chưa có lịch giao</h5>
+    <p>Chạy tiến trình P6 để tạo lịch giao hàng.</p>
+    <a href="{{ url_for('process', pid='P6') }}" class="btn btn-primary">
+      <i class="bi bi-play-circle me-1"></i> Chạy P6 ngay
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}
+

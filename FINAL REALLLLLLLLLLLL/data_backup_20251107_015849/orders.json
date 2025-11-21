@@ -1,0 +1,142 @@
+[
+  {
+    "id": "6B96F754",
+    "customer": "alice",
+    "created_at": "2025-11-06T22:44:14",
+    "lines": [
+      {
+        "sku": "MF01",
+        "qty": 13,
+        "price": 480000
+      },
+      {
+        "sku": "MF02",
+        "qty": 1,
+        "price": 258000
+      },
+      {
+        "sku": "MF03",
+        "qty": 1,
+        "price": 370000
+      },
+      {
+        "sku": "MF04",
+        "qty": 9,
+        "price": 420000
+      }
+    ],
+    "total": 10648000,
+    "status": "Không đủ khả năng đáp ứng",
+    "window": {
+      "min": 1,
+      "max": 5
+    },
+    "reject_reason": "Vượt quá khả năng cung cấp"
+  },
+  {
+    "id": "24A32B33",
+    "customer": "alice",
+    "created_at": "2025-11-06T22:44:32",
+    "lines": [
+      {
+        "sku": "SF01",
+        "qty": 11,
+        "price": 380000
+      },
+      {
+        "sku": "SF02",
+        "qty": 11,
+        "price": 195000
+      },
+      {
+        "sku": "SF03",
+        "qty": 12,
+        "price": 85000
+      }
+    ],
+    "total": 7345000,
+    "status": "Đủ khả năng đáp ứng",
+    "window": {
+      "min": 1,
+      "max": 5
+    }
+  },
+  {
+    "id": "0F9BE782",
+    "customer": "alice",
+    "created_at": "2025-11-06T22:45:01",
+    "lines": [
+      {
+        "sku": "SF05",
+        "qty": 22,
+        "price": 220000
+      },
+      {
+        "sku": "SF06",
+        "qty": 25,
+        "price": 450000
+      },
+      {
+        "sku": "SF07",
+        "qty": 31,
+        "price": 189000
+      }
+    ],
+    "total": 21949000,
+    "status": "Không đủ khả năng đáp ứng",
+    "window": {
+      "min": 1,
+      "max": 5
+    },
+    "reject_reason": "Không đáp ứng yêu cầu chất lượng"
+  },
+  {
+    "id": "5FFCA05E",
+    "customer": "alice",
+    "created_at": "2025-11-06T22:45:21",
+    "lines": [
+      {
+        "sku": "FF05",
+        "qty": 9,
+        "price": 130000
+      },
+      {
+        "sku": "FF06",
+        "qty": 8,
+        "price": 90000
+      },
+      {
+        "sku": "FF07",
+        "qty": 5,
+        "price": 110000
+      },
+      {
+        "sku": "FF08",
+        "qty": 1,
+        "price": 96000
+      },
+      {
+        "sku": "SF10",
+        "qty": 8,
+        "price": 165000
+      },
+      {
+        "sku": "SF11",
+        "qty": 7,
+        "price": 175000
+      },
+      {
+        "sku": "SF12",
+        "qty": 44,
+        "price": 195000
+      }
+    ],
+    "total": 13661000,
+    "status": "Không đủ khả năng đáp ứng",
+    "window": {
+      "min": 1,
+      "max": 5
+    },
+    "reject_reason": "Hết hàng trong kho"
+  }
+]

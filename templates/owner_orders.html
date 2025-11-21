@@ -1,0 +1,561 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<style>
+  /* Đơn giản hóa style, giữ hiệu ứng bảng, popup, badge, modal như cũ */
+  .order-details-btn { background: none; border: none; color: #0ea5e9; font-size: 1.4rem; cursor: pointer; transition: all 0.3s ease; }
+  .order-details-btn:hover { transform: scale(1.1); color: #0284c7; }
+  .order-details-content { display: none; position: absolute; left: 0; z-index: 1000; background: var(--card-bg, #fff); min-width: 350px; box-shadow: 0 10px 20px rgba(0,0,0,0.07); border-radius: 14px; padding: 1rem; transition: all 0.3s ease; }
+  .order-details-dropdown.open .order-details-content { display: block; }
+  .badge { font-size: .95rem; font-weight: 600; border-radius: 18px; padding: .3em 1.1em; }
+  .badge.bg-success { background: linear-gradient(135deg, #22c55e,#16a34a)!important; }
+  .badge.bg-danger { background: linear-gradient(135deg, #ef4444,#dc2626)!important; }
+  .badge.bg-warning { background: linear-gradient(135deg, #ffd600,#ffa000)!important; color:#212529; }
+  
+  /* Dark mode cho orders page */
+  [data-theme="dark"] .order-details-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  
+  [data-theme="dark"] .order-details-btn {
+    color: #3b82f6;
+  }
+  
+  [data-theme="dark"] .order-details-btn:hover {
+    color: #60a5fa;
+  }
+  
+  [data-theme="dark"] .table {
+    color: var(--text-primary);
+  }
+  
+  [data-theme="dark"] .table-responsive {
+    border-color: var(--border-color);
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">🧾 Đơn hàng</h2>
+    <div class="d-flex gap-2 align-items-center">
+      <div class="text-muted small me-3">
+        <kbd>Ctrl+K</kbd> để tìm kiếm
+      </div>
+      {% if orders %}
+      <div class="btn-group">
+        <button type="button" class="btn btn-outline-success btn-sm" onclick="exportOrders('csv')" title="Xuất CSV">
+          <i class="bi bi-filetype-csv me-1"></i>CSV
+        </button>
+        <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportOrders('excel')" title="Xuất Excel">
+          <i class="bi bi-file-earmark-spreadsheet me-1"></i>Excel
+        </button>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- Search and Filter Section -->
+  {% if orders %}
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="searchOrders" class="form-label">
+            <i class="bi bi-search me-1"></i>Tìm kiếm
+          </label>
+          <input type="text" 
+                 class="form-control" 
+                 id="searchOrders" 
+                 placeholder="🔍 Tìm theo mã đơn, khách hàng, tổng tiền..."
+                 aria-label="Tìm kiếm đơn hàng"
+                 aria-describedby="searchHelp">
+          <small id="searchHelp" class="form-text text-muted">Nhập từ khóa để tìm kiếm</small>
+        </div>
+        <div class="col-md-3">
+          <label for="filterStatus" class="form-label">
+            <i class="bi bi-funnel me-1"></i>Trạng thái
+          </label>
+          <select class="form-select" id="filterStatus" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            <option value="NEW">Mới</option>
+            <option value="Đang xử lý">Đang xử lý</option>
+            <option value="Đủ khả năng đáp ứng">Đủ khả năng đáp ứng</option>
+            <option value="Đã xác nhận">Đã xác nhận</option>
+            <option value="Không đủ khả năng đáp ứng">Không đủ khả năng đáp ứng</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="filterDate" class="form-label">
+            <i class="bi bi-calendar me-1"></i>Ngày tạo
+          </label>
+          <input type="date" 
+                 class="form-control" 
+                 id="filterDate" 
+                 placeholder="Lọc theo ngày"
+                 aria-label="Lọc theo ngày tạo">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-outline-secondary w-100" 
+                  id="resetFilters" 
+                  onclick="resetFilters()"
+                  aria-label="Đặt lại bộ lọc">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+          </button>
+        </div>
+      </div>
+      <div class="mt-3">
+        <small class="text-muted">
+          <span id="filterResultsCount">{{ orders|length }}</span> đơn hàng được hiển thị
+        </small>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  
+  {% if not orders %}
+    <div class="alert alert-info text-center" role="alert">
+      <i class="bi bi-inbox me-2"></i>Hiện tại chưa có đơn hàng.
+    </div>
+  {% else %}
+  <div class="table-responsive border rounded shadow">
+    <table class="table table-sm table-hover mb-0">
+      <thead class="table-primary">
+        <tr>
+          <th>#</th><th>Khách</th><th>Thời gian</th><th class="text-end">Tổng</th><th class="text-center">Trạng thái</th><th class="text-center">Chi tiết</th><th class="text-center">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTableBody">
+      {% for o in orders %}
+        <tr class="order-row" 
+            data-order-id="{{ o.id }}"
+            data-customer="{{ o.customer|lower }}"
+            data-status="{{ o.status }}"
+            data-total="{{ o.total }}"
+            data-date="{{ o.created_at.split('T')[0] if 'T' in o.created_at else o.created_at }}">
+          <td><code class="text-primary fw-bold">{{ o.id }}</code></td>
+          <td>{{ o.customer }}</td>
+          <td class="text-muted"><i class="bi bi-calendar3 me-1"></i><small>{{ o.created_at.split('T')[0] if 'T' in o.created_at else o.created_at }}</small></td>
+          <td class="text-end fw-bold"><span class="text-success fs-6">{{ "{:,}".format(o.total) }}₫</span></td>
+          <td class="text-center" id="status-{{ o.id }}">
+            {% if o.status=='NEW' %}
+              <span class="badge bg-warning">MỚI</span>
+            {% elif o.status=='Đang xử lý' %}
+              <span class="badge bg-warning">ĐANG XỬ LÝ</span>
+            {% elif o.status=='Đủ khả năng đáp ứng' %}
+              <span class="badge bg-success">ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>
+            {% elif o.status=='Đã xác nhận' %}
+              <span class="badge bg-success">ĐÃ XÁC NHẬN</span>
+            {% elif o.status=='Không đủ khả năng đáp ứng' %}
+              <span class="badge bg-danger">KHÔNG ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>
+              {% if o.get('reject_reason') %}<br><small class="text-muted"><i class="bi bi-info-circle"></i> {{ o.reject_reason }}</small>{% endif %}
+            {% else %}
+              <span class="badge bg-secondary">{{ o.status }}</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            <div class="order-details-dropdown" style="display:inline-block; position:relative;">
+              <button class="order-details-btn" type="button" onclick="this.parentElement.classList.toggle('open')"><i class="bi bi-info-circle"></i></button>
+              <div class="order-details-content">
+                <div class="order-details-header"><b>Chi tiết đơn #{{ o.id }}</b></div>
+                {% if o.get('lines') %}
+                  <ul class="list-unstyled small">
+                    {% for line in o.lines %}
+                      <li>{{ line.sku }} x {{ line.qty }} × {{ '{:,}'.format(line.price) }}₫</li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <div class="text-muted">Không có chi tiết</div>
+                {% endif %}
+                <div style="font-weight:700;color:#0f172a;font-size:1.02rem;">Tổng: {{ '{:,}'.format(o.total) }}₫</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center">
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" 
+                      class="btn btn-success px-3 py-1 confirm-order-btn" 
+                      data-order-id="{{ o.id }}" 
+                      data-action-url="{{ url_for('owner.orders_update', oid=o.id, action='confirm') }}"
+                      aria-label="Duyệt đơn hàng {{ o.id }}"
+                      aria-describedby="order-{{ o.id }}-desc"
+                      {% if o.status!='NEW' %}disabled{% endif %}>
+                <span class="btn-text">Duyệt</span>
+              </button>
+              <span id="order-{{ o.id }}-desc" class="visually-hidden">
+                Đơn hàng của khách hàng {{ o.customer }}, tổng giá trị {{ "{:,}".format(o.total) }}đ
+              </span>
+              <button type="button" 
+                      class="btn btn-danger px-3 py-1 reject-order-btn" 
+                      data-order-id="{{ o.id }}"
+                      data-action-url="{{ url_for('owner.orders_update', oid=o.id, action='reject') }}"
+                      aria-label="Từ chối đơn hàng {{ o.id }}"
+                      {% if o.status=='NEW' %}onclick="openRejectModal('{{ o.id }}', this.dataset.actionUrl)"{% else %}disabled{% endif %}>
+                Từ chối
+              </button>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+<!-- Modal từ chối đơn hàng -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="rejectModalLabel">Từ chối đơn hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" id="rejectForm">
+        <div class="modal-body">
+          <p>Vui lòng chọn lý do từ chối đơn hàng:</p>
+          <div class="mb-3">
+            <select class="form-select" name="reject_reason" id="reject_reason" required>
+              <option value="">-- Chọn lý do --</option>
+              <option value="Vượt quá khả năng cung cấp">Vượt quá khả năng cung cấp</option>
+              <option value="Không đáp ứng yêu cầu chất lượng">Không đáp ứng yêu cầu chất lượng</option>
+              <option value="Hết hàng trong kho">Hết hàng trong kho</option>
+              <option value="Thông tin đơn hàng không hợp lệ">Thông tin đơn hàng không hợp lệ</option>
+              <option value="OTHER">Lý do khác</option>
+            </select>
+          </div>
+          <div class="mb-3" id="custom_reason_div" style="display: none;">
+            <label for="custom_reason" class="form-label">Nhập lý do tùy chỉnh:</label>
+            <textarea class="form-control" name="custom_reason" id="custom_reason" rows="3" placeholder="Nhập lý do từ chối..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-danger" id="rejectSubmitBtn">
+            <span class="btn-text">Xác nhận từ chối</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// Search and Filter Functionality
+// ==========================================
+function filterOrders() {
+  const searchTerm = document.getElementById('searchOrders').value.toLowerCase().trim();
+  const statusFilter = document.getElementById('filterStatus').value;
+  const dateFilter = document.getElementById('filterDate').value;
+  const rows = document.querySelectorAll('.order-row');
+  let visibleCount = 0;
+  
+  rows.forEach(row => {
+    const orderId = row.dataset.orderId.toLowerCase();
+    const customer = row.dataset.customer;
+    const status = row.dataset.status;
+    const total = row.dataset.total;
+    const date = row.dataset.date;
+    
+    let matches = true;
+    
+    // Search filter
+    if (searchTerm) {
+      matches = matches && (
+        orderId.includes(searchTerm) ||
+        customer.includes(searchTerm) ||
+        total.includes(searchTerm.replace(/[^\d]/g, ''))
+      );
+    }
+    
+    // Status filter
+    if (statusFilter && matches) {
+      matches = matches && (status === statusFilter);
+    }
+    
+    // Date filter
+    if (dateFilter && matches) {
+      matches = matches && (date === dateFilter);
+    }
+    
+    // Show/hide row
+    if (matches) {
+      row.style.display = '';
+      visibleCount++;
+    } else {
+      row.style.display = 'none';
+    }
+  });
+  
+  // Update count
+  document.getElementById('filterResultsCount').textContent = visibleCount;
+  
+  // Show message if no results
+  const tbody = document.getElementById('ordersTableBody');
+  let noResultsMsg = document.getElementById('noResultsMessage');
+  if (visibleCount === 0 && rows.length > 0) {
+    if (!noResultsMsg) {
+      noResultsMsg = document.createElement('tr');
+      noResultsMsg.id = 'noResultsMessage';
+      noResultsMsg.innerHTML = `
+        <td colspan="7" class="text-center py-5">
+          <i class="bi bi-search" style="font-size: 3rem; color: #cbd5e1;"></i>
+          <p class="mt-3 text-muted">Không tìm thấy đơn hàng nào phù hợp</p>
+          <button class="btn btn-sm btn-outline-primary" onclick="resetFilters()">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Đặt lại bộ lọc
+          </button>
+        </td>
+      `;
+      tbody.appendChild(noResultsMsg);
+    }
+    noResultsMsg.style.display = '';
+  } else if (noResultsMsg) {
+    noResultsMsg.style.display = 'none';
+  }
+}
+
+function resetFilters() {
+  document.getElementById('searchOrders').value = '';
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterDate').value = '';
+  filterOrders();
+  document.getElementById('searchOrders').focus();
+}
+
+// Initialize filters
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('searchOrders');
+  const statusSelect = document.getElementById('filterStatus');
+  const dateInput = document.getElementById('filterDate');
+  
+  if (searchInput) {
+    searchInput.addEventListener('input', filterOrders);
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        this.value = '';
+        filterOrders();
+      }
+    });
+  }
+  
+  if (statusSelect) {
+    statusSelect.addEventListener('change', filterOrders);
+  }
+  
+  if (dateInput) {
+    dateInput.addEventListener('change', filterOrders);
+  }
+});
+
+// ==========================================
+// Đóng popup chi tiết khi click ra ngoài
+// ==========================================
+window.addEventListener('click', function(e){
+  document.querySelectorAll('.order-details-dropdown.open').forEach(dd=>{
+    if (!dd.contains(e.target)) dd.classList.remove('open');
+  })
+});
+
+// Mở modal từ chối
+function openRejectModal(orderId, rejectUrl) {
+  const modalEl = document.getElementById('rejectModal');
+  const modal = new bootstrap.Modal(modalEl);
+  const form = document.getElementById('rejectForm');
+  
+  // Reset form
+  form.reset();
+  document.getElementById('custom_reason_div').style.display = 'none';
+  document.getElementById('custom_reason').required = false;
+  
+  // Tạo URL động với fallback
+  form.action = rejectUrl || (`/owner/orders/${orderId}/reject`);
+  
+  modal.show();
+}
+
+// Reset form khi modal đóng
+document.getElementById('rejectModal').addEventListener('hidden.bs.modal', function() {
+  const form = document.getElementById('rejectForm');
+  form.reset();
+  document.getElementById('custom_reason_div').style.display = 'none';
+  document.getElementById('custom_reason').required = false;
+});
+
+// Hiển thị/ẩn textarea lý do tùy chỉnh
+document.getElementById('reject_reason').addEventListener('change', function() {
+  const customDiv = document.getElementById('custom_reason_div');
+  if (this.value === 'OTHER') {
+    customDiv.style.display = 'block';
+    document.getElementById('custom_reason').required = true;
+  } else {
+    customDiv.style.display = 'none';
+    document.getElementById('custom_reason').required = false;
+    document.getElementById('custom_reason').value = '';
+  }
+});
+
+// Xử lý AJAX cho nút Duyệt
+document.addEventListener('DOMContentLoaded', function() {
+  // Xử lý nút Duyệt
+  document.querySelectorAll('.confirm-order-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const orderId = this.getAttribute('data-order-id');
+      const actionUrl = this.dataset.actionUrl || `/owner/orders/${orderId}/confirm`;
+      if (!orderId || this.disabled) return;
+      
+      // Set loading state
+      const btnText = this.querySelector('.btn-text') || this;
+      const originalText = btnText.textContent;
+      setButtonLoading(this, true, originalText);
+      
+      // Gửi AJAX request
+      fetch(actionUrl, {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: ''
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Cập nhật trạng thái
+          const statusCell = document.getElementById(`status-${orderId}`);
+          if (statusCell) {
+            statusCell.innerHTML = '<span class="badge bg-success">ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>';
+          }
+          
+          // Disable cả nút Từ chối
+          const rejectBtn = this.nextElementSibling;
+          if (rejectBtn) {
+            rejectBtn.disabled = true;
+          }
+          
+          // Hiển thị thông báo
+          showEnhancedAlert(data.message || 'Đã duyệt đơn hàng thành công', 'success');
+        } else {
+          showEnhancedAlert(data.message || 'Có lỗi xảy ra', 'error');
+          setButtonLoading(this, false, originalText);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showEnhancedAlert('Có lỗi xảy ra khi duyệt đơn hàng. Vui lòng thử lại.', 'error');
+        setButtonLoading(this, false, originalText);
+      });
+    });
+  });
+  
+  // Xử lý form từ chối với AJAX
+  const rejectForm = document.getElementById('rejectForm');
+  if (rejectForm) {
+    rejectForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const orderId = this.action.split('/').slice(-2, -1)[0];
+      
+      // Set loading state
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const btnText = submitBtn.querySelector('.btn-text') || submitBtn;
+      const originalText = btnText.textContent;
+      setButtonLoading(submitBtn, true, originalText);
+      
+      fetch(this.action, {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Đóng modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
+          if (modal) modal.hide();
+          
+          // Cập nhật trạng thái
+          const statusCell = document.getElementById(`status-${orderId}`);
+          if (statusCell) {
+            let rejectReasonHtml = '';
+            if (data.reject_reason) {
+              rejectReasonHtml = `<br><small class="text-muted"><i class="bi bi-info-circle"></i> ${data.reject_reason}</small>`;
+            }
+            statusCell.innerHTML = `<span class="badge bg-danger">KHÔNG ĐỦ KHẢ NĂNG ĐÁP ỨNG</span>${rejectReasonHtml}`;
+          }
+          
+          // Disable các nút
+          const confirmBtn = document.querySelector(`.confirm-order-btn[data-order-id="${orderId}"]`);
+          const rejectBtn = confirmBtn ? confirmBtn.nextElementSibling : null;
+          if (confirmBtn) confirmBtn.disabled = true;
+          if (rejectBtn) rejectBtn.disabled = true;
+          
+          // Hiển thị thông báo
+          showEnhancedAlert(data.message || 'Đã từ chối đơn hàng', 'success');
+        } else {
+          showEnhancedAlert(data.message || 'Có lỗi xảy ra', 'error');
+          setButtonLoading(submitBtn, false, originalText);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showEnhancedAlert('Có lỗi xảy ra khi từ chối đơn hàng. Vui lòng thử lại.', 'error');
+        setButtonLoading(submitBtn, false, originalText);
+      });
+    });
+  }
+});
+
+// showAlert đã được thay thế bằng showEnhancedAlert từ owner_base.html
+
+  // ==========================================
+  // Export Orders to CSV/Excel
+  // ==========================================
+  window.exportOrders = function(format) {
+    const visibleRows = Array.from(document.querySelectorAll('.order-row')).filter(row => row.style.display !== 'none');
+    const data = [];
+    
+    // Header
+    data.push(['Mã đơn', 'Khách hàng', 'Tổng tiền', 'Trạng thái', 'Ngày tạo']);
+    
+    // Data rows
+    visibleRows.forEach(row => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length >= 4) {
+        const orderId = cells[0].textContent.trim();
+        const customer = cells[1].textContent.trim();
+        const total = cells[2].textContent.trim();
+        const status = cells[3].textContent.trim();
+        const date = cells[4] ? cells[4].textContent.trim() : '';
+        
+        data.push([orderId, customer, total, status, date]);
+      }
+    });
+    
+    // Convert to CSV
+    const csvContent = data.map(row => 
+      row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+    ).join('\n');
+    
+    // Add BOM for Excel UTF-8 support
+    const BOM = '\uFEFF';
+    const blob = new Blob([BOM + csvContent], { 
+      type: format === 'excel' ? 'application/vnd.ms-excel;charset=utf-8;' : 'text/csv;charset=utf-8;' 
+    });
+    
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `don_hang_${new Date().toISOString().split('T')[0]}.${format === 'excel' ? 'xls' : 'csv'}`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+</script>
+{% endblock %}

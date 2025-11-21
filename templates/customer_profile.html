@@ -1,0 +1,283 @@
+{% extends "customer_base.html" %}
+{% block title %}Thông tin giao hàng{% endblock %}
+
+{% block extra_head %}
+<style>
+  .profile-card {
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(22,163,74,0.15);
+    background: white;
+    overflow: hidden;
+  }
+  
+  .profile-header {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    padding: 3rem 2rem;
+    color: white;
+    text-align: center;
+    position: relative;
+  }
+  
+  .profile-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+  }
+  
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: 4px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .form-section {
+    padding: 2rem;
+  }
+  
+  .form-label {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .form-label i {
+    color: #16a34a;
+  }
+  
+  .form-control, .form-select {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 4px rgba(22,163,74,0.1);
+  }
+  
+  .input-group-custom {
+    position: relative;
+  }
+  
+  .input-group-custom i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    z-index: 10;
+  }
+  
+  .input-group-custom .form-control {
+    padding-left: 3rem;
+  }
+  
+  .btn-save {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 30px rgba(22,163,74,0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-save:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(22,163,74,0.4);
+  }
+  
+  .info-badge {
+    background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+    border-left: 4px solid #16a34a;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="profile-card">
+      <!-- Header -->
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <i class="bi bi-person-fill text-white"></i>
+        </div>
+        <h3 class="mb-2" style="position:relative;z-index:1">Thông tin giao hàng</h3>
+        <p class="mb-0 opacity-90" style="position:relative;z-index:1">
+          Điền đầy đủ để nhận hàng chính xác và nhanh chóng
+        </p>
+      </div>
+      
+      <!-- Form -->
+      <div class="form-section">
+        <div class="info-badge">
+          <div class="d-flex align-items-center mb-2">
+            <i class="bi bi-info-circle-fill text-success me-2"></i>
+            <strong>Cập nhật thông tin</strong>
+          </div>
+          <p class="mb-0 small text-muted">
+            Thông tin của bạn sẽ được bảo mật và chỉ dùng để giao hàng.
+          </p>
+        </div>
+        
+        <form method="post" id="profileForm">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category=='error' else 'success' }} d-flex align-items-center" role="alert">
+                  <i class="bi bi-{{ 'x-circle' if category=='error' else 'check-circle' }}-fill me-2"></i>
+                  {{ message }}
+                  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+          
+          <!-- Full Name -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="bi bi-person-badge"></i>
+              Họ và tên <span class="text-danger">*</span>
+            </label>
+            <div class="input-group-custom">
+              <i class="bi bi-person"></i>
+              <input name="full_name" class="form-control" value="{{ user.get('full_name', '') }}" 
+                     placeholder="Nhập họ và tên" required>
+            </div>
+          </div>
+          
+          <!-- Phone -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="bi bi-telephone"></i>
+              Số điện thoại <span class="text-danger">*</span>
+            </label>
+            <div class="input-group-custom">
+              <i class="bi bi-phone"></i>
+              <input name="phone" type="tel" class="form-control" value="{{ user.get('phone', '') }}" 
+                     placeholder="0901234567" required>
+            </div>
+          </div>
+          
+          <!-- Address -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="bi bi-geo-alt"></i>
+              Địa chỉ chi tiết <span class="text-danger">*</span>
+            </label>
+            <div class="input-group-custom">
+              <i class="bi bi-house-door"></i>
+              <input name="address_line" class="form-control" value="{{ user.get('address_line', '') }}" 
+                     placeholder="Số nhà, tên đường" required>
+            </div>
+          </div>
+          
+          <div class="section-title"><i class="bi bi-pin-map me-1"></i> Địa điểm</div>
+          
+          <!-- Location Row -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Phường/Xã <span class="text-danger">*</span></label>
+              <input name="ward" class="form-control" placeholder="Phường/Xã" 
+                     value="{{ user.get('ward', '') }}" required>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Quận/Huyện <span class="text-danger">*</span></label>
+              <input name="district" class="form-control" placeholder="Quận/Huyện" 
+                     value="{{ user.get('district', '') }}" required>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Tỉnh/Thành <span class="text-danger">*</span></label>
+              <input name="province" class="form-control" placeholder="Tỉnh/Thành" 
+                     value="{{ user.get('province', '') }}" required>
+            </div>
+          </div>
+          
+          <!-- Note -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="bi bi-chat-dots"></i>
+              Ghi chú thêm (tùy chọn)
+            </label>
+            <textarea name="note" class="form-control" rows="3" 
+                      placeholder="Ví dụ: Nhà ở trong ngõ, có cổng màu xanh...">{{ user.get('note', '') }}</textarea>
+          </div>
+          
+          <!-- Buttons -->
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-save text-white">
+              <i class="bi bi-check-circle me-2"></i>
+              Lưu thông tin
+            </button>
+            <a href="{{ url_for('customer.dashboard') }}" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-2"></i>
+              Quay lại Dashboard
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Quick Tips -->
+    <div class="card border-0 shadow-sm mt-3">
+      <div class="card-body">
+        <h6 class="text-success mb-3">
+          <i class="bi bi-lightbulb-fill me-2"></i>
+          Mẹo nhỏ
+        </h6>
+        <ul class="list-unstyled mb-0 small">
+          <li class="mb-2">
+            <i class="bi bi-check-circle text-success me-2"></i>
+            Điền địa chỉ càng chi tiết, giao hàng càng nhanh
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-check-circle text-success me-2"></i>
+            Số điện thoại đúng giúp nhân viên giao hàng liên hệ dễ dàng
+          </li>
+          <li>
+            <i class="bi bi-check-circle text-success me-2"></i>
+            Bạn có thể cập nhật thông tin bất cứ lúc nào
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

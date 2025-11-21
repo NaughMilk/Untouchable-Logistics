@@ -1,0 +1,77 @@
+{
+  "admin": {
+    "password_hash": "scrypt:32768:8:1$SFrcAjLcYJLYDLkL$00318d3ffe2505e030a0a725be43f255809f411c0962f839a2bc70013dac9ee63d55682d053047735f9da83dd1ed5f7eccc319ae613ba8e600158f8ba24da94f",
+    "role": "owner",
+    "created_at": "2025-11-06T22:20:24"
+  },
+  "alice": {
+    "password_hash": "scrypt:32768:8:1$0zDFUiUaJ9L7GQw9$160047725e5f9b6986e14329990a9d81e20f29ea50fb05711d0f933ad6118af77a776cd1960a6c8514362d26736df0b6c2af4d6b50dca864f997b208975f5ce3",
+    "role": "customer",
+    "created_at": "2025-11-06T22:20:24"
+  },
+  "bob": {
+    "password_hash": "scrypt:32768:8:1$gwd18aXTWx2CiPT0$524e26bd601a5d3b55a5ef1ad1cff5666c2fc52502948b813a5c38b11c012a065eedbd5f058d21a3f88b83a0ce8cf791880fa9eb4a9d3fdbf23791aa99f91196",
+    "role": "customer",
+    "created_at": "2025-10-29T15:27:51"
+  },
+  "lengochao": {
+    "password_hash": "scrypt:32768:8:1$sHOHZgtkWViNcDtl$a7d19c4de0ef6824f6b68317db20f0b41be26feb513631e5f0ee5c034efbf6fd8ba1ce775a0013d1bb479669420d4056409f1a1a2399deedcb2a5ef598f2954b",
+    "role": "customer",
+    "created_at": "2025-10-29T15:47:50"
+  },
+  "huydeptrai": {
+    "password_hash": "scrypt:32768:8:1$j9KYgvKvqLZYpWeO$8c9e0a238a803998f6d54cf7fb5aeb95113800c78c140e5c7dd8fb7ae99314603c729676420ec098faea08c1cf158df2aa1fd463e2e71766582a670af8d7b1b4",
+    "role": "customer",
+    "created_at": "2025-10-29T15:57:47"
+  },
+  "pipi~~": {
+    "password_hash": "scrypt:32768:8:1$ldTS5KhWyBfHLCDA$d7ca32fcaab53ab4a884741487f5d481d09891f0819ace01777294e1fdc86d7549f52aa6c1e5b9bd2ce5d5c0298259a3e6db4d871cdb0b8b7d525632f3e442b7",
+    "role": "customer",
+    "created_at": "2025-10-29T22:26:47"
+  },
+  "kt+t^2": {
+    "password_hash": "scrypt:32768:8:1$02E5Odo4Bc7xpukf$deac1d5f0394e6991711ea36dd7ab00dfd47c959afc4f1102991c9c21bf9c14b1064aba8a6e6dd53f8b405bcebe33841c32b97ba541a06558761d58348b9d7cf",
+    "role": "customer",
+    "created_at": "2025-10-29T22:30:28"
+  },
+  "tuibinhthuong": {
+    "password_hash": "scrypt:32768:8:1$mQaW7G2YYgvSj7cL$95c7d59a1aa6c5d5ea62874503dd7ed7b64cb7c58d43cc0686ae4d1c264ae6a2a6ea97f705e51e46793cce964e601d59b1c68b9a49c20e0c1dd3cfa377358622",
+    "role": "customer",
+    "created_at": "2025-11-05T23:08:56"
+  },
+  "demo1": {
+    "password_hash": "scrypt:32768:8:1$KUb448C3QOpLZCB7$bd3606fc1ed17180180916ea42c60ea55962eae28394ecc76de895ef91453a67521f4ac5ed9347ea48b895affca4e6caba488ae04785ca835b73bcc91677097a",
+    "role": "customer",
+    "created_at": "2025-11-07T15:30:22"
+  },
+  "demo2": {
+    "password_hash": "scrypt:32768:8:1$bslNc2ugQIAzipyl$63cde852e954a233d21d2809a14ec1ad982a580a64321e7876f4dcd3f98f85c4deb67597dbaedaa5d98b464fb2fb8901205fd27f6e3a9311dd634f71bb916b6b",
+    "role": "customer",
+    "created_at": "2025-11-07T15:36:10"
+  },
+  "demo3": {
+    "password_hash": "scrypt:32768:8:1$3zNBGb1Y4UR06rpx$04ca1b0cd22895c58e5980b802c32ae54d6ded9a9dda93d74e0ea780c3a8615474b76ca2e94d27ebc432069531ed55c8fb85b8934056ce18501876e6a618930e",
+    "role": "customer",
+    "created_at": "2025-11-07T15:36:41"
+  },
+  "demo4": {
+    "password_hash": "scrypt:32768:8:1$eIAK3EueNCiYTiD2$8e0507db66081ecfff62ddfed7d0a41494a028e614c7e115347b76ce92c69c124af1af261916a9dc16dddb9832399b627727118b9acdaed40f9095c9190c3f36",
+    "role": "customer",
+    "created_at": "2025-11-07T15:37:33"
+  },
+  "demo5": {
+    "password_hash": "scrypt:32768:8:1$IlxvKq5JA97JF1GW$7d76fa1b113faf9a44dd4a5766ecbead88eda2f895ee8370863e85747334b06d99c5db2f8cf5a9791c8a53f03113eefe70822a5a63b370de15049854087bf630",
+    "role": "customer",
+    "created_at": "2025-11-07T15:39:37"
+  },
+  "demo6": {
+    "password_hash": "scrypt:32768:8:1$S8UBeyg7PgaLTcUB$f7737bb04ece15fb956a6501600af23f3523bf0cbc477084e110d470c33d9adc83f1342c145badda0e700cfb34dcab219dbcf770569da469402a932adddc1708",
+    "role": "customer",
+    "created_at": "2025-11-07T15:41:39"
+  },
+  "demolancuoi": {
+    "password_hash": "scrypt:32768:8:1$Q9LHuaYTqt4IsAV8$f9bf0a4361e45b182716e28cd29ef0f16d5eb9c80b686192ba250abef7ce61177b7456f8b5fa48556cf42088cfce736999a06487b52abeeb99c9222d19bf5ea9",
+    "role": "customer",
+    "created_at": "2025-11-07T15:52:26"
+  }
+}

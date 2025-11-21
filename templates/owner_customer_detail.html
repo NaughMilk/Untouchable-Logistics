@@ -1,0 +1,893 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern Header */
+  .page-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .page-header-content h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-content p {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  .btn-back {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .btn-back:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    color: white;
+  }
+  
+  /* Profile Card */
+  .profile-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .profile-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    padding: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .profile-header::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    right: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: float 15s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-50px, 50px) rotate(180deg); }
+  }
+  
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .profile-name {
+    font-weight: 900;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  
+  .profile-username {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .profile-body {
+    padding: 2rem;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  
+  .info-item:hover {
+    transform: translateX(5px);
+    padding-left: 5px;
+  }
+  
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(2, 132, 199, 0.1));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0ea5e9;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+  }
+  
+  .info-content {
+    flex: 1;
+  }
+  
+  .info-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+  }
+  
+  .info-value {
+    font-size: 1.1rem;
+    color: #0f172a;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  
+  /* Stats Cards */
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .stat-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+  }
+  
+  .stat-card:nth-child(2)::before {
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  }
+  
+  .stat-card:nth-child(3)::before {
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #0ea5e9;
+  }
+  
+  .stat-card:nth-child(2) .stat-icon {
+    color: #22c55e;
+  }
+  
+  .stat-card:nth-child(3) .stat-icon {
+    color: #f59e0b;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Section Cards */
+  .section-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  .section-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    padding: 1.5rem;
+    border: none;
+  }
+  
+  .section-header h5 {
+    color: white;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    margin: 0;
+  }
+  
+  .section-header i {
+    font-size: 1.5rem;
+  }
+  
+  .section-body {
+    padding: 0;
+  }
+  
+  /* Tables */
+  .section-card .table {
+    margin: 0;
+  }
+  
+  .section-card thead th {
+    background: rgba(14, 165, 233, 0.05);
+    border-bottom: 3px solid #0ea5e9;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    padding: 1rem 1.5rem;
+  }
+  
+  .section-card tbody td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.05);
+  }
+  
+  .section-card tbody tr {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .section-card tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(255,255,255,1));
+    transform: translateX(8px) scale(1.01);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.15);
+  }
+  
+  .section-card tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .section-card tbody tr:active {
+    transform: translateX(8px) scale(0.98);
+  }
+  
+  .sku-cell {
+    font-weight: 700;
+    color: #0ea5e9;
+    font-size: 0.95rem;
+  }
+  
+  .product-name-cell {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 1rem;
+  }
+  
+  .qty-cell {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .spent-cell {
+    font-weight: 800;
+    color: #22c55e;
+    font-size: 1.1rem;
+  }
+  
+  .orders-count-cell {
+    font-weight: 700;
+    color: #f59e0b;
+  }
+  
+  .order-id-cell {
+    font-weight: 700;
+    color: #0ea5e9;
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+  }
+  
+  .order-total-cell {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .order-date-cell {
+    color: #64748b;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  
+  .order-date-cell .date-part {
+    display: block;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+  }
+  
+  .order-date-cell .time-part {
+    display: block;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+  
+  .delivery-window-cell {
+    color: #64748b;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .delivery-window-cell i {
+    color: #0ea5e9;
+    font-size: 1rem;
+  }
+  
+  .status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .status-badge::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  .status-badge:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .status-badge i {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+  }
+  
+  .status-badge span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .status-badge.confirmed {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+  }
+  
+  .status-badge.confirmed:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+  }
+  
+  .status-badge.rejected {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+  }
+  
+  .status-badge.rejected:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+  }
+  
+  .status-badge.new {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+  }
+  
+  .status-badge.new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+  }
+  
+  /* Empty State */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  .empty-state-card i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .empty-state-card h5 {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .empty-state-card p {
+    color: #94a3b8;
+    font-size: 1rem;
+  }
+  
+  /* Dark mode */
+  [data-theme="dark"] .profile-card,
+  [data-theme="dark"] .stat-card,
+  [data-theme="dark"] .section-card,
+  [data-theme="dark"] .empty-state-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  }
+  
+  [data-theme="dark"] .section-card thead th {
+    background: rgba(14, 165, 233, 0.1);
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .section-card tbody tr {
+    background-color: rgba(30, 41, 59, 0.5);
+  }
+  
+  [data-theme="dark"] .section-card tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(30, 41, 59, 0.95));
+  }
+  
+  [data-theme="dark"] .product-name-cell,
+  [data-theme="dark"] .order-total-cell {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .order-date-cell .date-part {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .order-date-cell .time-part {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .delivery-window-cell {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .delivery-window-cell i {
+    color: #0ea5e9;
+  }
+  
+  [data-theme="dark"] .info-value {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .info-label {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .stat-value {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .stat-label {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .empty-state-card h5 {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .empty-state-card p {
+    color: #64748b;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+{% if c %}
+<!-- Header -->
+<div class="page-header-wrapper">
+  <div class="page-header-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h3><i class="bi bi-person-badge-fill me-2"></i>Thông tin khách hàng</h3>
+      <p class="mb-0">Chi tiết khách hàng: {{ c.username }}</p>
+    </div>
+    <a class="btn btn-back" href="{{ url_for('owner.customers') }}">
+      <i class="bi bi-arrow-left me-2"></i>Quay lại
+    </a>
+  </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-container">
+  <div class="stat-card">
+    <i class="bi bi-receipt-cutoff stat-icon"></i>
+    <div class="stat-value">{{ orders|length }}</div>
+    <div class="stat-label">Tổng đơn hàng</div>
+  </div>
+  <div class="stat-card">
+    <i class="bi bi-check-circle-fill stat-icon"></i>
+    <div class="stat-value">{{ approved_orders|length }}</div>
+    <div class="stat-label">Đơn đã duyệt</div>
+  </div>
+  <div class="stat-card">
+    <i class="bi bi-bag-fill stat-icon"></i>
+    <div class="stat-value">{{ purchased_items|length }}</div>
+    <div class="stat-label">Mặt hàng đã mua</div>
+  </div>
+</div>
+
+<!-- Profile Card -->
+<div class="profile-card">
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <i class="bi bi-person-fill"></i>
+    </div>
+    <div class="profile-name">{{ c.full_name or c.username }}</div>
+    <div class="profile-username">@{{ c.username }}</div>
+  </div>
+  <div class="profile-body">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-hash"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">ID Khách hàng</div>
+            <div class="info-value">{{ c.id }}</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-person"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Username</div>
+            <div class="info-value">{{ c.username }}</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-person-badge"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Họ và tên</div>
+            <div class="info-value">{{ c.full_name or '—' }}</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Số điện thoại</div>
+            <div class="info-value">{{ c.phone or '—' }}</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-calendar-event"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Ngày tạo</div>
+            <div class="info-value">{{ c.created_at }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Địa chỉ</div>
+            <div class="info-value">
+              {% if c.address_line %}{{ c.address_line }}{% endif %}
+              {% if c.ward %}{% if c.address_line %}<br>{% endif %}{{ c.ward }}{% endif %}
+              {% if c.district %}{% if c.ward or c.address_line %}, {% endif %}{{ c.district }}{% endif %}
+              {% if c.province %}{% if c.district or c.ward or c.address_line %}, {% endif %}{{ c.province }}{% endif %}
+              {% if not c.address_line and not c.ward and not c.district and not c.province %}—{% endif %}
+            </div>
+          </div>
+        </div>
+        {% if c.note %}
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-chat-quote"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Ghi chú</div>
+            <div class="info-value">{{ c.note }}</div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hàng đã mua -->
+<div class="section-card">
+  <div class="section-header">
+    <h5 class="mb-0"><i class="bi bi-bag-check me-2"></i>Hàng đã mua (đơn đã phê duyệt)</h5>
+  </div>
+  <div class="section-body">
+    {% if purchased_items and purchased_items|length %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width:90px">SKU</th>
+            <th>Mặt hàng</th>
+            <th style="width:90px" class="text-end">Số lượng</th>
+            <th style="width:90px">Đơn vị</th>
+            <th style="width:130px" class="text-end">Đã chi</th>
+            <th style="width:100px" class="text-center">Số đơn</th>
+            <th style="width:160px">Mua gần nhất</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for it in purchased_items %}
+          <tr>
+            <td class="sku-cell">{{ it.sku }}</td>
+            <td class="product-name-cell">{{ it.name }}</td>
+            <td class="text-end qty-cell">{{ it.qty }}</td>
+            <td class="text-muted">{{ it.unit }}</td>
+            <td class="text-end spent-cell">{{ "{:,}".format(it.spent|int) }} đ</td>
+            <td class="text-center orders-count-cell">{{ it.orders_count }}</td>
+            <td class="text-muted">{{ it.last_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+      <i class="bi bi-bag-x"></i>
+      <h5>Chưa có mặt hàng nào được duyệt</h5>
+      <p>Khách hàng chưa có đơn hàng nào được phê duyệt.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Lịch sử đơn hàng -->
+<div class="section-card">
+  <div class="section-header">
+    <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>Lịch sử đơn hàng</h5>
+  </div>
+  <div class="section-body">
+    {% if orders and orders|length %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width:110px">Mã đơn</th>
+            <th style="width:160px">Thời gian</th>
+            <th style="width:110px" class="text-end">Tổng tiền</th>
+            <th style="width:120px">Trạng thái</th>
+            <th>Yêu cầu giao</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          <tr id="{{ o.id }}">
+            <td class="order-id-cell">#{{ o.id }}</td>
+            <td class="order-date-cell">
+              {% set created_at = o.created_at or '' %}
+              {% if created_at %}
+                {% if 'T' in created_at %}
+                  {% set date_part = created_at.split('T')[0] %}
+                  {% set time_part = created_at.split('T')[1].split('.')[0] if '.' in created_at.split('T')[1] else created_at.split('T')[1] %}
+                  <span class="date-part">{{ date_part }}</span>
+                  <span class="time-part">{{ time_part }}</span>
+                {% elif ' ' in created_at %}
+                  {% set parts = created_at.split(' ') %}
+                  <span class="date-part">{{ parts[0] }}</span>
+                  <span class="time-part">{{ parts[1] if parts|length > 1 else '' }}</span>
+                {% else %}
+                  <span class="date-part">{{ created_at }}</span>
+                {% endif %}
+              {% else %}
+                <span class="date-part">—</span>
+              {% endif %}
+            </td>
+            <td class="text-end order-total-cell">{{ "{:,}".format(o.total or 0) }} đ</td>
+            <td>
+              <span class="status-badge
+                {% if o.status=='CONFIRMED' %}confirmed
+                {% elif o.status=='REJECTED' %}rejected
+                {% else %}new{% endif %}">
+                {% if o.status=='CONFIRMED' %}
+                  <i class="bi bi-check-circle"></i><span>Đã duyệt</span>
+                {% elif o.status=='REJECTED' %}
+                  <i class="bi bi-x-circle"></i><span>Từ chối</span>
+                {% else %}
+                  <i class="bi bi-clock-history"></i><span>Mới</span>
+                {% endif %}
+              </span>
+            </td>
+            <td class="delivery-window-cell">
+              {% if o.window %}
+                <i class="bi bi-calendar-event"></i>
+                <span>{{ o.window.min }}–{{ o.window.max }} ngày</span>
+              {% else %}
+                <i class="bi bi-dash-circle"></i>
+                <span>—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+      <i class="bi bi-inbox"></i>
+      <h5>Chưa có đơn hàng</h5>
+      <p>Khách hàng chưa có đơn hàng nào.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% else %}
+<!-- Empty state for not found -->
+<div class="page-header-wrapper">
+  <div class="page-header-content">
+    <h3><i class="bi bi-exclamation-triangle-fill me-2"></i>Không tìm thấy khách hàng</h3>
+    <p class="mb-0">Khách hàng không tồn tại hoặc đã bị xóa.</p>
+  </div>
+</div>
+<div class="empty-state-card">
+  <i class="bi bi-person-x"></i>
+  <h5>Không tìm thấy thông tin</h5>
+  <p>Vui lòng quay lại danh sách khách hàng.</p>
+  <a class="btn btn-primary mt-3" href="{{ url_for('owner.customers') }}">
+    <i class="bi bi-arrow-left me-2"></i>Quay lại danh sách
+  </a>
+</div>
+{% endif %}
+
+{% endblock %}

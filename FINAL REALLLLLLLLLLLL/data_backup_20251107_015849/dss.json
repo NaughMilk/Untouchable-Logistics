@@ -1,0 +1,3486 @@
+{
+  "P2": {
+    "forecast": {
+      "FF01": {
+        "avg_per_day": 2.0714285714285716,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF02": {
+        "avg_per_day": 1.5714285714285714,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF03": {
+        "avg_per_day": 0.7142857142857143,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF04": {
+        "avg_per_day": 2.142857142857143,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF05": {
+        "avg_per_day": 0.7142857142857143,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF06": {
+        "avg_per_day": 1.1428571428571428,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF07": {
+        "avg_per_day": 1.0714285714285714,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "FF08": {
+        "avg_per_day": 1.1428571428571428,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF01": {
+        "avg_per_day": 0.42857142857142855,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF02": {
+        "avg_per_day": 0.21428571428571427,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF03": {
+        "avg_per_day": 0.14285714285714285,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF04": {
+        "avg_per_day": 0.14285714285714285,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF05": {
+        "avg_per_day": 1.7857142857142858,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MF06": {
+        "avg_per_day": 4.714285714285714,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MP01": {
+        "avg_per_day": 0.2857142857142857,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "MP02": {
+        "avg_per_day": 3.0,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF01": {
+        "avg_per_day": 6.285714285714286,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF02": {
+        "avg_per_day": 1.2857142857142858,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF03": {
+        "avg_per_day": 0.07142857142857142,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF04": {
+        "avg_per_day": 0.07142857142857142,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF05": {
+        "avg_per_day": 1.1428571428571428,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF06": {
+        "avg_per_day": 1.2857142857142858,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF07": {
+        "avg_per_day": 1.3571428571428572,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF08": {
+        "avg_per_day": 0.8571428571428571,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF09": {
+        "avg_per_day": 1.2857142857142858,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF10": {
+        "avg_per_day": 1.5,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF11": {
+        "avg_per_day": 0.8571428571428571,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      },
+      "SF12": {
+        "avg_per_day": 1.0714285714285714,
+        "horizon_days": 7,
+        "window_days": 14,
+        "method": "auto"
+      }
+    },
+    "generated_at": "2025-10-29 22:25",
+    "last_run": {
+      "ts": "2025-11-06T00:32:17",
+      "horizon_days": 7,
+      "window_days": 14,
+      "mode": "multi"
+    }
+  },
+  "P4": {
+    "plan_rows": [
+      {
+        "date": "2025-11-06",
+        "sku": "MF01",
+        "qty": 0,
+        "note": "Tồn 23 + Đang về 0 ≥ ROP 1 → chưa cần nhập",
+        "avg_per_day": 0.43,
+        "need_cycle": 3,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 23,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MF05",
+        "qty": 0,
+        "note": "Tồn 174 + Đang về 0 ≥ ROP 5 → chưa cần nhập",
+        "avg_per_day": 1.79,
+        "need_cycle": 12,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 174,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF06",
+        "qty": 0,
+        "note": "Tồn 170 + Đang về 0 ≥ ROP 4 → chưa cần nhập",
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 170,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF08",
+        "qty": 0,
+        "note": "Tồn 153 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 153,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MP01",
+        "qty": 0,
+        "note": "Tồn 121 + Đang về 0 ≥ ROP 1 → chưa cần nhập",
+        "avg_per_day": 0.29,
+        "need_cycle": 2,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 121,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF07",
+        "qty": 48,
+        "note": "Tồn 2 + Đang về 0 < ROP 4 (d̄·LT 3 + SS 1) → nhập tới 50",
+        "avg_per_day": 1.36,
+        "need_cycle": 10,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 2,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF01",
+        "qty": 0,
+        "note": "Tồn 93 + Đang về 0 ≥ ROP 5 → chưa cần nhập",
+        "avg_per_day": 2.07,
+        "need_cycle": 15,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 93,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF04",
+        "qty": 0,
+        "note": "Tồn 27 + Đang về 0 ≥ ROP 5 → chưa cần nhập",
+        "avg_per_day": 2.14,
+        "need_cycle": 15,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 27,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF05",
+        "qty": 50,
+        "note": "Tồn 0 + Đang về 0 < ROP 1 (d̄·LT 1 + SS 0) → nhập tới 50",
+        "avg_per_day": 0.71,
+        "need_cycle": 5,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF06",
+        "qty": 0,
+        "note": "Tồn 7 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 7,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MF02",
+        "qty": 0,
+        "note": "Tồn 101 + Đang về 0 ≥ ROP 0 → chưa cần nhập",
+        "avg_per_day": 0.21,
+        "need_cycle": 2,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 101,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MF06",
+        "qty": 0,
+        "note": "Tồn 91 + Đang về 0 ≥ ROP 12 → chưa cần nhập",
+        "avg_per_day": 4.71,
+        "need_cycle": 33,
+        "cycle_days": 7,
+        "rop": 12,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 91,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 3
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF02",
+        "qty": 0,
+        "note": "Tồn 69 + Đang về 0 ≥ ROP 4 → chưa cần nhập",
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 69,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF05",
+        "qty": 50,
+        "note": "Tồn 0 + Đang về 0 < ROP 3 (d̄·LT 2 + SS 1) → nhập tới 50",
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF09",
+        "qty": 0,
+        "note": "Tồn 8 + Đang về 0 ≥ ROP 4 → chưa cần nhập",
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 8,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF11",
+        "qty": 0,
+        "note": "Tồn 164 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 0.86,
+        "need_cycle": 6,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 164,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF02",
+        "qty": 0,
+        "note": "Tồn 32 + Đang về 0 ≥ ROP 4 → chưa cần nhập",
+        "avg_per_day": 1.57,
+        "need_cycle": 11,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 32,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF03",
+        "qty": 0,
+        "note": "Tồn 46 + Đang về 0 ≥ ROP 1 → chưa cần nhập",
+        "avg_per_day": 0.71,
+        "need_cycle": 5,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 46,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "FF07",
+        "qty": 0,
+        "note": "Tồn 189 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 1.07,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 189,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MF03",
+        "qty": 0,
+        "note": "Tồn 140 + Đang về 0 ≥ ROP 0 → chưa cần nhập",
+        "avg_per_day": 0.14,
+        "need_cycle": 1,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 140,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MF04",
+        "qty": 0,
+        "note": "Tồn 19 + Đang về 0 ≥ ROP 0 → chưa cần nhập",
+        "avg_per_day": 0.14,
+        "need_cycle": 1,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 19,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "MP02",
+        "qty": 50,
+        "note": "Tồn 0 + Đang về 0 < ROP 8 (d̄·LT 6 + SS 2) → nhập tới 50",
+        "avg_per_day": 3.0,
+        "need_cycle": 21,
+        "cycle_days": 7,
+        "rop": 8,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 2
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF01",
+        "qty": 45,
+        "note": "Tồn 5 + Đang về 0 < ROP 17 (d̄·LT 13 + SS 4) → nhập tới 50",
+        "avg_per_day": 6.29,
+        "need_cycle": 44,
+        "cycle_days": 7,
+        "rop": 17,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 5,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 4
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF08",
+        "qty": 0,
+        "note": "Tồn 18 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 0.86,
+        "need_cycle": 6,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 18,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF12",
+        "qty": 0,
+        "note": "Tồn 27 + Đang về 0 ≥ ROP 3 → chưa cần nhập",
+        "avg_per_day": 1.07,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 27,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF03",
+        "qty": 0,
+        "note": "Tồn 17 + Đang về 0 ≥ ROP 0 → chưa cần nhập",
+        "avg_per_day": 0.07,
+        "need_cycle": 0,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 17,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF04",
+        "qty": 0,
+        "note": "Tồn 114 + Đang về 0 ≥ ROP 0 → chưa cần nhập",
+        "avg_per_day": 0.07,
+        "need_cycle": 0,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 114,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0
+      },
+      {
+        "date": "2025-11-06",
+        "sku": "SF10",
+        "qty": 0,
+        "note": "Tồn 18 + Đang về 0 ≥ ROP 4 → chưa cần nhập",
+        "avg_per_day": 1.5,
+        "need_cycle": 10,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "stock": 18,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1
+      }
+    ],
+    "by_sku": {
+      "FF01": {
+        "date": "2025-11-06",
+        "sku": "FF01",
+        "qty_suggest": 0,
+        "avg_per_day": 2.07,
+        "need_cycle": 15,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 93 + Đang về 0 ≥ ROP 5 → chưa cần nhập"
+      },
+      "FF04": {
+        "date": "2025-11-06",
+        "sku": "FF04",
+        "qty_suggest": 0,
+        "avg_per_day": 2.14,
+        "need_cycle": 15,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 27 + Đang về 0 ≥ ROP 5 → chưa cần nhập"
+      },
+      "SF01": {
+        "date": "2025-11-06",
+        "sku": "SF01",
+        "qty_suggest": 45,
+        "avg_per_day": 6.29,
+        "need_cycle": 44,
+        "cycle_days": 7,
+        "rop": 17,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 4,
+        "note": "Tồn 5 + Đang về 0 < ROP 17 (d̄·LT 13 + SS 4) → nhập tới 50"
+      },
+      "FF06": {
+        "date": "2025-11-06",
+        "sku": "FF06",
+        "qty_suggest": 0,
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 7 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      },
+      "FF07": {
+        "date": "2025-11-06",
+        "sku": "FF07",
+        "qty_suggest": 0,
+        "avg_per_day": 1.07,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 189 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      },
+      "FF08": {
+        "date": "2025-11-06",
+        "sku": "FF08",
+        "qty_suggest": 0,
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 153 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      },
+      "MF01": {
+        "date": "2025-11-06",
+        "sku": "MF01",
+        "qty_suggest": 0,
+        "avg_per_day": 0.43,
+        "need_cycle": 3,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 23 + Đang về 0 ≥ ROP 1 → chưa cần nhập"
+      },
+      "MF05": {
+        "date": "2025-11-06",
+        "sku": "MF05",
+        "qty_suggest": 0,
+        "avg_per_day": 1.79,
+        "need_cycle": 12,
+        "cycle_days": 7,
+        "rop": 5,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 174 + Đang về 0 ≥ ROP 5 → chưa cần nhập"
+      },
+      "SF05": {
+        "date": "2025-11-06",
+        "sku": "SF05",
+        "qty_suggest": 50,
+        "avg_per_day": 1.14,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 0 + Đang về 0 < ROP 3 (d̄·LT 2 + SS 1) → nhập tới 50"
+      },
+      "SF07": {
+        "date": "2025-11-06",
+        "sku": "SF07",
+        "qty_suggest": 48,
+        "avg_per_day": 1.36,
+        "need_cycle": 10,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 2 + Đang về 0 < ROP 4 (d̄·LT 3 + SS 1) → nhập tới 50"
+      },
+      "SF12": {
+        "date": "2025-11-06",
+        "sku": "SF12",
+        "qty_suggest": 0,
+        "avg_per_day": 1.07,
+        "need_cycle": 8,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 27 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      },
+      "FF02": {
+        "date": "2025-11-06",
+        "sku": "FF02",
+        "qty_suggest": 0,
+        "avg_per_day": 1.57,
+        "need_cycle": 11,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 32 + Đang về 0 ≥ ROP 4 → chưa cần nhập"
+      },
+      "FF03": {
+        "date": "2025-11-06",
+        "sku": "FF03",
+        "qty_suggest": 0,
+        "avg_per_day": 0.71,
+        "need_cycle": 5,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 46 + Đang về 0 ≥ ROP 1 → chưa cần nhập"
+      },
+      "FF05": {
+        "date": "2025-11-06",
+        "sku": "FF05",
+        "qty_suggest": 50,
+        "avg_per_day": 0.71,
+        "need_cycle": 5,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 0 + Đang về 0 < ROP 1 (d̄·LT 1 + SS 0) → nhập tới 50"
+      },
+      "MF02": {
+        "date": "2025-11-06",
+        "sku": "MF02",
+        "qty_suggest": 0,
+        "avg_per_day": 0.21,
+        "need_cycle": 2,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 101 + Đang về 0 ≥ ROP 0 → chưa cần nhập"
+      },
+      "MF03": {
+        "date": "2025-11-06",
+        "sku": "MF03",
+        "qty_suggest": 0,
+        "avg_per_day": 0.14,
+        "need_cycle": 1,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 140 + Đang về 0 ≥ ROP 0 → chưa cần nhập"
+      },
+      "MF04": {
+        "date": "2025-11-06",
+        "sku": "MF04",
+        "qty_suggest": 0,
+        "avg_per_day": 0.14,
+        "need_cycle": 1,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 19 + Đang về 0 ≥ ROP 0 → chưa cần nhập"
+      },
+      "MF06": {
+        "date": "2025-11-06",
+        "sku": "MF06",
+        "qty_suggest": 0,
+        "avg_per_day": 4.71,
+        "need_cycle": 33,
+        "cycle_days": 7,
+        "rop": 12,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 3,
+        "note": "Tồn 91 + Đang về 0 ≥ ROP 12 → chưa cần nhập"
+      },
+      "MP01": {
+        "date": "2025-11-06",
+        "sku": "MP01",
+        "qty_suggest": 0,
+        "avg_per_day": 0.29,
+        "need_cycle": 2,
+        "cycle_days": 7,
+        "rop": 1,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 121 + Đang về 0 ≥ ROP 1 → chưa cần nhập"
+      },
+      "MP02": {
+        "date": "2025-11-06",
+        "sku": "MP02",
+        "qty_suggest": 50,
+        "avg_per_day": 3.0,
+        "need_cycle": 21,
+        "cycle_days": 7,
+        "rop": 8,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 2,
+        "note": "Tồn 0 + Đang về 0 < ROP 8 (d̄·LT 6 + SS 2) → nhập tới 50"
+      },
+      "SF02": {
+        "date": "2025-11-06",
+        "sku": "SF02",
+        "qty_suggest": 0,
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 69 + Đang về 0 ≥ ROP 4 → chưa cần nhập"
+      },
+      "SF03": {
+        "date": "2025-11-06",
+        "sku": "SF03",
+        "qty_suggest": 0,
+        "avg_per_day": 0.07,
+        "need_cycle": 0,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 17 + Đang về 0 ≥ ROP 0 → chưa cần nhập"
+      },
+      "SF04": {
+        "date": "2025-11-06",
+        "sku": "SF04",
+        "qty_suggest": 0,
+        "avg_per_day": 0.07,
+        "need_cycle": 0,
+        "cycle_days": 7,
+        "rop": 0,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 0,
+        "note": "Tồn 114 + Đang về 0 ≥ ROP 0 → chưa cần nhập"
+      },
+      "SF06": {
+        "date": "2025-11-06",
+        "sku": "SF06",
+        "qty_suggest": 0,
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 170 + Đang về 0 ≥ ROP 4 → chưa cần nhập"
+      },
+      "SF08": {
+        "date": "2025-11-06",
+        "sku": "SF08",
+        "qty_suggest": 0,
+        "avg_per_day": 0.86,
+        "need_cycle": 6,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 18 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      },
+      "SF09": {
+        "date": "2025-11-06",
+        "sku": "SF09",
+        "qty_suggest": 0,
+        "avg_per_day": 1.29,
+        "need_cycle": 9,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 8 + Đang về 0 ≥ ROP 4 → chưa cần nhập"
+      },
+      "SF10": {
+        "date": "2025-11-06",
+        "sku": "SF10",
+        "qty_suggest": 0,
+        "avg_per_day": 1.5,
+        "need_cycle": 10,
+        "cycle_days": 7,
+        "rop": 4,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 18 + Đang về 0 ≥ ROP 4 → chưa cần nhập"
+      },
+      "SF11": {
+        "date": "2025-11-06",
+        "sku": "SF11",
+        "qty_suggest": 0,
+        "avg_per_day": 0.86,
+        "need_cycle": 6,
+        "cycle_days": 7,
+        "rop": 3,
+        "order_up_to": 50,
+        "on_order": 0,
+        "lead_time_days": 2,
+        "ss_mode": "percent",
+        "safety_stock": 1,
+        "note": "Tồn 164 + Đang về 0 ≥ ROP 3 → chưa cần nhập"
+      }
+    },
+    "generated_at": "2025-10-29 22:25",
+    "last_run": {
+      "ts": "2025-11-06T00:31:25",
+      "mode": "multi",
+      "items": [
+        "MF01",
+        "MF05",
+        "SF06",
+        "FF08",
+        "MP01",
+        "SF07",
+        "FF01",
+        "FF04",
+        "FF05",
+        "FF06",
+        "MF02",
+        "MF06",
+        "SF02",
+        "SF05",
+        "SF09",
+        "SF11",
+        "FF02",
+        "FF03",
+        "FF07",
+        "MF03",
+        "MF04",
+        "MP02",
+        "SF01",
+        "SF08",
+        "SF12",
+        "SF03",
+        "SF04",
+        "SF10"
+      ],
+      "params": {
+        "cycle_days": 7,
+        "reorder_point": 0,
+        "order_up_to": 50,
+        "lead_time_days": 2,
+        "ss_mode": "percent"
+      },
+      "avg_per_day": {
+        "MF01": 0.43,
+        "MF05": 1.79,
+        "SF06": 1.29,
+        "FF08": 1.14,
+        "MP01": 0.29,
+        "SF07": 1.36,
+        "FF01": 2.07,
+        "FF04": 2.14,
+        "FF05": 0.71,
+        "FF06": 1.14,
+        "MF02": 0.21,
+        "MF06": 4.71,
+        "SF02": 1.29,
+        "SF05": 1.14,
+        "SF09": 1.29,
+        "SF11": 0.86,
+        "FF02": 1.57,
+        "FF03": 0.71,
+        "FF07": 1.07,
+        "MF03": 0.14,
+        "MF04": 0.14,
+        "MP02": 3.0,
+        "SF01": 6.29,
+        "SF08": 0.86,
+        "SF12": 1.07,
+        "SF03": 0.07,
+        "SF04": 0.07,
+        "SF10": 1.5
+      }
+    }
+  },
+  "P6": {
+    "delivery_schedule": [
+      {
+        "id": "SCH-99949D9F",
+        "order_id": "99949D9F",
+        "customer": "kt+t^2",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "FF01",
+            "qty": 1,
+            "price": 170000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "FF01",
+            "need": 1,
+            "have": 37,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "FF01",
+            "before": 93,
+            "need": 1,
+            "take": 1,
+            "after": 92,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF01",
+            "take": 1
+          }
+        ],
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_approved": true
+      },
+      {
+        "id": "SCH-15FF98AB",
+        "order_id": "15FF98AB",
+        "customer": "pipi~~",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "SF04",
+            "qty": 1,
+            "price": 125000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "SF04",
+            "need": 1,
+            "have": 20,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "SF04",
+            "before": 114,
+            "need": 1,
+            "take": 1,
+            "after": 113,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "SF04",
+            "take": 1
+          }
+        ],
+        "status_processing": true,
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_approved": true
+      },
+      {
+        "id": "SCH-BFDB777D",
+        "order_id": "BFDB777D",
+        "customer": "kt+t^2",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "MF06",
+            "qty": 1,
+            "price": 98000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "MF06",
+            "need": 1,
+            "have": 22,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "MF06",
+            "before": 91,
+            "need": 1,
+            "take": 1,
+            "after": 90,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "MF06",
+            "take": 1
+          }
+        ],
+        "status_processing": true,
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_approved": true
+      },
+      {
+        "id": "SCH-7F7F6BD8",
+        "order_id": "7F7F6BD8",
+        "customer": "bob",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "FF03",
+            "qty": 1,
+            "price": 150000
+          },
+          {
+            "sku": "MF01",
+            "qty": 1,
+            "price": 480000
+          },
+          {
+            "sku": "MF05",
+            "qty": 1,
+            "price": 125000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "lack": 1
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "FF03",
+            "need": 1,
+            "have": 49,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF01",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "take": 0,
+            "remain": 1
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "FF03",
+            "before": 46,
+            "need": 1,
+            "take": 1,
+            "after": 45,
+            "remain": 0
+          },
+          {
+            "sku": "MF01",
+            "before": 23,
+            "need": 1,
+            "take": 1,
+            "after": 22,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "before": 174,
+            "need": 1,
+            "take": 1,
+            "after": 173,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF03",
+            "take": 1
+          },
+          {
+            "sku": "MF01",
+            "take": 1
+          },
+          {
+            "sku": "MF05",
+            "take": 1
+          }
+        ],
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true
+      },
+      {
+        "id": "SCH-80DB5926",
+        "order_id": "80DB5926",
+        "customer": "lengochao",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "FF02",
+            "qty": 1,
+            "price": 240000
+          },
+          {
+            "sku": "MF04",
+            "qty": 1,
+            "price": 420000
+          },
+          {
+            "sku": "MF05",
+            "qty": 1,
+            "price": 125000
+          },
+          {
+            "sku": "MP01",
+            "qty": 1,
+            "price": 150000
+          },
+          {
+            "sku": "SF02",
+            "qty": 2,
+            "price": 195000
+          },
+          {
+            "sku": "SF06",
+            "qty": 1,
+            "price": 450000
+          },
+          {
+            "sku": "SF11",
+            "qty": 1,
+            "price": 175000
+          }
+        ],
+        "note": "Đơn bị từ chối: Vượt quá khả năng cung cấp",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "lack": 1
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "FF02",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF04",
+            "need": 1,
+            "have": 28,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "take": 0,
+            "remain": 1
+          },
+          {
+            "sku": "MP01",
+            "need": 1,
+            "have": 22,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF02",
+            "need": 2,
+            "have": 12,
+            "take": 2,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "need": 1,
+            "have": 47,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF11",
+            "need": 1,
+            "have": 37,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "FF02",
+            "before": 32,
+            "need": 1,
+            "take": 1,
+            "after": 31,
+            "remain": 0
+          },
+          {
+            "sku": "MF04",
+            "before": 19,
+            "need": 1,
+            "take": 1,
+            "after": 18,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "before": 173,
+            "need": 1,
+            "take": 1,
+            "after": 172,
+            "remain": 0
+          },
+          {
+            "sku": "MP01",
+            "before": 121,
+            "need": 1,
+            "take": 1,
+            "after": 120,
+            "remain": 0
+          },
+          {
+            "sku": "SF02",
+            "before": 69,
+            "need": 2,
+            "take": 2,
+            "after": 67,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "before": 170,
+            "need": 1,
+            "take": 1,
+            "after": 169,
+            "remain": 0
+          },
+          {
+            "sku": "SF11",
+            "before": 164,
+            "need": 1,
+            "take": 1,
+            "after": 163,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF02",
+            "take": 1
+          },
+          {
+            "sku": "MF04",
+            "take": 1
+          },
+          {
+            "sku": "MF05",
+            "take": 1
+          },
+          {
+            "sku": "MP01",
+            "take": 1
+          },
+          {
+            "sku": "SF02",
+            "take": 2
+          },
+          {
+            "sku": "SF06",
+            "take": 1
+          },
+          {
+            "sku": "SF11",
+            "take": 1
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Vượt quá khả năng cung cấp"
+      },
+      {
+        "id": "SCH-BFC3C069",
+        "order_id": "BFC3C069",
+        "customer": "pipi~~",
+        "ship_date": "2025-10-31",
+        "items": [
+          {
+            "sku": "FF01",
+            "qty": 1,
+            "price": 170000
+          },
+          {
+            "sku": "SF02",
+            "qty": 1,
+            "price": 195000
+          },
+          {
+            "sku": "SF03",
+            "qty": 1,
+            "price": 85000
+          },
+          {
+            "sku": "SF06",
+            "qty": 1,
+            "price": 450000
+          },
+          {
+            "sku": "SF07",
+            "qty": 1,
+            "price": 189000
+          },
+          {
+            "sku": "SF11",
+            "qty": 1,
+            "price": 175000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "FF01",
+            "need": 1,
+            "have": 37,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF02",
+            "need": 1,
+            "have": 12,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF03",
+            "need": 1,
+            "have": 27,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "need": 1,
+            "have": 47,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF11",
+            "need": 1,
+            "have": 37,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "FF01",
+            "before": 92,
+            "need": 1,
+            "take": 1,
+            "after": 91,
+            "remain": 0
+          },
+          {
+            "sku": "SF02",
+            "before": 67,
+            "need": 1,
+            "take": 1,
+            "after": 66,
+            "remain": 0
+          },
+          {
+            "sku": "SF03",
+            "before": 17,
+            "need": 1,
+            "take": 1,
+            "after": 16,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "before": 169,
+            "need": 1,
+            "take": 1,
+            "after": 168,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "before": 2,
+            "need": 1,
+            "take": 1,
+            "after": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF11",
+            "before": 163,
+            "need": 1,
+            "take": 1,
+            "after": 162,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF01",
+            "take": 1
+          },
+          {
+            "sku": "SF02",
+            "take": 1
+          },
+          {
+            "sku": "SF03",
+            "take": 1
+          },
+          {
+            "sku": "SF06",
+            "take": 1
+          },
+          {
+            "sku": "SF07",
+            "take": 1
+          },
+          {
+            "sku": "SF11",
+            "take": 1
+          }
+        ],
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true
+      },
+      {
+        "id": "SCH-8251667E",
+        "order_id": "8251667E",
+        "customer": "bob",
+        "ship_date": "2025-11-06",
+        "items": [
+          {
+            "sku": "MF05",
+            "qty": 1,
+            "price": 125000
+          }
+        ],
+        "note": "Đơn bị từ chối: Thông tin đơn hàng không hợp lệ",
+        "late": false,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 175,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "MF05",
+            "before": 172,
+            "need": 1,
+            "take": 1,
+            "after": 171,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "MF05",
+            "take": 1
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Thông tin đơn hàng không hợp lệ"
+      },
+      {
+        "id": "SCH-40680EB6",
+        "order_id": "40680EB6",
+        "customer": "bob",
+        "ship_date": "2025-11-06",
+        "items": [
+          {
+            "sku": "MF02",
+            "qty": 1,
+            "price": 258000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "MF02",
+            "need": 1,
+            "have": 101,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "MF02",
+            "before": 101,
+            "need": 1,
+            "take": 1,
+            "after": 100,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "MF02",
+            "take": 1
+          }
+        ]
+      },
+      {
+        "id": "SCH-67DDEEAD",
+        "order_id": "67DDEEAD",
+        "customer": "bob",
+        "ship_date": "2025-11-06",
+        "items": [
+          {
+            "sku": "MP01",
+            "qty": 1,
+            "price": 150000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "stock_ok": true,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "MP01",
+            "need": 1,
+            "have": 121,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "MP01",
+            "before": 120,
+            "need": 1,
+            "take": 1,
+            "after": 119,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "MP01",
+            "take": 1
+          }
+        ],
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Không đáp ứng yêu cầu chất lượng"
+      },
+      {
+        "id": "SCH-260D97BD",
+        "order_id": "260D97BD",
+        "customer": "bob",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "FF05",
+            "qty": 1,
+            "price": 130000
+          },
+          {
+            "sku": "FF06",
+            "qty": 5,
+            "price": 90000
+          },
+          {
+            "sku": "FF08",
+            "qty": 1,
+            "price": 96000
+          },
+          {
+            "sku": "SF09",
+            "qty": 1,
+            "price": 185000
+          }
+        ],
+        "note": "Đơn bị từ chối: vì quá đẹp trai nên không giao được",
+        "late": false,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "vì quá đẹp trai nên không giao được",
+        "stock_ok": false,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "FF05",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "FF06",
+            "need": 5,
+            "have": 26,
+            "take": 5,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "need": 1,
+            "have": 19,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "need": 1,
+            "have": 27,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "FF05",
+            "before": 0,
+            "need": 1,
+            "take": 0,
+            "after": 0,
+            "remain": 1
+          },
+          {
+            "sku": "FF06",
+            "before": 7,
+            "need": 5,
+            "take": 5,
+            "after": 2,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "before": 153,
+            "need": 1,
+            "take": 1,
+            "after": 152,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "before": 8,
+            "need": 1,
+            "take": 1,
+            "after": 7,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF06",
+            "take": 5
+          },
+          {
+            "sku": "FF08",
+            "take": 1
+          },
+          {
+            "sku": "SF09",
+            "take": 1
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng"
+      },
+      {
+        "id": "SCH-00DEE00B",
+        "order_id": "00DEE00B",
+        "customer": "lengochao",
+        "ship_date": "2025-10-30",
+        "items": [
+          {
+            "sku": "MF01",
+            "qty": 1,
+            "price": 480000
+          },
+          {
+            "sku": "MF02",
+            "qty": 1,
+            "price": 258000
+          },
+          {
+            "sku": "MF03",
+            "qty": 1,
+            "price": 370000
+          },
+          {
+            "sku": "MF04",
+            "qty": 1,
+            "price": 420000
+          },
+          {
+            "sku": "MF05",
+            "qty": 1,
+            "price": 125000
+          },
+          {
+            "sku": "MF06",
+            "qty": 1,
+            "price": 98000
+          },
+          {
+            "sku": "MP01",
+            "qty": 1,
+            "price": 150000
+          },
+          {
+            "sku": "MP02",
+            "qty": 1,
+            "price": 145000
+          },
+          {
+            "sku": "SF02",
+            "qty": 15,
+            "price": 195000
+          },
+          {
+            "sku": "SF05",
+            "qty": 1,
+            "price": 220000
+          },
+          {
+            "sku": "SF06",
+            "qty": 1,
+            "price": 450000
+          },
+          {
+            "sku": "SF07",
+            "qty": 1,
+            "price": 189000
+          },
+          {
+            "sku": "SF08",
+            "qty": 1,
+            "price": 95000
+          },
+          {
+            "sku": "SF09",
+            "qty": 1,
+            "price": 185000
+          }
+        ],
+        "note": "Đơn bị từ chối: Vượt quá khả năng cung cấp",
+        "late": false,
+        "stock_ok": false,
+        "stock_deficit": [
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "lack": 1
+          },
+          {
+            "sku": "SF02",
+            "need": 15,
+            "have": 12,
+            "lack": 3
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "MF01",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF02",
+            "need": 1,
+            "have": 42,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF03",
+            "need": 1,
+            "have": 33,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF04",
+            "need": 1,
+            "have": 28,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "need": 1,
+            "have": 0,
+            "take": 0,
+            "remain": 1
+          },
+          {
+            "sku": "MF06",
+            "need": 1,
+            "have": 21,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MP01",
+            "need": 1,
+            "have": 22,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MP02",
+            "need": 1,
+            "have": 32,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF02",
+            "need": 15,
+            "have": 12,
+            "take": 12,
+            "remain": 3
+          },
+          {
+            "sku": "SF05",
+            "need": 1,
+            "have": 45,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "need": 1,
+            "have": 47,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF08",
+            "need": 1,
+            "have": 37,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "need": 1,
+            "have": 27,
+            "take": 1,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "MF01",
+            "before": 22,
+            "need": 1,
+            "take": 1,
+            "after": 21,
+            "remain": 0
+          },
+          {
+            "sku": "MF02",
+            "before": 100,
+            "need": 1,
+            "take": 1,
+            "after": 99,
+            "remain": 0
+          },
+          {
+            "sku": "MF03",
+            "before": 140,
+            "need": 1,
+            "take": 1,
+            "after": 139,
+            "remain": 0
+          },
+          {
+            "sku": "MF04",
+            "before": 18,
+            "need": 1,
+            "take": 1,
+            "after": 17,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "before": 171,
+            "need": 1,
+            "take": 1,
+            "after": 170,
+            "remain": 0
+          },
+          {
+            "sku": "MF06",
+            "before": 90,
+            "need": 1,
+            "take": 1,
+            "after": 89,
+            "remain": 0
+          },
+          {
+            "sku": "MP01",
+            "before": 119,
+            "need": 1,
+            "take": 1,
+            "after": 118,
+            "remain": 0
+          },
+          {
+            "sku": "MP02",
+            "before": 0,
+            "need": 1,
+            "take": 0,
+            "after": 0,
+            "remain": 1
+          },
+          {
+            "sku": "SF02",
+            "before": 66,
+            "need": 15,
+            "take": 15,
+            "after": 51,
+            "remain": 0
+          },
+          {
+            "sku": "SF05",
+            "before": 0,
+            "need": 1,
+            "take": 0,
+            "after": 0,
+            "remain": 1
+          },
+          {
+            "sku": "SF06",
+            "before": 168,
+            "need": 1,
+            "take": 1,
+            "after": 167,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "before": 1,
+            "need": 1,
+            "take": 1,
+            "after": 0,
+            "remain": 0
+          },
+          {
+            "sku": "SF08",
+            "before": 18,
+            "need": 1,
+            "take": 1,
+            "after": 17,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "before": 7,
+            "need": 1,
+            "take": 1,
+            "after": 6,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "MF01",
+            "take": 1
+          },
+          {
+            "sku": "MF02",
+            "take": 1
+          },
+          {
+            "sku": "MF03",
+            "take": 1
+          },
+          {
+            "sku": "MF04",
+            "take": 1
+          },
+          {
+            "sku": "MF05",
+            "take": 1
+          },
+          {
+            "sku": "MF06",
+            "take": 1
+          },
+          {
+            "sku": "MP01",
+            "take": 1
+          },
+          {
+            "sku": "SF02",
+            "take": 15
+          },
+          {
+            "sku": "SF06",
+            "take": 1
+          },
+          {
+            "sku": "SF07",
+            "take": 1
+          },
+          {
+            "sku": "SF08",
+            "take": 1
+          },
+          {
+            "sku": "SF09",
+            "take": 1
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Vượt quá khả năng cung cấp"
+      },
+      {
+        "id": "SCH-E143DA80",
+        "order_id": "E143DA80",
+        "customer": "kt+t^2",
+        "ship_date": "2025-10-31",
+        "items": [
+          {
+            "sku": "FF04",
+            "qty": 2,
+            "price": 110000
+          },
+          {
+            "sku": "FF05",
+            "qty": 1,
+            "price": 130000
+          },
+          {
+            "sku": "FF06",
+            "qty": 1,
+            "price": 90000
+          },
+          {
+            "sku": "FF08",
+            "qty": 6,
+            "price": 96000
+          },
+          {
+            "sku": "SF06",
+            "qty": 1,
+            "price": 450000
+          },
+          {
+            "sku": "SF12",
+            "qty": 6,
+            "price": 195000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": false,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "FF04",
+            "need": 2,
+            "have": 9,
+            "take": 2,
+            "remain": 0
+          },
+          {
+            "sku": "FF05",
+            "need": 1,
+            "have": 24,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "FF06",
+            "need": 1,
+            "have": 26,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "need": 6,
+            "have": 19,
+            "take": 6,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "need": 1,
+            "have": 47,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF12",
+            "need": 6,
+            "have": 34,
+            "take": 6,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "FF04",
+            "before": 27,
+            "need": 2,
+            "take": 2,
+            "after": 25,
+            "remain": 0
+          },
+          {
+            "sku": "FF05",
+            "before": 0,
+            "need": 1,
+            "take": 0,
+            "after": 0,
+            "remain": 1
+          },
+          {
+            "sku": "FF06",
+            "before": 2,
+            "need": 1,
+            "take": 1,
+            "after": 1,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "before": 152,
+            "need": 6,
+            "take": 6,
+            "after": 146,
+            "remain": 0
+          },
+          {
+            "sku": "SF06",
+            "before": 167,
+            "need": 1,
+            "take": 1,
+            "after": 166,
+            "remain": 0
+          },
+          {
+            "sku": "SF12",
+            "before": 27,
+            "need": 6,
+            "take": 6,
+            "after": 21,
+            "remain": 0
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF04",
+            "take": 2
+          },
+          {
+            "sku": "FF06",
+            "take": 1
+          },
+          {
+            "sku": "FF08",
+            "take": 6
+          },
+          {
+            "sku": "SF06",
+            "take": 1
+          },
+          {
+            "sku": "SF12",
+            "take": 6
+          }
+        ],
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true
+      },
+      {
+        "id": "SCH-E65B6745",
+        "order_id": "E65B6745",
+        "customer": "pipi~~",
+        "ship_date": "2025-11-02",
+        "items": [
+          {
+            "sku": "FF04",
+            "qty": 4,
+            "price": 110000
+          },
+          {
+            "sku": "FF08",
+            "qty": 1,
+            "price": 96000
+          },
+          {
+            "sku": "MF01",
+            "qty": 2,
+            "price": 480000
+          },
+          {
+            "sku": "SF01",
+            "qty": 5,
+            "price": 380000
+          },
+          {
+            "sku": "SF05",
+            "qty": 3,
+            "price": 220000
+          },
+          {
+            "sku": "SF07",
+            "qty": 5,
+            "price": 189000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "status_processing": true,
+        "stock_ok": false,
+        "stock_deficit": [],
+        "stock_check": [
+          {
+            "sku": "FF04",
+            "need": 4,
+            "have": 18,
+            "take": 4,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "need": 1,
+            "have": 20,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF01",
+            "need": 2,
+            "have": 26,
+            "take": 2,
+            "remain": 0
+          },
+          {
+            "sku": "SF01",
+            "need": 5,
+            "have": 37,
+            "take": 5,
+            "remain": 0
+          },
+          {
+            "sku": "SF05",
+            "need": 3,
+            "have": 48,
+            "take": 3,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "need": 5,
+            "have": 29,
+            "take": 5,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": true,
+        "stock_flow": [
+          {
+            "sku": "FF04",
+            "before": 25,
+            "need": 4,
+            "take": 4,
+            "after": 21,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "before": 146,
+            "need": 1,
+            "take": 1,
+            "after": 145,
+            "remain": 0
+          },
+          {
+            "sku": "MF01",
+            "before": 21,
+            "need": 2,
+            "take": 2,
+            "after": 19,
+            "remain": 0
+          },
+          {
+            "sku": "SF01",
+            "before": 5,
+            "need": 5,
+            "take": 5,
+            "after": 0,
+            "remain": 0
+          },
+          {
+            "sku": "SF05",
+            "before": 0,
+            "need": 3,
+            "take": 0,
+            "after": 0,
+            "remain": 3
+          },
+          {
+            "sku": "SF07",
+            "before": 0,
+            "need": 5,
+            "take": 0,
+            "after": 0,
+            "remain": 5
+          }
+        ],
+        "consumed": [
+          {
+            "sku": "FF04",
+            "take": 4
+          },
+          {
+            "sku": "FF08",
+            "take": 1
+          },
+          {
+            "sku": "MF01",
+            "take": 2
+          },
+          {
+            "sku": "SF01",
+            "take": 5
+          }
+        ],
+        "order_status": "CONFIRMED",
+        "status_approved": true
+      },
+      {
+        "id": "SCH-41B1A1DC",
+        "order_id": "41B1A1DC",
+        "customer": "pipi~~",
+        "ship_date": "2025-11-08",
+        "items": [
+          {
+            "sku": "FF05",
+            "qty": 8,
+            "price": 130000
+          },
+          {
+            "sku": "FF06",
+            "qty": 7,
+            "price": 90000
+          },
+          {
+            "sku": "FF07",
+            "qty": 7,
+            "price": 110000
+          },
+          {
+            "sku": "FF08",
+            "qty": 8,
+            "price": 96000
+          }
+        ],
+        "note": "auto-planned",
+        "late": false,
+        "stock_ok": false,
+        "stock_deficit": [
+          {
+            "sku": "FF05",
+            "need": 8,
+            "have": 0,
+            "lack": 8
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "FF05",
+            "need": 8,
+            "have": 0,
+            "take": 0,
+            "remain": 8
+          },
+          {
+            "sku": "FF06",
+            "need": 7,
+            "have": 7,
+            "take": 7,
+            "remain": 0
+          },
+          {
+            "sku": "FF07",
+            "need": 7,
+            "have": 189,
+            "take": 7,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "need": 8,
+            "have": 153,
+            "take": 8,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "FF05",
+            "before": 0,
+            "need": 8,
+            "take": 0,
+            "after": 0,
+            "remain": 8
+          },
+          {
+            "sku": "FF06",
+            "before": 1,
+            "need": 7,
+            "take": 1,
+            "after": 0,
+            "remain": 6
+          },
+          {
+            "sku": "FF07",
+            "before": 189,
+            "need": 7,
+            "take": 7,
+            "after": 182,
+            "remain": 0
+          },
+          {
+            "sku": "FF08",
+            "before": 145,
+            "need": 8,
+            "take": 8,
+            "after": 137,
+            "remain": 0
+          }
+        ],
+        "order_status": "Đủ khả năng đáp ứng",
+        "status_processing": true,
+        "status_approved": true
+      },
+      {
+        "id": "SCH-303FB111",
+        "order_id": "303FB111",
+        "customer": "tuibinhthuong",
+        "ship_date": "2025-12-11",
+        "items": [
+          {
+            "sku": "MF01",
+            "qty": 1,
+            "price": 480000
+          },
+          {
+            "sku": "MF02",
+            "qty": 1,
+            "price": 258000
+          },
+          {
+            "sku": "MF03",
+            "qty": 1,
+            "price": 370000
+          },
+          {
+            "sku": "MF05",
+            "qty": 17,
+            "price": 125000
+          },
+          {
+            "sku": "MF06",
+            "qty": 64,
+            "price": 98000
+          },
+          {
+            "sku": "MP01",
+            "qty": 1,
+            "price": 150000
+          },
+          {
+            "sku": "SF01",
+            "qty": 73,
+            "price": 380000
+          }
+        ],
+        "note": "auto-planned",
+        "late": true,
+        "stock_ok": false,
+        "stock_deficit": [
+          {
+            "sku": "SF01",
+            "need": 73,
+            "have": 5,
+            "lack": 68
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "MF01",
+            "need": 1,
+            "have": 23,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF02",
+            "need": 1,
+            "have": 101,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF03",
+            "need": 1,
+            "have": 140,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "need": 17,
+            "have": 174,
+            "take": 17,
+            "remain": 0
+          },
+          {
+            "sku": "MF06",
+            "need": 64,
+            "have": 91,
+            "take": 64,
+            "remain": 0
+          },
+          {
+            "sku": "MP01",
+            "need": 1,
+            "have": 121,
+            "take": 1,
+            "remain": 0
+          },
+          {
+            "sku": "SF01",
+            "need": 73,
+            "have": 5,
+            "take": 5,
+            "remain": 68
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "MF01",
+            "before": 19,
+            "need": 1,
+            "take": 1,
+            "after": 18,
+            "remain": 0
+          },
+          {
+            "sku": "MF02",
+            "before": 99,
+            "need": 1,
+            "take": 1,
+            "after": 98,
+            "remain": 0
+          },
+          {
+            "sku": "MF03",
+            "before": 139,
+            "need": 1,
+            "take": 1,
+            "after": 138,
+            "remain": 0
+          },
+          {
+            "sku": "MF05",
+            "before": 170,
+            "need": 17,
+            "take": 17,
+            "after": 153,
+            "remain": 0
+          },
+          {
+            "sku": "MF06",
+            "before": 89,
+            "need": 64,
+            "take": 64,
+            "after": 25,
+            "remain": 0
+          },
+          {
+            "sku": "MP01",
+            "before": 118,
+            "need": 1,
+            "take": 1,
+            "after": 117,
+            "remain": 0
+          },
+          {
+            "sku": "SF01",
+            "before": 0,
+            "need": 73,
+            "take": 0,
+            "after": 0,
+            "remain": 73
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Không đáp ứng yêu cầu chất lượng"
+      },
+      {
+        "id": "SCH-7FA5E6D4",
+        "order_id": "7FA5E6D4",
+        "customer": "bob",
+        "ship_date": "2025-12-11",
+        "items": [
+          {
+            "sku": "MP02",
+            "qty": 41,
+            "price": 145000
+          },
+          {
+            "sku": "SF05",
+            "qty": 12,
+            "price": 220000
+          },
+          {
+            "sku": "SF06",
+            "qty": 14,
+            "price": 450000
+          },
+          {
+            "sku": "SF07",
+            "qty": 12,
+            "price": 189000
+          },
+          {
+            "sku": "SF08",
+            "qty": 11,
+            "price": 95000
+          },
+          {
+            "sku": "SF09",
+            "qty": 16,
+            "price": 185000
+          }
+        ],
+        "note": "Đơn bị từ chối: Hết hàng trong kho",
+        "late": true,
+        "stock_ok": false,
+        "stock_deficit": [
+          {
+            "sku": "MP02",
+            "need": 41,
+            "have": 0,
+            "lack": 41
+          },
+          {
+            "sku": "SF05",
+            "need": 12,
+            "have": 0,
+            "lack": 12
+          },
+          {
+            "sku": "SF07",
+            "need": 12,
+            "have": 2,
+            "lack": 10
+          },
+          {
+            "sku": "SF09",
+            "need": 16,
+            "have": 8,
+            "lack": 8
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "MP02",
+            "need": 41,
+            "have": 0,
+            "take": 0,
+            "remain": 41
+          },
+          {
+            "sku": "SF05",
+            "need": 12,
+            "have": 0,
+            "take": 0,
+            "remain": 12
+          },
+          {
+            "sku": "SF06",
+            "need": 14,
+            "have": 170,
+            "take": 14,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "need": 12,
+            "have": 2,
+            "take": 2,
+            "remain": 10
+          },
+          {
+            "sku": "SF08",
+            "need": 11,
+            "have": 18,
+            "take": 11,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "need": 16,
+            "have": 8,
+            "take": 8,
+            "remain": 8
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "MP02",
+            "before": 0,
+            "need": 41,
+            "take": 0,
+            "after": 0,
+            "remain": 41
+          },
+          {
+            "sku": "SF05",
+            "before": 0,
+            "need": 12,
+            "take": 0,
+            "after": 0,
+            "remain": 12
+          },
+          {
+            "sku": "SF06",
+            "before": 166,
+            "need": 14,
+            "take": 14,
+            "after": 152,
+            "remain": 0
+          },
+          {
+            "sku": "SF07",
+            "before": 0,
+            "need": 12,
+            "take": 0,
+            "after": 0,
+            "remain": 12
+          },
+          {
+            "sku": "SF08",
+            "before": 17,
+            "need": 11,
+            "take": 11,
+            "after": 6,
+            "remain": 0
+          },
+          {
+            "sku": "SF09",
+            "before": 6,
+            "need": 16,
+            "take": 6,
+            "after": 0,
+            "remain": 10
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Hết hàng trong kho"
+      },
+      {
+        "id": "SCH-B892A327",
+        "order_id": "B892A327",
+        "customer": "alice",
+        "ship_date": "2025-12-11",
+        "items": [
+          {
+            "sku": "FF01",
+            "qty": 18,
+            "price": 170000
+          },
+          {
+            "sku": "FF02",
+            "qty": 21,
+            "price": 240000
+          },
+          {
+            "sku": "FF03",
+            "qty": 9,
+            "price": 150000
+          },
+          {
+            "sku": "FF04",
+            "qty": 19,
+            "price": 110000
+          },
+          {
+            "sku": "SF10",
+            "qty": 21,
+            "price": 165000
+          },
+          {
+            "sku": "SF11",
+            "qty": 10,
+            "price": 175000
+          },
+          {
+            "sku": "SF12",
+            "qty": 8,
+            "price": 195000
+          }
+        ],
+        "note": "Đơn bị từ chối: Vượt quá khả năng cung cấp",
+        "late": true,
+        "stock_ok": false,
+        "stock_deficit": [
+          {
+            "sku": "SF10",
+            "need": 21,
+            "have": 18,
+            "lack": 3
+          }
+        ],
+        "stock_check": [
+          {
+            "sku": "FF01",
+            "need": 18,
+            "have": 93,
+            "take": 18,
+            "remain": 0
+          },
+          {
+            "sku": "FF02",
+            "need": 21,
+            "have": 32,
+            "take": 21,
+            "remain": 0
+          },
+          {
+            "sku": "FF03",
+            "need": 9,
+            "have": 46,
+            "take": 9,
+            "remain": 0
+          },
+          {
+            "sku": "FF04",
+            "need": 19,
+            "have": 27,
+            "take": 19,
+            "remain": 0
+          },
+          {
+            "sku": "SF10",
+            "need": 21,
+            "have": 18,
+            "take": 18,
+            "remain": 3
+          },
+          {
+            "sku": "SF11",
+            "need": 10,
+            "have": 164,
+            "take": 10,
+            "remain": 0
+          },
+          {
+            "sku": "SF12",
+            "need": 8,
+            "have": 27,
+            "take": 8,
+            "remain": 0
+          }
+        ],
+        "can_fulfill_all": false,
+        "stock_flow": [
+          {
+            "sku": "FF01",
+            "before": 91,
+            "need": 18,
+            "take": 18,
+            "after": 73,
+            "remain": 0
+          },
+          {
+            "sku": "FF02",
+            "before": 31,
+            "need": 21,
+            "take": 21,
+            "after": 10,
+            "remain": 0
+          },
+          {
+            "sku": "FF03",
+            "before": 45,
+            "need": 9,
+            "take": 9,
+            "after": 36,
+            "remain": 0
+          },
+          {
+            "sku": "FF04",
+            "before": 21,
+            "need": 19,
+            "take": 19,
+            "after": 2,
+            "remain": 0
+          },
+          {
+            "sku": "SF10",
+            "before": 18,
+            "need": 21,
+            "take": 18,
+            "after": 0,
+            "remain": 3
+          },
+          {
+            "sku": "SF11",
+            "before": 162,
+            "need": 10,
+            "take": 10,
+            "after": 152,
+            "remain": 0
+          },
+          {
+            "sku": "SF12",
+            "before": 21,
+            "need": 8,
+            "take": 8,
+            "after": 13,
+            "remain": 0
+          }
+        ],
+        "order_status": "Không đủ khả năng đáp ứng",
+        "status_processing": true,
+        "rejected": true,
+        "status": "rejected",
+        "reject_reason": "Vượt quá khả năng cung cấp"
+      }
+    ],
+    "priority_board": [],
+    "shortages": [
+      {
+        "order_id": "260D97BD",
+        "customer": "bob",
+        "sku": "FF05",
+        "need": 1,
+        "available": 0,
+        "deficit": 1,
+        "suppliers": [
+          {
+            "name": "Nordic Salmon",
+            "leadtime": 5,
+            "cost": 98000,
+            "reliability": 0.93,
+            "_role": "primary"
+          },
+          {
+            "name": "OceanFresh Co",
+            "leadtime": 4,
+            "cost": 96000,
+            "reliability": 0.9,
+            "_role": "alt"
+          }
+        ]
+      },
+      {
+        "order_id": "00DEE00B",
+        "customer": "lengochao",
+        "sku": "MP02",
+        "need": 1,
+        "available": 0,
+        "deficit": 1,
+        "suppliers": []
+      },
+      {
+        "order_id": "00DEE00B",
+        "customer": "lengochao",
+        "sku": "SF05",
+        "need": 1,
+        "available": 0,
+        "deficit": 1,
+        "suppliers": []
+      },
+      {
+        "order_id": "E143DA80",
+        "customer": "kt+t^2",
+        "sku": "FF05",
+        "need": 1,
+        "available": 0,
+        "deficit": 1,
+        "suppliers": [
+          {
+            "name": "Nordic Salmon",
+            "leadtime": 5,
+            "cost": 98000,
+            "reliability": 0.93,
+            "_role": "primary"
+          },
+          {
+            "name": "OceanFresh Co",
+            "leadtime": 4,
+            "cost": 96000,
+            "reliability": 0.9,
+            "_role": "alt"
+          }
+        ]
+      },
+      {
+        "order_id": "E65B6745",
+        "customer": "pipi~~",
+        "sku": "SF05",
+        "need": 3,
+        "available": 0,
+        "deficit": 3,
+        "suppliers": []
+      },
+      {
+        "order_id": "E65B6745",
+        "customer": "pipi~~",
+        "sku": "SF07",
+        "need": 5,
+        "available": 0,
+        "deficit": 5,
+        "suppliers": []
+      },
+      {
+        "order_id": "41B1A1DC",
+        "customer": "pipi~~",
+        "sku": "FF05",
+        "need": 8,
+        "available": 0,
+        "deficit": 8,
+        "suppliers": [
+          {
+            "name": "Nordic Salmon",
+            "leadtime": 5,
+            "cost": 98000,
+            "reliability": 0.93,
+            "_role": "primary"
+          },
+          {
+            "name": "OceanFresh Co",
+            "leadtime": 4,
+            "cost": 96000,
+            "reliability": 0.9,
+            "_role": "alt"
+          }
+        ]
+      },
+      {
+        "order_id": "41B1A1DC",
+        "customer": "pipi~~",
+        "sku": "FF06",
+        "need": 7,
+        "available": 1,
+        "deficit": 6,
+        "suppliers": [
+          {
+            "name": "BenTre Seafood",
+            "leadtime": 2,
+            "cost": 95000,
+            "reliability": 0.92,
+            "_role": "primary"
+          }
+        ]
+      },
+      {
+        "order_id": "303FB111",
+        "customer": "tuibinhthuong",
+        "sku": "SF01",
+        "need": 73,
+        "available": 0,
+        "deficit": 73,
+        "suppliers": [
+          {
+            "name": "VinhHoan Corp",
+            "leadtime": 2,
+            "cost": 70000,
+            "reliability": 0.95,
+            "_role": "primary"
+          }
+        ]
+      },
+      {
+        "order_id": "7FA5E6D4",
+        "customer": "bob",
+        "sku": "MP02",
+        "need": 41,
+        "available": 0,
+        "deficit": 41,
+        "suppliers": []
+      },
+      {
+        "order_id": "7FA5E6D4",
+        "customer": "bob",
+        "sku": "SF05",
+        "need": 12,
+        "available": 0,
+        "deficit": 12,
+        "suppliers": []
+      },
+      {
+        "order_id": "7FA5E6D4",
+        "customer": "bob",
+        "sku": "SF07",
+        "need": 12,
+        "available": 0,
+        "deficit": 12,
+        "suppliers": []
+      },
+      {
+        "order_id": "7FA5E6D4",
+        "customer": "bob",
+        "sku": "SF09",
+        "need": 16,
+        "available": 6,
+        "deficit": 10,
+        "suppliers": []
+      },
+      {
+        "order_id": "B892A327",
+        "customer": "alice",
+        "sku": "SF10",
+        "need": 21,
+        "available": 18,
+        "deficit": 3,
+        "suppliers": []
+      }
+    ],
+    "generated_at": "2025-11-06 00:55",
+    "config": {
+      "MANY_QTY": 10,
+      "SHORT_DAYS": 2,
+      "DAILY_CAP": 50,
+      "SAFETY_STOCK": 0
+    }
+  }
+}

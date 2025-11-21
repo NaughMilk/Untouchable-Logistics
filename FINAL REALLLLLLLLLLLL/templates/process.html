@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiến trình {{ pid }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Navbar Styles */
+    :root {
+      --navbar-gradient: linear-gradient(135deg, #0d6efd, #198754);
+    }
+    
+    .navbar {
+      background: var(--navbar-gradient);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: white !important;
+    }
+    
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      color: white !important;
+    }
+    
+    .nav-link.active {
+      color: white !important;
+      font-weight: 600;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+    }
+    
+    /* Main content padding để tránh navbar che */
+    .main-content-wrapper {
+      margin-top: 76px;
+      padding: 20px 0;
+    }
+    
+    /* Global Styles */
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    pre{background:#f8f9fa;padding:12px;border-radius:8px}
+    .card-soft{
+      border-radius:16px; 
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .card-soft:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    }
+    
+    .kpi{font-size:.9rem}
+    
+    /* Modern Gradient Headers */
+    .gradient-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 12px 12px 0 0;
+      font-weight: 600;
+    }
+    
+    /* Button Enhancements */
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+    }
+    
+    /* Form Enhancements */
+    .form-control, .form-select {
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+      background: white;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+    
+    .form-control:hover, .form-select:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 4px 12px rgba(102, 126, 234, 0.2);
+      outline: none;
+      transform: translateY(-1px);
+    }
+    
+    .form-floating > label {
+      color: #64748b;
+      font-weight: 500;
+      padding: 0.75rem 1rem;
+    }
+    
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+      color: #667eea;
+      font-weight: 600;
+    }
+    
+    .form-floating > .form-control {
+      height: calc(3.5rem + 2px);
+      padding: 1rem 1rem 0.25rem;
+    }
+    
+    .form-control-sm {
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .form-control-sm:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 2px 8px rgba(102, 126, 234, 0.2);
+      outline: none;
+      transform: translateY(-1px);
+    }
+    
+    /* Table Enhancements */
+    .table-primary thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: 600;
+    }
+    
+    .table-success thead {
+      background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+      color: white;
+      font-weight: 600;
+    }
+    
+    .table tbody tr {
+      transition: all 0.2s ease;
+    }
+    
+    .table tbody tr:hover {
+      background-color: rgba(102, 126, 234, 0.05);
+      transform: translateX(4px);
+    }
+    
+    /* Badge Enhancements */
+    .badge {
+      border-radius: 8px;
+      padding: 0.4em 0.8em;
+      font-weight: 500;
+    }
+    
+    .notif-unread {
+      border-left: 3px solid #0d6efd;
+    }
+    
+    /* Card Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .card-soft {
+      animation: fadeInUp 0.5s ease;
+    }
+    
+    /* Empty State */
+    .empty-state {
+      padding: 3rem 1rem;
+    }
+    
+    .empty-state i {
+      font-size: 4rem;
+      color: #cbd5e0;
+    }
+    
+    /* Alert Enhancements */
+    .alert {
+      border-radius: 12px;
+      border-left: 4px solid;
+    }
+    
+    .alert-success {
+      border-left-color: #10b981;
+    }
+    
+    .alert-info {
+      border-left-color: #3b82f6;
+    }
+    
+    .alert-danger {
+      border-left-color: #ef4444;
+    }
+    
+    .alert-warning {
+      border-left-color: #f59e0b;
+    }
+    
+    /* Enhanced Button Styles */
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: none;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+    }
+    
+    .btn-secondary {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+    
+    /* Modern Empty State */
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    
+    .empty i {
+      font-size: 4rem;
+      color: #cbd5e0;
+      margin-bottom: 1rem;
+    }
+    
+    /* Sortable table headers */
+    .sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+    
+    .sortable:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+    
+    /* KPI Cards animation */
+    .card.border-0.shadow-sm {
+      transition: all 0.3s ease;
+    }
+    
+    .card.border-0.shadow-sm:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    /* ==== P6 - Card timeline view ==== */
+    .schedule-board {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    
+    .schedule-day-card {
+      border-radius: 18px;
+      border: none;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      background: white;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .schedule-day-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(59,130,246,0.08), rgba(16,185,129,0.08));
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    
+    .schedule-day-card > * {
+      position: relative;
+    }
+    
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      padding-bottom: 0.75rem;
+    }
+    
+    .day-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .order-chip {
+      border-radius: 16px;
+      border: none;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      margin-bottom: 0.75rem;
+      border-left: 4px solid #cbd5f5;
+      transition: all 0.2s ease;
+    }
+    
+    .order-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    
+    .order-chip.order-ok {
+      border-left-color: #10b981;
+      background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 10%, #ffffff 100%);
+    }
+    
+    .order-chip.order-shortage {
+      border-left-color: #ef4444;
+      background: linear-gradient(90deg, #fef2f2 0%, #ffffff 10%, #ffffff 100%);
+    }
+    
+    .order-tags .badge {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    
+    .order-meta {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    
+    .chip-detail {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    
+    .chip-detail .table-responsive {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .chip-detail .product-list-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .chip-detail .product-list-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .chip-detail .product-list-table th {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.75rem 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+    }
+
+    .chip-detail .product-list-table tbody tr {
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .chip-detail .product-list-table tbody tr:hover {
+      background-color: #f8f9ff;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .chip-detail .product-list-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .chip-detail .product-list-table td {
+      font-size: 0.9rem;
+      padding: 0.875rem 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      border: none;
+      vertical-align: middle;
+    }
+
+    .chip-detail .product-list-table td:first-child code {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+    }
+    
+    .chip-detail .product-list-table th:first-child,
+    .chip-detail .product-list-table td:first-child {
+      width: 30%;
+      text-align: center;
+    }
+
+    .chip-detail .product-list-table th:nth-child(2),
+    .chip-detail .product-list-table td:nth-child(2),
+    .chip-detail .product-list-table th:nth-child(3),
+    .chip-detail .product-list-table td:nth-child(3),
+    .chip-detail .product-list-table th:nth-child(4),
+    .chip-detail .product-list-table td:nth-child(4) {
+      width: 23.33%;
+      text-align: center;
+    }
+
+    .chip-detail .product-list-table td:nth-child(2) {
+      color: #2563eb;
+      font-weight: 500;
+    }
+
+    .chip-detail .product-list-table td:nth-child(3) {
+      color: #7c3aed;
+      font-weight: 600;
+    }
+
+    .chip-detail .product-list-table td:nth-child(4) {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 576px) {
+      .chip-detail .table-responsive {
+        max-width: 100%;
+      }
+
+      .chip-detail .product-list-table th,
+      .chip-detail .product-list-table td {
+        white-space: normal;
+      }
+    }
+    
+    .supplier-badge {
+      background: #fff7ed;
+      color: #c2410c;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      border: 1px solid #fed7aa;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    
+    .empty-day {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('owner.dashboard') }}">
+        <i class="bi bi-speedometer2 me-2"></i>
+        Owner Dashboard
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'owner.dashboard' %}active{% endif %}" href="{{ url_for('owner.dashboard') }}">
+              <i class="bi bi-house"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'owner.orders' %}active{% endif %}" href="{{ url_for('owner.orders') }}">
+              <i class="bi bi-receipt"></i> Đơn hàng
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'owner.customers' %}active{% endif %}" href="{{ url_for('owner.customers') }}">
+              <i class="bi bi-people"></i> Khách hàng
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'owner.inventory' %}active{% endif %}" href="{{ url_for('owner.inventory') }}">
+              <i class="bi bi-box-seam"></i> Tồn kho
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.endpoint == 'process' %}active{% endif %}" href="#" id="dssDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-diagram-3"></i> Chức năng
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dssDropdown">
+              <li><a class="dropdown-item {% if pid == 'P2' %}active bg-primary text-white{% endif %}" href="{{ url_for('process', pid='P2') }}">
+                <i class="bi bi-graph-up me-2"></i> P2 - Dự báo nhu cầu
+              </a></li>
+              <li><a class="dropdown-item {% if pid == 'P4' %}active bg-primary text-white{% endif %}" href="{{ url_for('process', pid='P4') }}">
+                <i class="bi bi-box-seam me-2"></i> P4 - Kế hoạch nhập
+              </a></li>
+              <li><a class="dropdown-item {% if pid == 'P6' %}active bg-primary text-white{% endif %}" href="{{ url_for('process', pid='P6') }}">
+                <i class="bi bi-calendar-check me-2"></i> P6 - Lập lịch giao
+              </a></li>
+            </ul>
+          </li>
+        </ul>
+        
+        <ul class="navbar-nav">
+          {% if session.get('user') %}
+          
+          <!-- Notification Dropdown -->
+          {% set owner_notifs = DB.get('NOTIFS', {}).get('owner', []) %}
+          {% set owner_unread = (owner_notifs | selectattr('read', 'equalto', False) | list | length) %}
+          {% set owner_notifs_recent = (owner_notifs | sort(attribute='created_at', reverse=True) | list)[:10] %}
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link position-relative" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-bell fs-5"></i>
+              {% if owner_unread and owner_unread > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {{ owner_unread }}
+                </span>
+              {% endif %}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end p-0" style="width: 360px; max-height: 500px; overflow-y: auto;">
+              <li>
+                <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-light">
+                  <h6 class="mb-0 fw-bold"><i class="bi bi-bell me-2"></i>Thông báo</h6>
+                  {% if owner_unread and owner_unread > 0 %}
+                    <a href="{{ url_for('owner.notifications') }}" class="btn btn-sm btn-link text-primary p-0">Xem tất cả</a>
+                  {% endif %}
+                </div>
+              </li>
+              <li>
+                <div class="p-2">
+                  {% if owner_notifs_recent %}
+                    {% for notif in owner_notifs_recent %}
+                      <div class="dropdown-item-text p-2 {% if not notif.get('read') %}bg-light notif-unread{% endif %}" 
+                           style="cursor: pointer;">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                          <strong class="text-dark">{{ notif.get('title', 'Thông báo') }}</strong>
+                          <small class="text-muted">{{ notif.get('created_at', '')[:10] if notif.get('created_at') else '' }}</small>
+                        </div>
+                        <div class="text-muted small">{{ notif.get('message', '') }}</div>
+                        {% if notif.get('order_id') %}
+                          <a href="{{ url_for('owner.orders') }}" class="btn btn-sm btn-outline-primary mt-2">
+                            <i class="bi bi-eye"></i> Xem đơn
+                          </a>
+                        {% endif %}
+                      </div>
+                      {% if not loop.last %}<hr class="m-0">{% endif %}
+                    {% endfor %}
+                  {% else %}
+                    <div class="text-center text-muted py-4">
+                      <small>Chưa có thông báo</small>
+                    </div>
+                  {% endif %}
+                </div>
+              </li>
+              <li>
+                <hr class="m-0">
+                <div class="p-2 text-center">
+                  <a class="dropdown-item" href="{{ url_for('owner.notifications') }}">
+                    <i class="bi bi-list-ul me-2"></i> Xem tất cả thông báo
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+          
+          <!-- User Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-shield-lock me-1"></i>
+              {{ session['user'].get('name', 'Owner') }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li>
+                <h6 class="dropdown-header">
+                  <i class="bi bi-person-vcard me-1"></i>
+                  Quản trị hệ thống
+                </h6>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{{ url_for('owner.list_users') }}">
+                <i class="bi bi-people me-2"></i> Quản lý người dùng
+              </a></li>
+              <li><a class="dropdown-item" href="{{ url_for('owner_report') }}" target="_blank">
+                <i class="bi bi-file-earmark-text me-2"></i> Xuất báo cáo
+              </a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="{{ url_for('owner.logout') }}">
+                <i class="bi bi-box-arrow-right me-2"></i> Đăng xuất
+              </a></li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('owner.login') }}">
+              <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Main Content -->
+  <div class="main-content-wrapper">
+    <div class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{ 'info' if cat not in ['primary','secondary','success','danger','warning','info','light','dark'] else cat }} mb-3" role="alert">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %} 
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">
+        {% if pid == 'P2' %}📈 Tiến trình dự báo nhu cầu
+        {% elif pid == 'P4' %}📦 Tiến trình kế hoạch nhập định kỳ
+        {% elif pid == 'P5' %}🏭 P5 · Nhà cung cấp thay thế
+        {% elif pid == 'P6' %}🚚 Tiến trình lập lịch ưu tiên giao hàng
+        {% else %}Tiến trình {{ pid }}
+        {% endif %}
+      </h4>
+    </div>
+
+    {# ===================== P2: Dự báo ===================== #}
+    {% if pid == 'P2' %}
+      <div class="row g-3 align-items-stretch">
+        <!-- Form gọn -->
+        <div class="col-12 col-lg-4">
+          <div class="card card-soft h-100">
+            <div class="card-header gradient-header">
+              <i class="bi bi-graph-up-arrow me-2"></i>Dự báo
+            </div>
+            <div class="card-body">
+
+              <form method="post" class="mt-2">
+                <div class="mb-3">
+                  <label for="sku_input" class="form-label fw-semibold text-muted small mb-2">
+                    <i class="bi bi-upc me-1"></i>SKU (tuỳ chọn)
+                  </label>
+                  <input type="text" class="form-control form-control-sm" id="sku_input" name="sku" 
+                         placeholder="Nhập SKU hoặc để trống để dự báo tất cả">
+                  <small class="text-muted">Để trống để dự báo cho tất cả sản phẩm</small>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col">
+                    <div class="form-floating">
+                      <input type="number" class="form-control" id="h" name="horizon_days"
+                            value="{{ request.form.get('horizon_days','7') }}" placeholder=" " min="1">
+                      <label for="h"><i class="bi bi-calendar-range me-1"></i>Số ngày</label>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="form-floating">
+                      <input type="number" class="form-control" id="w" name="window_days"
+                            value="{{ request.form.get('window_days','14') }}" placeholder=" " min="1">
+                      <label for="w"><i class="bi bi-window me-1"></i>Cửa sổ</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 🔽 Thêm chọn phương pháp -->
+                <div class="mb-3">
+                  <div class="form-floating">
+                    {% set _method = request.form.get('method','auto') %}
+                    <select class="form-select" id="m" name="method">
+                      <option value="auto"        {{ 'selected' if _method=='auto' }}>Tự động (Auto)</option>
+                      <option value="holt"        {{ 'selected' if _method=='holt' }}>Holt-Winters</option>
+                      <option value="ses"         {{ 'selected' if _method=='ses' }}>Exponential Smoothing (SES)</option>
+                      <option value="moving_avg"  {{ 'selected' if _method=='moving_avg' }}>Moving Average</option>
+                    </select>
+                    <label for="m"><i class="bi bi-sliders me-1"></i>Phương pháp</label>
+                  </div>
+                </div>
+                <!-- 🔼 -->
+
+                <button type="submit" class="btn btn-primary w-100 mt-3 py-2 fw-semibold" style="border-radius: 12px; font-size: 1rem;">
+                  <i class="bi bi-play-circle-fill me-2"></i>Chạy tiến trình
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kết quả nâng cao -->
+        <div class="col-12 col-lg-8">
+          <div class="card card-soft h-100">
+            <div class="card-header gradient-header d-flex justify-content-between align-items-center">
+              <div>
+                <i class="bi bi-chart-line me-2"></i>Kết quả dự báo
+              </div>
+              {% if result and result.mode == 'multi' and result["items"] %}
+              <span class="badge bg-light text-dark fs-6 px-3 py-2">
+                {{ result["items"]|length }} SKU
+              </span>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              {% if result %}
+
+                {# ----- Mode: nhiều SKU - CẢI TIẾN ----- #}
+                {% if result.mode == 'multi' and result["items"] %}
+                  {# Dashboard KPI Cards #}
+                  <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                      <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="card-body text-center text-white p-3">
+                          <div class="fs-4 mb-2">📊</div>
+                          <div class="small opacity-75">Số SKU</div>
+                          <div class="h4 mb-0 fw-bold">{{ result["items"]|length }}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <div class="card-body text-center text-white p-3">
+                          <div class="fs-4 mb-2">🎯</div>
+                          <div class="small opacity-75">Tổng dự báo</div>
+                          <div class="h4 mb-0 fw-bold">{{ result["items"]|sum(attribute='demand_next') }}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                        <div class="card-body text-center text-white p-3">
+                          <div class="fs-4 mb-2">📅</div>
+                          <div class="small opacity-75">Tầm nhìn</div>
+                          <div class="h4 mb-0 fw-bold">{{ result.horizon_days }}<span class="small fs-6"> ngày</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <div class="card-body text-center text-white p-3">
+                          <div class="fs-4 mb-2">📈</div>
+                          <div class="small opacity-75">TB/ngày</div>
+                          <div class="h4 mb-0 fw-bold">
+                            {% set avg_all = (result["items"]|sum(attribute='avg_per_day') / result["items"]|length)|round(2) %}
+                            {{ avg_all }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {# Search & Filter Bar #}
+                  <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                      <div class="input-group">
+                        <span class="input-group-text bg-white">
+                          <i class="bi bi-search"></i>
+                      </span>
+                        <input type="text" class="form-control form-control-sm" id="searchSKU" 
+                               placeholder="Tìm kiếm SKU..." onkeyup="filterTable()">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <select class="form-select form-select-sm" id="sortBy" onchange="sortTable()">
+                        <option value="sku">Sắp xếp: SKU</option>
+                        <option value="demand">Sắp xếp: Dự báo ↓</option>
+                        <option value="avg">Sắp xếp: TB/ngày ↓</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <select class="form-select form-select-sm" id="methodFilter" onchange="filterTable()">
+                        <option value="">Tất cả phương pháp</option>
+                        <option value="auto">Auto</option>
+                        <option value="holt">Holt-Winters</option>
+                        <option value="ses">SES</option>
+                        <option value="moving_avg">Moving Average</option>
+                      </select>
+                    </div>
+                    </div>
+                    
+                  {# Enhanced Table #}
+                    <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0" id="forecastTable">
+                        <thead class="table-primary">
+                          <tr>
+                          <th width="5%" class="text-center">#</th>
+                          <th width="15%" class="sortable" onclick="sortTableByColumn('sku')">
+                            SKU <i class="bi bi-arrow-down-up ms-1"></i>
+                          </th>
+                          <th class="text-center sortable" width="15%" onclick="sortTableByColumn('avg')">
+                            TB/ngày <i class="bi bi-arrow-down-up ms-1"></i>
+                          </th>
+                          <th class="text-end sortable" width="20%" onclick="sortTableByColumn('demand')">
+                            Dự báo {{ result.horizon_days }} ngày <i class="bi bi-arrow-down-up ms-1"></i>
+                          </th>
+                          <th class="text-center" width="15%">Phương pháp</th>
+                          <th class="text-center" width="15%">Xu hướng</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for it in result["items"] %}
+                        <tr class="forecast-row" data-sku="{{ it.sku|lower }}" data-method="{{ it.method }}">
+                          <td class="text-center text-muted fw-bold">{{ loop.index }}</td>
+                          <td>
+                            <strong class="text-primary">
+                              <i class="bi bi-box-seam me-1"></i>{{ it.sku }}
+                            </strong>
+                          </td>
+                            <td class="text-center">
+                            <span class="badge bg-light text-dark px-3 py-2">
+                              {{ it.avg_per_day|round(2) }}
+                            </span>
+                            </td>
+                            <td class="text-end">
+                            <span class="badge bg-success fs-6 px-3 py-2">
+                              <i class="bi bi-graph-up me-1"></i>{{ it.demand_next }}
+                            </span>
+                            </td>
+                            <td class="text-center">
+                            <span class="badge 
+                              {% if it.method == 'holt' %}bg-danger
+                              {% elif it.method == 'ses' %}bg-info
+                              {% elif it.method == 'moving_avg' %}bg-warning text-dark
+                              {% else %}bg-secondary
+                              {% endif %}">
+                              {{ it.method }}
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            {% set trend = (it.demand_next / (it.avg_per_day * result.horizon_days)) if (it.avg_per_day * result.horizon_days) > 0 else 1 %}
+                            {% if trend > 1.1 %}
+                              <span class="badge bg-danger">
+                                <i class="bi bi-arrow-up"></i> Tăng
+                              </span>
+                            {% elif trend < 0.9 %}
+                              <span class="badge bg-warning text-dark">
+                                <i class="bi bi-arrow-down"></i> Giảm
+                              </span>
+                            {% else %}
+                              <span class="badge bg-secondary">
+                                <i class="bi bi-dash"></i> Ổn định
+                              </span>
+                            {% endif %}
+                            </td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+
+                  {# Summary Stats #}
+                  <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                      <div class="alert alert-info mb-0">
+                        <div class="d-flex align-items-center">
+                          <i class="bi bi-info-circle fs-4 me-3"></i>
+                          <div>
+                            <strong>Tổng số dự báo:</strong> 
+                            <span class="badge bg-success fs-6 ms-2">
+                              {{ result["items"]|sum(attribute='demand_next') }} đơn vị
+                            </span>
+                            <br>
+                            <small class="text-muted">
+                              Trong {{ result.horizon_days }} ngày tới
+                            </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="alert alert-success mb-0">
+                        <div class="d-flex align-items-center">
+                          <i class="bi bi-check-circle fs-4 me-3"></i>
+                          <div>
+                            <strong>Đã lưu vào:</strong> 
+                            <code class="ms-2">DB.DSS.P2.forecast</code>
+                            <br>
+                            <small class="text-muted">
+                              Sẵn sàng cho tiến trình P4
+                            </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                {# ----- Mode: 1 SKU (giữ nguyên khối hiện có của bạn) ----- #}
+                {% elif result.mode == 'single' %}
+                  <div class="card bg-gradient text-white mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card-body">
+                      <h5 class="card-title mb-3">
+                        <i class="bi bi-box-seam me-2"></i>{{ result.sku }}
+                      </h5>
+                      <div class="row text-center">
+                        <div class="col-6 col-md-3 mb-3">
+                          <div class="display-6 fw-bold">✏️</div>
+                          <div class="small">TB/ngày</div>
+                          <div class="h5 mb-0">{{ result.avg_per_day|round(2) }}</div>
+                        </div>
+                        
+                        <div class="col-6 col-md-3 mb-3">
+                          <div class="display-6 fw-bold">🔮</div>
+                          <div class="small">Dự báo</div>
+                          <div class="h5 mb-0">{{ result.horizon_days }} ngày</div>
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                          <div class="display-6 fw-bold">🎯</div>
+                          <div class="small">Nhu cầu</div>
+                          <div class="h4 mb-0 fw-bold">{{ result.demand_next }}</div>
+                        </div>
+                      </div>
+                      {% if result.method %}
+                      <div class="text-center mt-3">
+                        <span class="badge bg-light text-dark px-3 py-2 fs-6">
+                          <i class="bi bi-gear me-1"></i>{{ result.method }}
+                        </span>
+                      </div>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  {% if result.samples %}
+                    <div class="table-responsive small">
+                      <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                          <tr><th>Ngày</th><th class="text-end">SL</th></tr>
+                        </thead>
+                        <tbody>
+                          {% for s in (result.samples[-7:] | reverse) %}
+                            <tr>
+                              <td>{{ s.date }}</td>
+                              <td class="text-end">{{ s.qty }}</td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  {% else %}
+                    <div class="text-secondary">SKU này chưa có dữ liệu trong cửa sổ mẫu.</div>
+                  {% endif %}
+
+                {% else %}
+                  <div class="text-secondary">Không có kết quả.</div>
+                {% endif %}
+
+              {% else %}
+                <div class="empty text-center py-5">
+                  <i class="bi bi-stars fs-1 text-secondary d-block mb-2"></i>
+                  <div class="text-secondary">Nhập tham số và bấm <b>Chạy</b></div>
+                </div>
+              {% endif %}
+
+              {# ===================== P4: Kế hoạch nhập ===================== #}
+              {% elif pid == 'P4' %}
+                <div class="row g-3">
+                  <div class="col-12 col-lg-5">
+                    <div class="card card-soft h-100">
+                      <div class="card-header gradient-header">
+                        <i class="bi bi-box-seam me-2"></i>Thiết lập kế hoạch nhập
+                      </div>
+                      <div class="card-body">
+                        <form method="post">
+                          <div class="mb-3">
+                            <label class="form-label">SKU</label>
+                            <input class="form-control" name="sku" placeholder="VD: SKU1" value="{{ request.form.get('sku','') }}">
+                          </div>
+                          <div class="row g-2">
+                            <div class="col">
+                              <label class="form-label">Chu kỳ (ngày)</label>
+                              <input type="number" min="1" class="form-control" name="cycle_days"
+                                     value="{{ request.form.get('cycle_days','7') }}">
+                            </div>
+                            <div class="col">
+                              <label class="form-label">Mức tồn an toàn (ROP)</label>
+                              <input type="number" min="0" class="form-control" name="reorder_point"
+                                     value="{{ request.form.get('reorder_point','0') }}">
+                              <div class="form-text">0 = để hệ thống tự tính ROP = d̄·LT + SafetyStock</div>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <label class="form-label">Mức bổ sung tới</label>
+                            <input type="number" min="0" class="form-control" name="order_up_to"
+                                   value="{{ request.form.get('order_up_to','50') }}">
+                          </div>
+                          <div class="mt-3">
+                            <button class="btn btn-primary w-100" type="submit">
+                              <i class="bi bi-play-circle me-1"></i> Tạo kế hoạch
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="col-12 col-lg-7">
+                    <div class="card card-soft h-100">
+                      <div class="card-header gradient-header d-flex align-items-center justify-content-between">
+                        <div>
+                          <i class="bi bi-graph-up me-2"></i>Kết quả kế hoạch nhập
+                        </div>
+                        {% set _items = (result or {}).get('items') or [] %}
+                        {% if _items %}
+                          <span class="badge bg-light text-dark fs-6 px-3 py-2">{{ _items|length }} SKU</span>
+                        {% endif %}
+                      </div>
+                      <div class="card-body">
+                        {% set rows = (result or {}).get('plan_rows') or [] %}
+                        {% if rows %}
+                          {% set total_suggest = rows|sum(attribute='qty') %}
+                          {% set need_import = rows|selectattr('qty', '>', 0)|list %}
+                          {% set enough_stock = rows|selectattr('qty', '==', 0)|list %}
+                          
+                          {# Dashboard KPI Cards #}
+                          <div class="row g-3 mb-4">
+                            <div class="col-6 col-md-3">
+                              <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <div class="card-body text-center text-white p-3">
+                                  <div class="fs-4 mb-2">📦</div>
+                                  <div class="small opacity-75">Tổng SKU</div>
+                                  <div class="h4 mb-0 fw-bold">{{ rows|length }}</div>
+                          </div>
+                              </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                                <div class="card-body text-center text-white p-3">
+                                  <div class="fs-4 mb-2">⚠️</div>
+                                  <div class="small opacity-75">Cần nhập</div>
+                                  <div class="h4 mb-0 fw-bold">{{ need_import|length }}</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                <div class="card-body text-center text-white p-3">
+                                  <div class="fs-4 mb-2">✅</div>
+                                  <div class="small opacity-75">Đủ hàng</div>
+                                  <div class="h4 mb-0 fw-bold">{{ enough_stock|length }}</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                                <div class="card-body text-center text-white p-3">
+                                  <div class="fs-4 mb-2">📊</div>
+                                  <div class="small opacity-75">Tổng SL</div>
+                                  <div class="h4 mb-0 fw-bold">{{ total_suggest }}</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {# Search & Filter Bar #}
+                          <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                              <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                  <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-sm" id="p4_searchSKU" 
+                                       placeholder="Tìm kiếm SKU..." onkeyup="filterP4Table()">
+                              </div>
+                            </div>
+                            <div class="col-md-3">
+                              <select class="form-select form-select-sm" id="p4_sortBy" onchange="sortP4Table()">
+                                <option value="sku">Sắp xếp: SKU</option>
+                                <option value="stock">Sắp xếp: Tồn kho ↓</option>
+                                <option value="qty">Sắp xếp: SL ↓</option>
+                                <option value="rop">Sắp xếp: ROP ↓</option>
+                              </select>
+                            </div>
+                            <div class="col-md-3">
+                              <select class="form-select form-select-sm" id="p4_statusFilter" onchange="filterP4Table()">
+                                <option value="">Tất cả</option>
+                                <option value="need">Cần nhập</option>
+                                <option value="enough">Đủ hàng</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          {# Enhanced Table #}
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0" id="p4Table">
+                            <thead class="table-primary">
+                            <tr>
+                                  <th width="5%" class="text-center">#</th>
+                                  <th width="10%" class="sortable" onclick="sortP4TableByColumn('date')">
+                                    Ngày <i class="bi bi-arrow-down-up ms-1"></i>
+                                  </th>
+                                  <th width="12%" class="sortable" onclick="sortP4TableByColumn('sku')">
+                                    SKU <i class="bi bi-arrow-down-up ms-1"></i>
+                                  </th>
+                                  <th class="text-end sortable" width="12%" onclick="sortP4TableByColumn('stock')">
+                                    Tồn kho <i class="bi bi-arrow-down-up ms-1"></i>
+                                  </th>
+                                  <th class="text-end sortable" width="13%" onclick="sortP4TableByColumn('qty')">
+                                    SL đề xuất <i class="bi bi-arrow-down-up ms-1"></i>
+                                  </th>
+                                  <th class="text-end" width="10%">ROP</th>
+                                  <th class="text-end" width="10%">SS</th>
+                                  <th class="text-end" width="10%">TB/ngày</th>
+                                  <th width="13%">Trạng thái</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                              {% for r in rows %}
+                                <tr class="p4-row" data-sku="{{ r.sku|lower }}" data-qty="{{ r.qty }}" data-stock="{{ r.get('stock', 0) or 0 }}" data-status="{{ 'need' if r.qty > 0 else 'enough' }}">
+                                  <td class="text-center text-muted fw-bold">{{ loop.index }}</td>
+                                  <td class="text-nowrap">
+                                    <strong class="text-primary">{{ r.date }}</strong>
+                                  </td>
+                                  <td>
+                                    <span class="badge bg-primary">
+                                      <i class="bi bi-box-seam me-1"></i>{{ r.sku }}
+                                    </span>
+                                  </td>
+                                  <td class="text-end fw-semibold">
+                                    {{ (r.get('stock', 0) or 0)|int }}
+                                  </td>
+                                  <td class="text-end fw-semibold">
+                                    {% if r.qty > 0 %}
+                                      <span class="text-danger">{{ r.qty|int }}</span>
+                                    {% else %}
+                                      <span class="text-muted">0</span>
+                                    {% endif %}
+                                  </td>
+                                  <td class="text-end fw-semibold">
+                                    {% if r.rop %}
+                                      {{ r.rop|int }}
+                                    {% else %}
+                                      <span class="text-muted">-</span>
+                                    {% endif %}
+                                  </td>
+                                  <td class="text-end fw-semibold">
+                                    {% if r.safety_stock %}
+                                      {{ r.safety_stock|int }}
+                                    {% else %}
+                                      <span class="text-muted">-</span>
+                                    {% endif %}
+                                  </td>
+                                  <td class="text-end fw-semibold">
+                                    {% if r.avg_per_day %}
+                                      {{ r.avg_per_day|round(2) }}
+                                    {% else %}
+                                      <span class="text-muted">-</span>
+                                    {% endif %}
+                                  </td>
+                                  <td class="text-center">
+                                    {% if r.qty > 0 %}
+                                      <span class="badge bg-danger">
+                                        <i class="bi bi-arrow-down-circle me-1"></i>CẦN NHẬP
+                                      </span>
+                                    {% else %}
+                                      <span class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Đủ hàng
+                                      </span>
+                                    {% endif %}
+                                  </td>
+                                </tr>
+                              {% endfor %}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          {# Summary Stats #}
+                          <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                              <div class="alert alert-danger mb-0">
+                                <div class="d-flex align-items-center">
+                                  <i class="bi bi-exclamation-triangle fs-4 me-3"></i>
+                                  <div>
+                                    <strong>Cần nhập hàng:</strong> 
+                                    <span class="badge bg-light text-dark fs-6 ms-2">
+                                      {{ need_import|length }} SKU
+                                    </span>
+                                    <br>
+                                    <small class="text-muted">
+                                      Tổng số lượng: {{ total_suggest }} đơn vị
+                                    </small>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="alert alert-success mb-0">
+                                <div class="d-flex align-items-center">
+                                  <i class="bi bi-check-circle fs-4 me-3"></i>
+                                  <div>
+                                    <strong>Đã lưu vào:</strong> 
+                                    <code class="ms-2">DB.DSS.P4.plan_rows</code>
+                                    <br>
+                                    <small class="text-muted">
+                                      Sẵn sàng cho quyết định nhập hàng
+                                    </small>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                            {% else %}
+                          <div class="text-center py-5">
+                                  <i class="bi bi-inbox fs-1 text-secondary d-block mb-2"></i>
+                                  <p class="text-secondary mb-0">Chưa có kết quả. Nhập tham số rồi bấm <strong>Tạo kế hoạch</strong>.</p>
+                                  <small class="text-muted">(Gợi ý: chạy P2 trước hoặc để ROP = 0 để hệ thống tự tính)</small>
+                          </div>
+                            {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              
+              
+              
+
+
+                {# ===================== P6: Lập lịch ưu tiên ===================== #}
+                {% elif pid == 'P6' %}
+                <div class="card card-soft">
+                  <div class="card-header gradient-header d-flex justify-content-between align-items-center">
+                    <div><i class="bi bi-calendar-check me-2"></i>Kết quả lập lịch</div>
+                    <form method="post" class="m-0 p-0">
+                      <div class="d-flex align-items-center gap-2">
+                        <input type="hidden" name="daily_cap"  value="{{ request.form.get('daily_cap','') }}">
+                        <input type="hidden" name="many_qty"   value="{{ request.form.get('many_qty','') }}">
+                        <input type="hidden" name="short_days" value="{{ request.form.get('short_days','') }}">
+                        <button class="btn btn-primary btn-sm" type="submit">Chạy tiến trình</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="card-body">
+                    {# data #}
+                    {% set pb  = (result.get('priority_board', [])    if result else []) %}
+                    {% set ds  = (result.get('delivery_schedule', []) if result else []) %}
+                    {% set cfg = (result.get('config', {})            if result else {}) %}
+
+                    {% if ds %}
+                      {% set stock_ok_count = ds|selectattr('stock_ok', 'equalto', True)|list|length %}
+                      {% set stock_shortage_count = ds|length - stock_ok_count %}
+                      
+                      {# Thống kê ngắn gọn #}
+                      <div class="d-flex flex-wrap gap-3 mb-3 align-items-center">
+                        <span class="badge bg-primary fs-6 px-3 py-2">{{ ds|length }} đơn</span>
+                        <span class="badge bg-success fs-6 px-3 py-2">Đủ: {{ stock_ok_count }}</span>
+                        <span class="badge bg-danger fs-6 px-3 py-2">Thiếu: {{ stock_shortage_count }}</span>
+                        <div class="ms-auto">
+                          <a class="btn btn-sm btn-outline-success" href="{{ url_for('owner.export_schedule', format='excel') }}">
+                            <i class="bi bi-file-earmark-excel me-1"></i>Excel
+                          </a>
+                          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('owner.export_schedule', format='csv') }}">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
+                          </a>
+                        </div>
+                      </div>
+                      
+                      {# Search & Filter Bar #}
+                      <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-6 col-lg-4">
+                          <div class="input-group">
+                            <span class="input-group-text bg-white">
+                              <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" class="form-control form-control-sm" id="p6_search" 
+                                   placeholder="Tìm kiếm mã đơn..." onkeyup="filterP6Table()">
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+
+                    {% if pb|length == 0 and ds|length == 0 %}
+                      <div class="alert alert-info mb-0">Chưa có dữ liệu. Bấm <b>Chạy tiến trình</b> để tạo lịch giao.</div>
+                    {% else %}
+                      <div class="row g-3">
+                        {# ===== Lịch giao (full width) ===== #}
+                        <div class="col-12">
+                          <div class="card card-soft h-100">
+                            <div class="card-header bg-light"><i class="bi bi-truck me-2 text-success"></i>Lịch giao dự kiến</div>
+                            <div class="card-body">
+                              {% if ds %}
+                                {% set ds_sorted = ds|sort(attribute='ship_date') %}
+                                {% set grouped = ds_sorted|groupby('ship_date') %}
+                                <div class="schedule-board">
+                                  {% for day, orders in grouped %}
+                                    {% set day_index = loop.index0 %}
+                                    <div class="schedule-day-card" data-date="{{ day }}">
+                                      <div class="day-header">
+                                        <div class="day-title">
+                                          <i class="bi bi-calendar3"></i> {{ day }}
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                          <span class="badge bg-primary text-white">
+                                            <i class="bi bi-truck me-1"></i>{{ orders|length }} đơn
+                                          </span>
+                                          <span class="badge bg-success">
+                                            Đủ: {{ orders|selectattr('stock_ok', 'equalto', True)|list|length }}
+                                          </span>
+                                          <span class="badge bg-danger">
+                                            Thiếu: {{ orders|length - (orders|selectattr('stock_ok', 'equalto', True)|list|length) }}
+                                          </span>
+                                        </div>
+                                      </div>
+                                      
+                                      {% if orders %}
+                                      <div class="order-list">
+                                        {% for s in orders %}
+                                        {% set stock_status = 'ok' if s.get('stock_ok') else 'shortage' %}
+                                          {% set order_items = (s.get('items') or s.get('lines') or []) %}
+                                          {% set total_qty = order_items | sum(attribute='qty') %}
+                                          {% set detail_id = 'orderDetail' ~ day_index ~ '_' ~ loop.index0 %}
+                                          <div class="order-chip order-{{ stock_status }}"
+                                               data-order="{{ (s.order_id or '')|lower }}"
+                                               data-customer="{{ (s.customer or '')|lower }}"
+                                               data-date="{{ day }}"
+                                               data-stock="{{ stock_status }}">
+                                            <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+                                              <div>
+                                                <div class="fw-semibold text-primary text-uppercase">
+                                                  <i class="bi bi-receipt-cutoff me-1"></i>{{ s.order_id }}
+                                                </div>
+                                                <div class="order-meta mt-1">
+                                                  <i class="bi bi-person me-1"></i>{{ s.customer or '—' }}
+                                                </div>
+                                              </div>
+                                              <div class="order-tags d-flex flex-wrap align-items-center gap-2">
+                                            {% if s.get('stock_ok') %}
+                                              <span class="badge bg-success">
+                                                    <i class="bi bi-check-circle me-1"></i>Đủ tồn
+                                              </span>
+                                            {% else %}
+                                              <span class="badge bg-danger">
+                                                    <i class="bi bi-exclamation-triangle me-1"></i>Thiếu tồn
+                                              </span>
+                                            {% endif %}
+                                                <span class="badge bg-light text-dark">
+                                                  <i class="bi bi-box-seam me-1"></i>{{ order_items|length }} SKU
+                                              </span>
+                                                <span class="badge bg-light text-dark">
+                                                  <i class="bi bi-stack me-1"></i>{{ total_qty or 0 }} đơn vị
+                                                </span>
+                                              </div>
+                                              <div class="text-lg-end">
+                                                <div class="order-meta mb-2">
+                                                  <i class="bi bi-chat-left-text me-1"></i>{{ s.note or 'auto-planned' }}
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-secondary" type="button"
+                                                        data-bs-toggle="collapse" data-bs-target="#{{ detail_id }}"
+                                                        aria-expanded="false">
+                                                  Xem chi tiết
+                                                </button>
+                                              </div>
+                                            </div>
+                                            
+                                            <div class="collapse mt-3 chip-detail" id="{{ detail_id }}">
+                                              {% if order_items %}
+                                                <div class="mb-3">
+                                                  <div class="small fw-semibold text-secondary text-uppercase mb-2">
+                                                    Danh sách sản phẩm
+                                                  </div>
+                                                  <div class="table-responsive">
+                                                    <table class="table table-sm table-bordered mb-0 product-list-table">
+                                                      <thead class="table-light">
+                                                        <tr>
+                                                          <th class="text-dark">SKU</th>
+                                                          <th class="text-end text-dark">Tồn kho</th>
+                                                          <th class="text-end text-dark">Nhu cầu</th>
+                                                          <th class="text-end text-dark">Thiếu</th>
+                                        </tr>
+                                                      </thead>
+                                                      <tbody>
+                                                        {% for line in order_items %}
+                                                          {% set sf = (s.stock_flow or [])|selectattr('sku', 'equalto', line.sku)|first %}
+                                                          {% if sf %}
+                                                            {% set stock_before = sf.get('before', 0) %}
+                                                            {% set need = line.qty %}
+                                                            {% set deficit = sf.get('remain', 0) %}
+                                                          {% else %}
+                                                            {% set stock_before = 0 %}
+                                                            {% set need = line.qty %}
+                                                            {% set deficit = need %}
+                                                          {% endif %}
+                                                          <tr>
+                                                            <td><code>{{ line.sku }}</code></td>
+                                                            <td class="text-end">{{ stock_before }}</td>
+                                                            <td class="text-end fw-semibold">{{ need }}</td>
+                                                            <td class="text-end {% if deficit > 0 %}text-danger fw-semibold{% else %}text-success{% endif %}">{{ deficit }}</td>
+                                                          </tr>
+                                                        {% endfor %}
+                                                      </tbody>
+                                                    </table>
+                                                  </div>
+                                                </div>
+                                              {% endif %}
+                                              
+                                        {% set missing_flow = (s.stock_flow or [])|selectattr('remain', 'gt', 0)|list %}
+                                        {% if missing_flow %}
+                                                <div class="mb-3">
+                                                  <div class="small fw-semibold text-danger text-uppercase mb-2">
+                                                    Tồn kho mô phỏng
+                                                  </div>
+                                                  <div class="table-responsive">
+                                                    <table class="table table-sm table-bordered mb-0">
+                                                      <thead class="table-danger">
+                                                    <tr>
+                                                      <th>SKU</th>
+                                                      <th class="text-end">Ban đầu</th>
+                                                          <th class="text-end">Nhu cầu</th>
+                                                      <th class="text-end">Còn lại</th>
+                                                          <th class="text-end text-danger">Thiếu</th>
+                                                    </tr>
+                                                  </thead>
+                                                  <tbody>
+                                                    {% for f in missing_flow %}
+                                                    <tr>
+                                                      <td><code>{{ f.sku }}</code></td>
+                                                            <td class="text-end">{{ f.before }}</td>
+                                                            <td class="text-end fw-semibold">{{ f.need or f.get('need', 0) }}</td>
+                                                            <td class="text-end text-success">{{ f.after }}</td>
+                                                            <td class="text-end text-danger fw-semibold">{{ f.remain }}</td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                  </tbody>
+                                                </table>
+                                                </div>
+                                                  <div class="text-muted small mt-2">
+                                                    <i class="bi bi-info-circle me-1"></i>Mô phỏng - tồn kho thật chỉ trừ khi duyệt đơn
+                                              </div>
+                                                </div>
+                                        {% endif %}
+
+                                        {% set shortages_all = result.get('shortages') or [] %}
+                                              {% set order_shortages = shortages_all|selectattr('order_id', 'equalto', s.order_id)|selectattr('deficit', 'gt', 0)|list %}
+                                              {% if order_shortages %}
+                                            <div class="mb-2">
+                                                  <div class="small fw-semibold text-warning text-uppercase mb-2">
+                                                    Gợi ý nhà cung cấp thay thế
+                                                  </div>
+                                                  {% for sh in order_shortages %}
+                                                    <div class="mb-2">
+                                                      <span class="badge bg-danger me-2">{{ sh.sku }} thiếu {{ sh.deficit }}</span>
+                                              {% for sup in (sh.suppliers or [])[:3] %}
+                                                        <span class="supplier-badge">
+                                                  {{ sup.name or sup.code or sup._role }} 
+                                                          <span class="text-muted">({{ (sup.reliability * 100)|round(0) }}%)</span>
+                                                </span>
+                                                      {% endfor %}
+                                                    </div>
+                                              {% endfor %}
+                                            </div>
+                                          {% endif %}
+                                            </div>
+                                          </div>
+                                        {% endfor %}
+                                                  </div>
+                                      {% else %}
+                                        <div class="empty-day">Không có đơn giao trong ngày này.</div>
+                                        {% endif %}
+                                    </div>
+                                      {% endfor %}
+                                </div>
+                              {% else %}
+                                <div class="text-secondary">Chưa có lịch giao.</div>
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+
+                      </div> {# /row g-3 #}
+                    {% endif %}
+                  </div>
+                </div>
+
+                {% endif %} {# kết thúc nhánh pid == 'P6' #}
+
+
+
+
+                
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  {# JavaScript cho P2, P4, P6 - Search, Filter, Sort #}
+  {% if pid == 'P2' %}
+  <script>
+    let tableData = [];
+    let sortDirection = {};
+    
+    // Lưu dữ liệu ban đầu
+    document.addEventListener('DOMContentLoaded', function() {
+      const rows = document.querySelectorAll('#forecastTable tbody tr.forecast-row');
+      rows.forEach((row, index) => {
+        const cells = row.querySelectorAll('td');
+        // Lấy SKU từ data attribute hoặc text content
+        const sku = row.getAttribute('data-sku') || cells[1].textContent.trim().replace(/[^\w]/g, '').trim();
+        const avg = parseFloat(cells[2].textContent.trim()) || 0;
+        const demand = parseInt(cells[3].textContent.trim().replace(/[^\d]/g, '')) || 0;
+        const method = row.getAttribute('data-method') || '';
+        
+        tableData.push({
+          row: row,
+          sku: sku.toLowerCase(),
+          avg: avg,
+          demand: demand,
+          method: method,
+          originalIndex: index
+        });
+      });
+    });
+    
+    // Filter table
+    function filterTable() {
+      const searchTerm = document.getElementById('searchSKU')?.value.toLowerCase() || '';
+      const methodFilter = document.getElementById('methodFilter')?.value || '';
+      
+      tableData.forEach(item => {
+        const matchSearch = !searchTerm || item.sku.includes(searchTerm);
+        const matchMethod = !methodFilter || item.method === methodFilter;
+        
+        if (matchSearch && matchMethod) {
+          item.row.style.display = '';
+        } else {
+          item.row.style.display = 'none';
+        }
+      });
+      
+      // Update row numbers
+      updateRowNumbers();
+    }
+    
+    // Sort table
+    function sortTable() {
+      const sortBy = document.getElementById('sortBy')?.value || 'sku';
+      sortTableByColumn(sortBy);
+    }
+    
+    function sortTableByColumn(column) {
+      const tbody = document.querySelector('#forecastTable tbody');
+      if (!tbody) return;
+      
+      // Toggle sort direction
+      if (!sortDirection[column]) {
+        sortDirection[column] = 'desc';
+      } else {
+        sortDirection[column] = sortDirection[column] === 'asc' ? 'desc' : 'asc';
+      }
+      
+      const direction = sortDirection[column];
+      
+      // Sort tableData
+      tableData.sort((a, b) => {
+        let comparison = 0;
+        
+        if (column === 'sku') {
+          comparison = a.sku.localeCompare(b.sku);
+        } else if (column === 'avg') {
+          comparison = a.avg - b.avg;
+        } else if (column === 'demand') {
+          comparison = a.demand - b.demand;
+        }
+        
+        return direction === 'asc' ? comparison : -comparison;
+      });
+      
+      // Reorder DOM
+      tableData.forEach(item => {
+        tbody.appendChild(item.row);
+      });
+      
+      updateRowNumbers();
+      
+      // Update sort indicators
+      document.querySelectorAll('.sortable i').forEach(icon => {
+        icon.className = 'bi bi-arrow-down-up ms-1';
+      });
+    }
+    
+    function updateRowNumbers() {
+      let visibleIndex = 1;
+      tableData.forEach(item => {
+        if (item.row.style.display !== 'none') {
+          const numCell = item.row.querySelector('td:first-child');
+          if (numCell) {
+            numCell.textContent = visibleIndex++;
+          }
+        }
+      });
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      if (document.getElementById('forecastTable')) {
+        console.log('P2 Table initialized with', tableData.length, 'rows');
+      }
+    });
+  </script>
+  {% elif pid == 'P4' %}
+  <script>
+    let p4TableData = [];
+    let p4SortDirection = {};
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const rows = document.querySelectorAll('#p4Table tbody tr.p4-row');
+      rows.forEach((row, index) => {
+        const cells = row.querySelectorAll('td');
+        const sku = row.getAttribute('data-sku') || '';
+        const qty = parseInt(row.getAttribute('data-qty') || 0);
+        const stock = parseInt(row.getAttribute('data-stock') || 0);
+        const status = row.getAttribute('data-status') || '';
+        const dateStr = cells[1].textContent.trim();
+        const rop = parseInt(cells[5].textContent.trim().replace(/[^\d]/g, '')) || 0; // Đã thêm cột Tồn kho nên ROP giờ ở cells[5]
+        
+        p4TableData.push({
+          row: row,
+          sku: sku,
+          qty: qty,
+          stock: stock,
+          status: status,
+          date: dateStr,
+          rop: rop,
+          originalIndex: index
+        });
+      });
+    });
+    
+    function filterP4Table() {
+      const searchTerm = document.getElementById('p4_searchSKU')?.value.toLowerCase() || '';
+      const statusFilter = document.getElementById('p4_statusFilter')?.value || '';
+      
+      p4TableData.forEach(item => {
+        const matchSearch = !searchTerm || item.sku.includes(searchTerm);
+        const matchStatus = !statusFilter || item.status === statusFilter;
+        
+        if (matchSearch && matchStatus) {
+          item.row.style.display = '';
+        } else {
+          item.row.style.display = 'none';
+        }
+      });
+      
+      updateP4RowNumbers();
+    }
+    
+    function sortP4Table() {
+      const sortBy = document.getElementById('p4_sortBy')?.value || 'sku';
+      sortP4TableByColumn(sortBy);
+    }
+    
+    function sortP4TableByColumn(column) {
+      const tbody = document.querySelector('#p4Table tbody');
+      if (!tbody) return;
+      
+      if (!p4SortDirection[column]) {
+        p4SortDirection[column] = 'desc';
+      } else {
+        p4SortDirection[column] = p4SortDirection[column] === 'asc' ? 'desc' : 'asc';
+      }
+      
+      const direction = p4SortDirection[column];
+      
+      p4TableData.sort((a, b) => {
+        let comparison = 0;
+        
+        if (column === 'sku') {
+          comparison = a.sku.localeCompare(b.sku);
+        } else if (column === 'qty') {
+          comparison = a.qty - b.qty;
+        } else if (column === 'stock') {
+          comparison = a.stock - b.stock;
+        } else if (column === 'rop') {
+          comparison = a.rop - b.rop;
+        } else if (column === 'date') {
+          comparison = a.date.localeCompare(b.date);
+        }
+        
+        return direction === 'asc' ? comparison : -comparison;
+      });
+      
+      p4TableData.forEach(item => {
+        tbody.appendChild(item.row);
+      });
+      
+      updateP4RowNumbers();
+    }
+    
+    function updateP4RowNumbers() {
+      let visibleIndex = 1;
+      p4TableData.forEach(item => {
+        if (item.row.style.display !== 'none') {
+          const numCell = item.row.querySelector('td:first-child');
+          if (numCell) {
+            numCell.textContent = visibleIndex++;
+          }
+        }
+      });
+    }
+  </script>
+  {% elif pid == 'P6' %}
+  <script>
+    let p6Orders = [];
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const chips = document.querySelectorAll('.order-chip');
+      chips.forEach((chip, index) => {
+        p6Orders.push({
+          chip: chip,
+          order: (chip.dataset.order || '').replace(/[^\w]/g, ''),
+          customer: chip.dataset.customer || '',
+          date: chip.dataset.date || '',
+          stock: chip.dataset.stock || '',
+          originalIndex: index
+        });
+      });
+      
+      sortP6Table();
+    });
+    
+    function filterP6Table() {
+      const searchInput = document.getElementById('p6_search');
+      const rawSearch = searchInput ? searchInput.value.toLowerCase() : '';
+      const normalizedSearch = rawSearch.replace(/[^\w]/g, '');
+      const stockFilter = document.getElementById('p6_stockFilter')?.value || '';
+      
+      p6Orders.forEach(item => {
+        const matchSearch = !normalizedSearch ||
+                            item.order.includes(normalizedSearch) ||
+                            item.customer.includes(normalizedSearch);
+        const matchStock = !stockFilter || item.stock === stockFilter;
+        
+        item.chip.style.display = (matchSearch && matchStock) ? '' : 'none';
+      });
+      
+      document.querySelectorAll('.schedule-day-card').forEach(card => {
+        const hasVisible = Array.from(card.querySelectorAll('.order-chip'))
+          .some(chip => chip.style.display !== 'none');
+        card.style.display = hasVisible ? '' : 'none';
+      });
+    }
+    
+    function sortP6Table() {
+      const sortBy = document.getElementById('p6_sortBy')?.value || 'date';
+      if (sortBy === 'date') {
+        const board = document.querySelector('.schedule-board');
+        if (!board) return;
+        const cards = Array.from(board.querySelectorAll('.schedule-day-card'));
+        cards.sort((a, b) => (a.dataset.date || '').localeCompare(b.dataset.date || ''));
+        cards.forEach(card => board.appendChild(card));
+      } else {
+        document.querySelectorAll('.schedule-day-card').forEach(card => {
+          const list = card.querySelector('.order-list');
+          if (!list) return;
+          const chips = Array.from(list.querySelectorAll('.order-chip'));
+          chips.sort((a, b) => {
+            const aVal = (sortBy === 'order' ? a.dataset.order : a.dataset.customer) || '';
+            const bVal = (sortBy === 'order' ? b.dataset.order : b.dataset.customer) || '';
+            return aVal.localeCompare(bVal);
+          });
+          chips.forEach(chip => list.appendChild(chip));
+        });
+      }
+    }
+  </script>
+  {% endif %}
+  
+    </div>
+  </div>
+</body>
+</html>

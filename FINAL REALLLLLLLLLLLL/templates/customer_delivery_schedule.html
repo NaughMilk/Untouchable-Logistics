@@ -1,0 +1,507 @@
+{% extends "customer_base.html" %}
+{% block content %}
+
+<style>
+  /* Import dashboard style consistency */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Page header styling */
+  .page-header-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  
+  .page-header-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+    padding: 2rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  .page-header-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+  }
+  
+  .page-header-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+  }
+
+  /* Schedule card styling */
+  .schedule-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #16a34a, #0ea5e9);
+  }
+
+  .schedule-card.late::before {
+    background: linear-gradient(180deg, #f59e0b, #ef4444);
+  }
+
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--border-color);
+  }
+
+  .schedule-date-section {
+    flex: 1;
+  }
+
+  .schedule-date {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .schedule-order-id {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .schedule-status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .schedule-status-badge.on-time {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  }
+
+  .schedule-status-badge.late {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+
+  /* Order info section */
+  .order-info-section {
+    margin-top: 1.5rem;
+  }
+
+  .order-info-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .order-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .order-detail-item {
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+  }
+
+  .order-detail-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+  }
+
+  .order-detail-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* Items table */
+  .items-table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+  }
+
+  .items-table {
+    width: 100%;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .items-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .items-table thead th {
+    padding: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border: none;
+  }
+
+  .items-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .items-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  [data-theme="dark"] .empty-state-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+
+  .empty-state-card i {
+    font-size: 4rem;
+    color: #2196f3;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Status badge for order */
+  .order-status-badge {
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: inline-block;
+  }
+
+  .order-status-badge.confirmed {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+  }
+
+  .order-status-badge.rejected {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+  }
+
+  .order-status-badge.pending {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .page-header-card {
+      padding: 1.5rem;
+    }
+    
+    .page-header-title {
+      font-size: 1.8rem;
+    }
+    
+    .page-header-subtitle {
+      font-size: 0.95rem;
+    }
+
+    .schedule-header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .order-details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Page Header -->
+<div class="page-header-wrapper mb-4">
+  <div class="page-header-card">
+    <div class="page-header-content">
+      <h1 class="page-header-title">
+        <i class="bi bi-calendar-event me-2"></i>Lịch giao hàng
+      </h1>
+      <p class="page-header-subtitle">
+        Xem chi tiết các đơn hàng và lịch giao hàng của bạn
+      </p>
+    </div>
+  </div>
+</div>
+
+{% if not schedules %}
+<!-- Empty State -->
+<div class="empty-state-card">
+  <i class="bi bi-calendar2-x"></i>
+  <h5 class="fw-bold mb-3">Chưa có lịch giao hàng</h5>
+  <p class="text-muted mb-4">Hiện tại bạn chưa có đơn hàng nào đã được lên lịch giao hàng.</p>
+  <a href="{{ url_for('customer.catalog') }}" class="btn btn-primary btn-lg">
+    <i class="bi bi-bag-plus me-2"></i>Đặt hàng ngay
+  </a>
+</div>
+{% else %}
+
+<!-- Schedule List -->
+<div class="container-fluid px-0">
+  {% for item in schedules %}
+    {% set schedule = item.schedule %}
+    {% set order = item.order %}
+    {% set ship_date = item.ship_date %}
+    {% set is_late = item.late %}
+    {% set items = item.items %}
+    
+    <div class="schedule-card {% if is_late %}late{% endif %}">
+      <!-- Schedule Header -->
+      <div class="schedule-header">
+        <div class="schedule-date-section">
+          <div class="schedule-date">
+            <i class="bi bi-calendar-check me-2"></i>{{ ship_date }}
+          </div>
+          <div class="schedule-order-id">
+            <i class="bi bi-receipt me-1"></i>Đơn hàng #{{ order.id }}
+          </div>
+        </div>
+        {% if is_late %}
+        <div class="schedule-status-badge late">
+          <i class="bi bi-clock me-1"></i>Có thể trễ hạn
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Order Information -->
+      <div class="order-info-section">
+        <h5 class="order-info-title">
+          <i class="bi bi-info-circle"></i>Thông tin đơn hàng
+        </h5>
+        
+        <div class="order-details-grid">
+          <div class="order-detail-item">
+            <div class="order-detail-label">Trạng thái</div>
+            <div class="order-detail-value">
+              <span class="order-status-badge {{ order.status|lower }}">
+                {% if order.status == 'CONFIRMED' %}
+                  <i class="bi bi-check-circle me-1"></i>Đã duyệt
+                {% elif order.status == 'REJECTED' %}
+                  <i class="bi bi-x-circle me-1"></i>Từ chối
+                {% elif order.status == 'PENDING' %}
+                  <i class="bi bi-clock me-1"></i>Chờ duyệt
+                {% else %}
+                  {{ order.status }}
+                {% endif %}
+              </span>
+            </div>
+          </div>
+          
+          <div class="order-detail-item">
+            <div class="order-detail-label">Ngày đặt hàng</div>
+            <div class="order-detail-value">
+              <i class="bi bi-calendar3 me-1"></i>
+              {{ order.created_at.replace('T', ' ')[:16] if order.created_at else '—' }}
+            </div>
+          </div>
+          
+          <div class="order-detail-item">
+            <div class="order-detail-label">Tổng giá trị</div>
+            <div class="order-detail-value">
+              <i class="bi bi-currency-dollar me-1"></i>
+              {{ "{:,}".format(order.total or 0) }} đ
+            </div>
+          </div>
+          
+          <div class="order-detail-item">
+            <div class="order-detail-label">Số lượng sản phẩm</div>
+            <div class="order-detail-value">
+              <i class="bi bi-box-seam me-1"></i>
+              {% if items is iterable and items is not string %}
+                {{ items|list|length }}
+              {% else %}
+                {{ order.lines|length if order.lines else 0 }}
+              {% endif %} mặt hàng
+            </div>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <h6 class="fw-bold mt-3 mb-2" style="color: var(--text-primary);">
+          <i class="bi bi-list-ul me-1"></i>Chi tiết sản phẩm
+        </h6>
+        <div class="items-table-wrapper">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Tên sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if items is iterable and items is not string %}
+                {% for line_item in items %}
+                  {% set sku = line_item.sku %}
+                  {% set product_name = sku_lookup.get(sku, {}).get('name', sku) %}
+                  {% set qty = line_item.qty %}
+                  {% set price = line_item.price or 0 %}
+                  {% set amount = qty * price %}
+                  <tr>
+                    <td><code style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.3rem 0.6rem; border-radius: 6px; font-weight: 600;">{{ sku }}</code></td>
+                    <td><strong>{{ product_name }}</strong></td>
+                    <td>{{ qty }}</td>
+                    <td>{{ "{:,}".format(price) }} đ</td>
+                    <td><strong style="color: var(--brand);">{{ "{:,}".format(amount) }} đ</strong></td>
+                  </tr>
+                {% endfor %}
+              {% elif order.lines %}
+                {% for line_item in order.lines %}
+                  {% set sku = line_item.sku %}
+                  {% set product_name = sku_lookup.get(sku, {}).get('name', sku) %}
+                  {% set qty = line_item.qty %}
+                  {% set price = line_item.price or 0 %}
+                  {% set amount = qty * price %}
+                  <tr>
+                    <td><code style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.3rem 0.6rem; border-radius: 6px; font-weight: 600;">{{ sku }}</code></td>
+                    <td><strong>{{ product_name }}</strong></td>
+                    <td>{{ qty }}</td>
+                    <td>{{ "{:,}".format(price) }} đ</td>
+                    <td><strong style="color: var(--brand);">{{ "{:,}".format(amount) }} đ</strong></td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" class="text-center text-muted">Không có sản phẩm nào</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Note if any -->
+      {% if item.note %}
+      <div class="alert alert-info mt-3 mb-0" style="border-radius: 12px; border-left: 4px solid #0ea5e9;">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Ghi chú:</strong> {{ item.note }}
+      </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Summary -->
+<div class="card mt-4" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 1.5rem;">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="mb-0" style="color: var(--text-primary); font-weight: 700;">
+        <i class="bi bi-calendar-check me-2"></i>Tổng số lịch giao: <span class="text-primary">{{ total_schedules }}</span>
+      </h6>
+    </div>
+    <div>
+      <a href="{{ url_for('customer.orders') }}" class="btn btn-outline-primary">
+        <i class="bi bi-receipt me-1"></i>Xem tất cả đơn hàng
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}
+

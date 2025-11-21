@@ -1,0 +1,84 @@
+{
+  "delivery_schedule": [
+    {
+      "id": "SCH-1F4A2E22",
+      "order_id": "1F4A2E22",
+      "customer": "pipi~~",
+      "ship_date": "2025-11-08",
+      "late": 0,
+      "note": "auto-planned",
+      "items": [
+        {
+          "sku": "MF01",
+          "qty": 1,
+          "before": 0,
+          "take": 0,
+          "after": 0,
+          "remain": 0
+        }
+      ],
+      "order_status": null,
+      "stock_check": [
+        {
+          "sku": "MF01",
+          "need": 1,
+          "have": 59,
+          "take": 1,
+          "remain": 0
+        }
+      ],
+      "can_fulfill_all": true,
+      "stock_ok": true,
+      "stock_flow": [
+        {
+          "sku": "MF01",
+          "before": 59,
+          "need": 1,
+          "take": 1,
+          "after": 58,
+          "remain": 0
+        }
+      ]
+    },
+    {
+      "id": "SCH-CE61E7DE",
+      "order_id": "CE61E7DE",
+      "customer": "pipi~~",
+      "ship_date": "2025-11-08",
+      "late": 0,
+      "note": "auto-planned",
+      "items": [
+        {
+          "sku": "MF01",
+          "qty": 1,
+          "before": 0,
+          "take": 0,
+          "after": 0,
+          "remain": 0
+        }
+      ],
+      "order_status": null,
+      "stock_check": [
+        {
+          "sku": "MF01",
+          "need": 1,
+          "have": 59,
+          "take": 1,
+          "remain": 0
+        }
+      ],
+      "can_fulfill_all": true,
+      "stock_ok": true,
+      "stock_flow": [
+        {
+          "sku": "MF01",
+          "before": 58,
+          "need": 1,
+          "take": 1,
+          "after": 57,
+          "remain": 0
+        }
+      ]
+    }
+  ]
+}

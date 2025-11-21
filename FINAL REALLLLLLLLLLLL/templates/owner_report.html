@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>BÁO CÁO TỔNG HỢP DSS (P2 · P4 · P6)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    body { 
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #1a202c;
+      padding: 20px 0;
+      min-height: 100vh;
+    }
+    
+    .page {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 48px;
+      padding: 40px 50px;
+      background: white;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+    }
+    
+    .report-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .quoctitle { 
+      font-weight: 800; 
+      text-transform: uppercase; 
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    
+    .tieu-ngu { 
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      opacity: 0.95;
+      margin-bottom: 12px;
+    }
+    
+    .report-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 20px 0 10px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .report-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+    
+    .section-header {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 15px 20px;
+      border-left: 4px solid #667eea;
+      border-radius: 8px;
+      margin: 30px 0 20px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1a202c;
+    }
+    
+    .section-header.p2 { border-left-color: #0ea5e9; }
+    .section-header.p4 { border-left-color: #8b5cf6; }
+    .section-header.p6 { border-left-color: #10b981; }
+    
+    .kpi-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border-color: #667eea;
+    }
+    
+    .kpi-card .v { 
+      font-weight: 800; 
+      font-size: 2rem;
+      color: #667eea;
+    }
+    
+    .kpi-card .label {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    
+    table {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    table thead th {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 12px;
+    }
+    
+    table tbody td {
+      padding: 12px;
+      vertical-align: middle;
+    }
+    
+    table tbody tr {
+      transition: background 0.2s ease;
+    }
+    
+    table tbody tr:hover {
+      background: #f8f9fa;
+    }
+    
+    .badge-modern {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    
+    .badge-success-modern {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    
+    .badge-warning-modern {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    
+    .badge-danger-modern {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+    
+    .small-muted { 
+      color: #6b7280; 
+      font-size: 0.85rem; 
+    }
+    
+    .sig-box { 
+      min-height: 120px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    
+    .w-33 { width: 33.333%; }
+    
+    .btn-print {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-print:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      color: white;
+    }
+    
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-left: 4px solid #f59e0b;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    .info-box {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      border-left: 4px solid #3b82f6;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      
+      .page { 
+        border: none;
+        border-radius: 0;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      
+      .no-print { 
+        display: none !important; 
+      }
+      
+      .report-header {
+        page-break-inside: avoid;
+      }
+      
+      .section-header {
+        page-break-after: avoid;
+      }
+      
+      table {
+        page-break-inside: auto;
+      }
+      
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <div class="report-header">
+      <div class="text-center mb-3">
+        <div class="quoctitle">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="tieu-ngu">Độc lập - Tự do - Hạnh phúc</div>
+      </div>
+      
+      <div class="text-center">
+        <div class="report-title">
+          <i class="bi bi-file-earmark-text me-2"></i>
+          BÁO CÁO TỔNG HỢP HOẠT ĐỘNG
+        </div>
+        <div class="report-subtitle">
+          Tổng hợp kết quả các module
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-between align-items-end mt-4 pt-3" style="border-top: 1px solid rgba(255,255,255,0.2);">
+        <div>
+          <div class="fw-bold mb-1">Đơn vị báo cáo: {{ s.company or 'Untouchable Company' }}</div>
+          <div class="small" style="opacity: 0.9;">{{ s.address or '279 Nguyễn Tri Phương Q10' }}</div>
+        </div>
+        <div class="text-end">
+          <div class="fw-bold mb-1">Số: {{ s.report_no or 'BC-001' }}/BC-DSS</div>
+          <div class="small" style="opacity: 0.9;">Ngày lập: {{ s.generated_at or '' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chuẩn bị dữ liệu an toàn -->
+    {% set p2 = s.get('p2', {}) %}
+    {% set p4 = s.get('p4', {}) %}
+    {% set p6 = s.get('p6', {}) %}
+    {% set fc = p2.get('forecast') or {} %}
+    {% set plan_rows = p4.get('plan_rows') or [] %}
+    {% set ds = p6.get('delivery_schedule') or [] %}
+    {% set forecast_skus = fc|length %}
+    {% set plan_skus = s.get('plan_skus_count', 0) %}
+    {% set deliveries = ds|length %}
+    {% set any_fc = fc.values()|list %}
+    {% set h_days = (any_fc[0].get('horizon_days', 0)) if (any_fc|length > 0) else 0 %}
+
+    <!-- I. THÔNG TIN KHÁI QUÁT -->
+    <div class="section-header">
+      <i class="bi bi-graph-up me-2"></i>I. Thông tin khái quát
+    </div>
+    
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="label"><i class="bi bi-graph-up-arrow me-1"></i>SKU đã có dự báo</div>
+          <div class="v">{{ forecast_skus }}</div>
+          <div class="small-muted mt-2">
+            <i class="bi bi-clock me-1"></i>
+            {{ p2.get('last_run', {}).get('ts', '')[:16] if p2.get('last_run') else '—' }}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="label"><i class="bi bi-box-seam me-1"></i>SKU có kế hoạch nhập</div>
+          <div class="v">{{ plan_skus }}</div>
+          <div class="small-muted mt-2">
+            <i class="bi bi-clock me-1"></i>
+            {{ p4.get('last_run', {}).get('ts', '')[:16] if p4.get('last_run') else '—' }}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kpi-card">
+          <div class="label"><i class="bi bi-truck me-1"></i>Số đơn đã xếp lịch giao</div>
+          <div class="v">{{ deliveries }}</div>
+          <div class="small-muted mt-2">
+            <i class="bi bi-clock me-1"></i>
+            {{ p6.get('last_run', {}).get('ts', '')[:16] if p6.get('last_run') else '—' }}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <table class="table table-bordered table-sm mb-4">
+      <thead class="table-light">
+        <tr>
+          <th style="width:5%">STT</th>
+          <th>Chỉ tiêu</th>
+          <th class="text-end">Giá trị</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-center">1</td>
+          <td>SKU đã có dự báo (P2)</td>
+          <td class="text-end"><b>{{ forecast_skus }}</b></td>
+          <td>Lần chạy gần nhất: {{ p2.get('generated_at') or '—' }}</td>
+        </tr>
+        <tr>
+          <td class="text-center">2</td>
+          <td>SKU có kế hoạch nhập (P4)</td>
+          <td class="text-end"><b>{{ plan_skus }}</b></td>
+          <td>Lần chạy gần nhất: {{ p4.get('last_run', {}).get('ts', '')[:16] if p4.get('last_run') else (p4.get('generated_at') or '—') }}</td>
+        </tr>
+        <tr>
+          <td class="text-center">3</td>
+          <td>Số đơn đã xếp lịch giao (P6)</td>
+          <td class="text-end"><b>{{ deliveries }}</b></td>
+          <td>Lần chạy gần nhất: {{ p6.get('generated_at') or '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- II. P2 - DỰ BÁO -->
+    <div class="section-header p2">
+      <i class="bi bi-graph-up-arrow me-2"></i>II. Dự báo nhu cầu (P2)
+    </div>
+    {% if fc %}
+      <div class="info-box mb-3">
+        <i class="bi bi-calendar-range me-2"></i>
+        <strong>Kỳ dự báo:</strong> {{ h_days }} ngày | <strong>Phương pháp:</strong> Xem cột PP cho từng SKU
+      </div>
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th style="width:5%">#</th>
+            <th>SKU</th>
+            <th class="text-end">TB/ngày</th>
+            <th class="text-end">Cửa sổ</th>
+            <th class="text-end">Nhu cầu {{ h_days }} ngày</th>
+            <th class="">PP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sku, it in fc|dictsort %}
+            {% set avgd = it.get('avg_per_day', 0.0) %}
+            {% set hd   = it.get('horizon_days', 0) %}
+            {% set demand_next = (avgd * hd) | round(0) | int %}
+            <tr>
+              <td class="text-center">{{ loop.index }}</td>
+              <td class="fw-semibold">{{ sku }}</td>
+              <td class="text-end">{{ '%.2f' % avgd }}</td>
+              <td class="text-end">{{ it.get('window_days', 0) }}</td>
+              <td class="text-end">{{ demand_next }}</td>
+              <td>{{ (it.get('method') or 'auto')|upper }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="info-box">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Chưa có dữ liệu dự báo:</strong> Vui lòng chạy tiến trình P2 để tạo dự báo nhu cầu.
+      </div>
+    {% endif %}
+
+    <!-- III. P4 - KẾ HOẠCH NHẬP -->
+    <div class="section-header p4">
+      <i class="bi bi-box-seam me-2"></i>III. Kế hoạch nhập (P4)
+    </div>
+    {% if plan_rows %}
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th style="width:5%">#</th>
+            <th>Ngày</th>
+            <th>SKU</th>
+            <th class="text-end">SL đề xuất</th>
+            <th>Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set displayed_plan_count = 0 %}
+          {% for r in plan_rows %}
+            {% set qty_val = r.get('qty', 0) %}
+            {% set qty_int = qty_val if qty_val is number else (0 if not qty_val else qty_val|int) %}
+            {% if qty_int > 0 %}
+              {% set displayed_plan_count = displayed_plan_count + 1 %}
+              <tr>
+                <td class="text-center">{{ displayed_plan_count }}</td>
+                <td class="text-nowrap">{{ r.get('date') }}</td>
+                <td class="fw-semibold">{{ r.get('sku') }}</td>
+                <td class="text-end">
+                  <span class="badge bg-success">{{ r.get('qty') }}</span>
+                </td>
+                <td class="text-muted">{{ r.get('note') }}</td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+          {% if displayed_plan_count == 0 %}
+            <tr>
+              <td colspan="5" class="text-center text-muted py-3">
+                <i class="bi bi-info-circle me-2"></i>
+                Không có SKU nào cần nhập trong kế hoạch này
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+      <div class="info-box mt-3">
+        <i class="bi bi-gear me-2"></i>
+        <strong>Tham số P4:</strong> {{ p4.get('params') or 'Mặc định' }} | 
+        <strong>Lead time hệ thống:</strong> {{ s.lead_time_days or 2 }} ngày
+      </div>
+    {% else %}
+      <div class="info-box">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Chưa có kế hoạch nhập:</strong> Vui lòng chạy tiến trình P4 để tạo kế hoạch nhập hàng.
+      </div>
+    {% endif %}
+
+    <!-- IV. P6 - LỊCH GIAO -->
+    <div class="section-header p6">
+      <i class="bi bi-truck me-2"></i>IV. Lịch giao dự kiến (P6)
+    </div>
+    {% if ds %}
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th style="width:5%">#</th>
+            <th>Ngày</th>
+            <th>Đơn</th>
+            <th>Khách</th>
+            <th class="text-end">Số dòng</th>
+            <th class="text-center">Trễ</th>
+            <th>Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s6 in ds %}
+            <tr>
+              <td class="text-center">{{ loop.index }}</td>
+              <td class="text-nowrap">{{ s6.get('ship_date') }}</td>
+              <td class="text-muted">{{ s6.get('order_id') }}</td>
+              <td>{{ s6.get('customer') }}</td>
+              <td class="text-end">{{ (s6.get('items', [])|length) }}</td>
+              <td class="text-center">
+                {% if not s6.get('stock_ok', True) %}
+                  <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Đang xử lý</span>
+                {% elif s6.get('stock_deficit') and (s6.get('stock_deficit')|list|length > 0 if s6.get('stock_deficit') is iterable else False) %}
+                  <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Đang xử lý</span>
+                {% elif s6.get('late') %}
+                  <span class="badge badge-danger-modern"><i class="bi bi-exclamation-triangle me-1"></i>Có</span>
+                {% else %}
+                  <span class="badge badge-success-modern"><i class="bi bi-check-circle me-1"></i>Không</span>
+                {% endif %}
+              </td>
+              <td>{{ s6.get('note', 'auto-planned') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="info-box">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Chưa có lịch giao:</strong> Vui lòng chạy tiến trình P6 để tạo lịch giao hàng.
+      </div>
+    {% endif %}
+
+    <!-- V. TỒN KHO TÓM TẮT (tuỳ chọn) -->
+    {% if s.inventory %}
+      <div class="section-header">
+        <i class="bi bi-boxes me-2"></i>V. Tồn kho tóm tắt
+      </div>
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr><th style="width:5%">#</th><th>SKU</th><th class="text-end">Tồn</th></tr>
+        </thead>
+        <tbody>
+          {% for sku, qty in s.inventory|dictsort %}
+            <tr>
+              <td class="text-center">{{ loop.index }}</td>
+              <td class="text-muted">{{ sku }}</td>
+              <td class="text-end">{{ qty }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    <!-- VI. NHẬN XÉT & KIẾN NGHỊ -->
+    <div class="section-header">
+      <i class="bi bi-lightbulb me-2"></i>VI. Nhận xét & kiến nghị
+    </div>
+    <div class="highlight-box">
+      <ul class="mb-0" style="line-height: 1.8;">
+        <li><i class="bi bi-arrow-right-circle me-2"></i>Ưu tiên nhập các SKU có ROP cao và tồn kho thấp theo đề xuất P4.</li>
+        <li><i class="bi bi-arrow-right-circle me-2"></i>Giám sát các lịch giao có nguy cơ trễ để chủ động điều phối.</li>
+        <li><i class="bi bi-arrow-right-circle me-2"></i>Định kỳ soát xét sai lệch dự báo và hiệu chỉnh tham số P2.</li>
+      </ul>
+    </div>
+
+    <!-- CHỮ KÝ -->
+    <div class="row text-center mt-4">
+      <div class="col w-33">
+        <div><b>NGƯỜI LẬP BIỂU</b></div>
+        <div class="small-muted">(Ký, ghi rõ họ tên)</div>
+        <div class="sig-box"></div>
+        <div>{{ s.sign_preparer or '' }}</div>
+      </div>
+      <div class="col w-33">
+        <div><b>BAN ĐIỀU HÀNH KHO</b></div>
+        <div class="small-muted">(Ký, ghi rõ họ tên)</div>
+        <div class="sig-box"></div>
+        <div>{{ s.sign_warehouse_head or '' }}</div>
+      </div>
+      <div class="col w-33">
+        <div><b>GIÁM ĐỐC</b></div>
+        <div class="small-muted">(Ký, ghi rõ họ tên & đóng dấu)</div>
+        <div class="sig-box"></div>
+        <div>{{ s.sign_ceo or '' }}</div>
+      </div>
+    </div>
+
+    <div class="text-end small-muted mt-2">
+      {{ s.location or '…' }}, ngày … tháng … năm …
+    </div>
+
+    <div class="text-center mt-4 mb-3">
+      <button class="btn btn-print no-print" onclick="window.print()">
+        <i class="bi bi-printer me-2"></i>In / Xuất PDF
+      </button>
+    </div>
+  </div>
+</body>
+</html>

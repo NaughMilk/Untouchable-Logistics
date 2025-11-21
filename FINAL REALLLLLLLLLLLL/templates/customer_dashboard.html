@@ -1,0 +1,957 @@
+{% extends "customer_base.html" %}
+{% block content %}
+
+<style>
+  /* === GLOBAL ENHANCEMENTS === */
+  :root {
+    --glow-green: rgba(34,197,94,0.4);
+    --glow-blue: rgba(14,165,233,0.4);
+    --glow-purple: rgba(139,92,246,0.4);
+    --shadow-color: rgba(0,0,0,0.08);
+  }
+  
+  [data-theme="dark"] {
+    --shadow-color: rgba(0,0,0,0.3);
+  }
+  
+
+
+  :root{
+    --brand:#16a34a; --accent:#0ea5e9; --ink:#0f172a; --muted:#64748b;
+    --radius:16px;
+  }
+  /* === Timeline (Lịch giao) === */
+.timeline{
+  position:relative; padding-left:24px;
+}
+.timeline::before{
+  content:""; position:absolute; left:10px; top:4px; bottom:4px;
+  width:2px; background:rgba(2,6,23,.08);
+}
+.tl-item { 
+  position:relative; 
+  padding:10px 12px 12px 14px; 
+  border-radius:14px;
+  border:1px solid var(--border-color); 
+  background:var(--card-bg); 
+  margin-bottom:10px;
+  box-shadow:0 10px 22px rgba(2,6,23,.05);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* Animated timeline dot */
+.tl-item::before{
+  content:""; position:absolute; left:-16px; top:16px; width:10px; height:10px; border-radius:50%;
+  background:#dbeafe; border:2px solid #3b82f6;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.tl-item.ok::before{ background:#dcfce7; border-color:#22c55e }
+.tl-item.warn::before{ background:#fef9c3; border-color:#eab308 }
+
+/* Shine effect on hover */
+.tl-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34,197,94,0.1), transparent);
+  transition: left 0.6s;
+}
+
+.tl-item:hover {
+  transform: translateX(8px) translateY(0);
+  box-shadow: 0 16px 40px rgba(34,197,94,.25);
+}
+
+.tl-item:hover::after {
+  left: 100%;
+}
+
+.tl-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+}
+
+.tl-meta{ font-weight:700; color:var(--text-primary) }
+.tl-sub{ color:var(--text-secondary); font-size:.9rem }
+
+/* === Order cards với hiệu ứng đẹp === */
+.order-card{
+  border:1px solid var(--border-color); 
+  border-radius:16px; 
+  background:var(--card-bg);
+  box-shadow:0 8px 24px rgba(2,6,23,.08); 
+  transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.order-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #16a34a, #0ea5e9);
+  transition: width 0.4s;
+}
+
+.order-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(34,197,94,.2), 0 0 0 1px rgba(34,197,94,.1);
+}
+
+.order-card:hover::before {
+  width: 100%;
+  opacity: 0.05;
+}
+
+/* Badge trong order card có animation */
+.order-card .badge {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.order-head{
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between;
+  padding:.75rem 1rem; 
+  border-bottom:1px dashed var(--border-color);
+  color: var(--text-primary);
+}
+.order-body{ padding:1rem; color: var(--text-primary) }
+.meta-row{ display:flex; gap:14px; flex-wrap:wrap; color:var(--text-secondary); font-size:.9rem }
+.meta-row span{ display:inline-flex; gap:6px; align-items:center }
+
+/* === Donut chart (trạng thái) === */
+.donut{
+  --c: 0%; --p: 0%; --r: 0%;
+  width:128px; height:128px; border-radius:50%;
+  background:
+    conic-gradient(#22c55e 0 var(--c),
+                   #facc15 0 calc(var(--c) + var(--p)),
+                   #ef4444 0 calc(var(--c) + var(--p) + var(--r)));
+  display:grid; place-items:center; margin:auto;
+  box-shadow:0 12px 28px rgba(2,6,23,.06);
+}
+.donut::after{
+  content:attr(data-center);
+  width:86px; height:86px; border-radius:50%; background:#fff;
+  display:grid; place-items:center; font-weight:900; color:#0f172a;
+  box-shadow:inset 0 0 0 1px rgba(2,6,23,.06);
+}
+.legend small{ color:#64748b }
+
+  .gradient-text{
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-banner{
+    border-radius:var(--radius);
+    background: linear-gradient(135deg, rgba(22,163,74,.85), rgba(14,165,233,.75)),
+                url("https://images.unsplash.com/photo-1606971242829-66f2e91efbbb?q=80&w=1600&auto=format&fit=crop") center/cover no-repeat;
+    color:#fff; 
+    box-shadow:0 22px 60px rgba(2,6,23,.20);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-banner::before,
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  
+  .hero-banner::before {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    right: -50px;
+    background: radial-gradient(circle, rgba(34,197,94,0.2) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+  }
+  
+  .hero-banner::after {
+    width: 200px;
+    height: 200px;
+    bottom: -30px;
+    left: -30px;
+    background: radial-gradient(circle, rgba(14,165,233,0.2) 0%, transparent 70%);
+    animation: float 15s ease-in-out infinite reverse;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(30px, -30px) rotate(180deg); }
+  }
+  
+  /* Ensure content stays on top */
+  .hero-banner > * {
+    position: relative;
+    z-index: 1;
+  }
+  .category-bar{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius);
+    padding:.65rem 1rem;
+    box-shadow:0 16px 30px rgba(2,6,23,.06);
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .category-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34,197,94,0.05), transparent);
+    transition: left 1s;
+  }
+  
+  .category-bar:hover::before {
+    left: 100%;
+  }
+  
+  .category-bar a{
+    color:var(--text-primary);
+    padding:.45rem .9rem;
+    border-radius:12px;
+    font-weight:600;
+    text-decoration:none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  
+  .category-bar a::before {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #16a34a, #0ea5e9);
+    transition: all 0.3s;
+    transform: translateX(-50%);
+  }
+  
+  .category-bar a:hover{
+    background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(14,165,233,0.1));
+    color: #16a34a;
+    transform: translateY(-2px);
+  }
+  
+  .category-bar a:hover::before {
+    width: 80%;
+  }
+  .soft-card{
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    background:var(--card-bg);
+    box-shadow:0 14px 32px rgba(2,6,23,.08);
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .soft-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(34,197,94,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  
+  .soft-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(34,197,94,.12);
+  }
+  
+  .soft-card:hover::after {
+    opacity: 1;
+  }
+  .kpi-card .icon{
+    width:56px;
+    height:56px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#eefbf2,#edf6ff);
+    border:1px solid var(--border-color);
+    font-size:1.25rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  [data-theme="dark"] .kpi-card .icon {
+    background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(14,165,233,0.2));
+  }
+  
+  .kpi-card:hover .icon i {
+    animation: iconBounce 0.6s ease;
+  }
+  
+  @keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .kpi-card .text-secondary {
+    color:var(--text-secondary) !important;
+  }
+  .table thead th{
+    color:var(--text-secondary);
+    font-weight:800;
+  }
+  .table {
+    color: var(--text-primary);
+  }
+  .empty{
+    color:var(--text-secondary);
+    text-align:center;
+    padding:28px;
+    border:1px dashed var(--border-color);
+    border-radius:14px;
+    background:var(--bg-secondary);
+  }
+  /* Stats bars */
+  .stats-card h6{
+    font-weight:900;
+    color: var(--text-primary);
+  }
+  .bar-row{
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+    margin:.6rem 0
+  }
+  .bar-label{
+    width:120px;
+    font-size:.86rem;
+    color:var(--text-secondary);
+    font-weight:600
+  }
+  .bar-track{
+    flex:1;
+    height:12px;
+    background:var(--bg-secondary);
+    border-radius:999px;
+    overflow:hidden
+  }
+  .bar-fill{height:100%;border-radius:999px}
+  .bar-confirm{background:linear-gradient(90deg,#22c55e,#16a34a)}
+  .bar-pending{background:linear-gradient(90deg,#facc15,#fde047)}
+  .bar-reject{background:linear-gradient(90deg,#ef4444,#dc2626)}
+  /* Gallery */
+  .img-tile{position:relative;overflow:hidden;border-radius:18px;height:170px;background:#000;box-shadow:0 18px 44px rgba(2,6,23,.20)}
+  .img-tile img{width:100%;height:100%;object-fit:cover;opacity:.95;transition:transform .45s ease}
+  .img-tile:hover img{transform:scale(1.06)}
+  .img-caption{position:absolute;left:0;right:0;bottom:0;padding:.6rem .9rem;color:#fff;font-weight:700;font-size:.95rem;background:linear-gradient(180deg,rgba(2,6,23,0),rgba(2,6,23,.78))}
+  .pulse-warn{box-shadow:0 0 0 0 rgba(250,204,21,.6);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(250,204,21,.6)}70%{box-shadow:0 0 0 10px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+/* Text gõ dần (typewriter) */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3.2s steps(40, end);
+}
+
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { 50% { border-color: transparent } }
+
+/* Badge sáng nhẹ */
+.badge-glow {
+  box-shadow: 0 0 8px rgba(255,255,255,.4);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 8px rgba(255,255,255,.2); }
+  50% { box-shadow: 0 0 18px rgba(255,255,255,.6); }
+}
+
+  /* === KPI cards động với glow effects === */
+.kpi-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 24px 48px rgba(34,197,94,.3), 0 0 20px rgba(34,197,94,.1);
+}
+
+.kpi-card:hover::before {
+  opacity: 1;
+}
+
+.kpi-card .icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kpi-card:hover .icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+@keyframes bounceIn {
+  0%,20%,40%,60%,80%,100% { transform-origin:center bottom; }
+  0% { transform: scale(0.8); }
+  40% { transform: scale(1.1); }
+  60% { transform: scale(0.9); }
+  80% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* KPI value animation */
+.kpi-card .value {
+  background: linear-gradient(135deg, #16a34a, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+  font-weight: 900 !important;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+/* Badge glow trong hero */
+.hero-banner .badge {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* === Donut Chart với glow effect === */
+.donut {
+  animation: spinIn 1.5s ease;
+  position: relative;
+}
+
+.donut::after {
+  animation: donutGlow 3s ease-in-out infinite, centerPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 0 1px rgba(2,6,23,.06);
+  background: var(--card-bg) !important;
+  font-weight: 900 !important;
+  color: var(--text-primary) !important;
+}
+
+@keyframes spinIn {
+  from { transform: rotate(-180deg) scale(0.8); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@keyframes donutGlow {
+  0%, 100% { box-shadow: 0 8px 28px rgba(34,197,94,0.15); }
+  50% { box-shadow: 0 12px 40px rgba(34,197,94,0.3); }
+}
+
+@keyframes centerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* === DSS Suggestion slide-up với border animation === */
+.dss-suggest {
+  animation: slideUp .8s ease-out;
+  border-left: 4px solid #facc15 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.dss-suggest::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(250,204,21,0.1), transparent);
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Enhanced button styles */
+.btn-brand {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  border: 0;
+  color: #0b1220;
+  font-weight: 700;
+  box-shadow: 0 14px 28px rgba(34,197,94,.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-brand::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-brand:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(34,197,94,.35);
+}
+
+/* Alert animations */
+.alert {
+  animation: alertSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: alertShine 3s ease-in-out infinite;
+}
+
+@keyframes alertSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alertShine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.alert-warning {
+  border-left: 4px solid #facc15;
+  background: linear-gradient(135deg, rgba(250,204,21,0.15), rgba(250,204,21,0.08));
+  border-color: #facc15;
+}
+
+[data-theme="dark"] .alert-warning {
+  background: linear-gradient(135deg, rgba(250,204,21,0.25), rgba(250,204,21,0.15));
+  box-shadow: 0 0 20px rgba(250,204,21,0.3);
+  border-color: #facc15 !important;
+}
+
+.alert-success {
+  border-left: 4px solid #22c55e;
+  background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.08));
+  border-color: #22c55e;
+}
+
+[data-theme="dark"] .alert-success {
+  background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(34,197,94,0.15));
+  box-shadow: 0 0 20px rgba(34,197,94,0.3);
+  border-color: #22c55e !important;
+}
+
+/* Ensure alert text is always visible */
+.alert {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .alert i {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+</style>
+
+<!-- HERO -->
+<div class="hero-banner p-5 mb-4 d-flex flex-column justify-content-center">
+  <div class="mb-3">
+    <div class="small text-white-50">Giải pháp DSS cho chuỗi thực phẩm đông lạnh</div>
+    <h2 class="mb-2 fw-bold display-6">
+      Bảng thông tin <span class="gradient-text">KHÁCH HÀNG</span>
+    </h2>
+    <p class="lead text-white-50 mb-3">
+      Theo dõi đơn hàng, lịch giao và nhận gợi ý tối ưu từ hệ thống DSS.
+    </p>
+  </div>
+  <div>
+    <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 me-2">
+      <i class="bi bi-lightning-charge-fill me-1 text-warning"></i> DSS Real-time
+    </span>
+    <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25">
+      <i class="bi bi-shield-check me-1 text-success"></i> Chuỗi lạnh an toàn
+    </span>
+  </div>
+</div>
+
+
+<!-- CATEGORY BAR (điều hướng chính) -->
+<div class="category-bar d-flex flex-wrap justify-content-center gap-3 mb-4">
+  <a href="{{ url_for('customer.catalog') }}" class="text-decoration-none"><i class="bi bi-box-seam me-1"></i>Sản phẩm/Kho</a>
+  <a href="{{ url_for('customer.orders') }}" class="text-decoration-none"><i class="bi bi-receipt me-1"></i>Đơn hàng</a>
+  <a href="{{ url_for('customer.delivery_schedule') }}" class="text-decoration-none"><i class="bi bi-truck me-1"></i>Lịch giao</a>
+</div>
+
+{# === PROFILE GUARD (nhắc bổ sung thông tin giao hàng) === #}
+{# ✅ Ưu tiên lấy từ session["user"] để luôn mới nhất #}
+{% set _profile = user or {} %}
+{% set profile_ok = _profile.get('full_name') and _profile.get('phone') and _profile.get('address_line') and _profile.get('ward') and _profile.get('district') and _profile.get('province') %}
+
+
+{# ✅ Nếu thiếu thông tin: hiện cảnh báo #}
+{% if not profile_ok %}
+<div class="alert alert-warning d-flex align-items-center justify-content-between mt-2" role="alert" style="border-radius:12px">
+  <div>
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    Vui lòng bổ sung <b>Họ tên, SĐT, Địa chỉ</b> để giao hàng chính xác.
+  </div>
+  <a class="btn btn-sm btn-brand text-white" href="{{ url_for('customer_profile') }}">
+    <i class="bi bi-person-lines-fill me-1"></i>Cập nhật ngay
+  </a>
+</div>
+{% else %}
+{# 🌿 Nếu đã đủ thông tin: hiện badge xác nhận #}
+<div class="alert alert-success d-flex align-items-center justify-content-between mt-2" role="alert" style="border-radius:12px">
+  <div>
+    <i class="bi bi-check-circle-fill me-2"></i>
+    Hồ sơ giao hàng đã đầy đủ. Bạn có thể đặt hàng ngay!
+  </div>
+</div>
+{% endif %}
+
+<!-- KPI -->
+<div class="row g-3 mb-3">
+  <div class="col-12 col-md-4">
+    <div class="card soft-card kpi-card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="icon"><i class="bi bi-receipt text-success"></i></div>
+        <div class="flex-grow-1">
+          <div class="text-uppercase small text-secondary fw-semibold">Tổng đơn</div>
+          <div class="value kpi-count" data-target="{{ (data['orders'] or []) | length }}">{{ (data['orders'] or []) | length }}</div>
+        </div>
+        <a href="{{ url_for('customer.orders') }}" class="stretched-link"></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card soft-card kpi-card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="icon"><i class="bi bi-cash-stack text-primary"></i></div>
+        <div class="flex-grow-1">
+          <div class="text-uppercase small text-secondary fw-semibold">Tổng giá trị</div>
+          <div class="value kpi-money" data-target="{{ data['total_sum'] or 0 }}">{{ "{:,}".format(data['total_sum'] or 0) }} đ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card soft-card kpi-card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="icon"><i class="bi bi-activity text-danger"></i></div>
+        <div class="flex-grow-1">
+          <div class="text-uppercase small text-secondary fw-semibold">Trạng thái gần đây</div>
+          <div>
+            {% if data['last'] %}
+              <span class="badge {% if data['last'].status=='PENDING' %}pulse-warn{% endif %} bg-{{ 'success' if data['last'].status=='CONFIRMED' else ('danger' if data['last'].status=='REJECTED' else 'warning text-dark') }}">{{ data['last'].status }}</span>
+            {% else %}
+              <span class="badge bg-secondary">N/A</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TWO COLUMNS -->
+{# ==== Tính toán số liệu trạng thái đơn cho donut ==== #}
+{% set orders = data['orders'] or [] %}
+{% set confirmed = (orders | selectattr('status','equalto','CONFIRMED') | list | length) %}
+{% set rejected  = (orders | selectattr('status','equalto','REJECTED')  | list | length) %}
+{% set pending   = (orders | rejectattr('status','equalto','CONFIRMED')
+                          | rejectattr('status','equalto','REJECTED') | list | length) %}
+{% set total_grp = confirmed + pending + rejected %}
+{% set safe_max  = total_grp if total_grp>0 else 1 %}
+{% set pct_confirm = (confirmed*100/safe_max)|round(0,'floor') %}
+{% set pct_pending = (pending*100/safe_max)|round(0,'floor') %}
+{% set pct_reject  = (rejected*100/safe_max)|round(0,'floor') %}
+
+<div class="row g-3">
+
+  <!-- LỊCH GIAO (Timeline) -->
+  <div class="col-12 col-lg-5">
+    <div class="card soft-card h-100">
+      <div class="card-header bg-transparent d-flex align-items-center justify-content-between">
+        <div class="fw-semibold"><i class="bi bi-calendar-week me-2"></i>Lịch giao</div>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('customer.delivery_schedule') }}">Xem chi tiết</a>
+      </div>
+      <div class="card-body">
+        {% set sched = data['schedule'] or [] %}
+        {% if sched|length %}
+          <div class="timeline">
+            {% for row in sched %}
+              {% set is_late = row.late %}
+              <div class="tl-item {% if not is_late %}ok{% else %}warn{% endif %}">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <div class="tl-meta">
+                    {{ row.date }}
+                    {% if is_late %}
+                    <span class="badge bg-warning text-dark ms-2">
+                      <i class="bi bi-clock me-1"></i>Có thể trễ
+                    </span>
+                    {% endif %}
+                  </div>
+                  <div class="text-muted small">Đơn #{{ row.order_id }}</div>
+                </div>
+                <div class="tl-sub">
+                  {{ row.get('items',[])|length }} dòng • {{ row.note or '—' }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty">
+            <i class="bi bi-calendar2-x"></i>
+            <div class="mt-2">Chưa có lịch giao.</div>
+            <a href="{{ url_for('customer.catalog') }}" class="btn btn-brand btn-sm mt-2">
+              <i class="bi bi-bag-plus me-1"></i>Mua ngay
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ĐƠN HÀNG ĐANG MỞ (Order Cards) -->
+  <div class="col-12 col-lg-4">
+    <div class="card soft-card h-100">
+      <div class="card-header bg-transparent d-flex align-items-center justify-content-between">
+        <div class="fw-semibold"><i class="bi bi-receipt-cutoff me-2"></i>Đơn hàng đang mở</div>
+        <a class="btn btn-sm btn-brand text-white" href="{{ url_for('customer.catalog') }}">
+          <i class="bi bi-bag-plus me-1"></i>Tạo đơn mới
+        </a>
+      </div>
+      <div class="card-body">
+        {% set rows = data['orders'] or [] %}
+        {% if rows|length %}
+          {% set sorted_rows = rows|sort(attribute='created_at', reverse=True) %}
+          <div class="row g-2">
+            {% for o in sorted_rows %}
+              {% if loop.index0 < 4 %}
+              <div class="col-12">
+                <div class="order-card">
+                  <div class="order-head">
+                    <div class="fw-semibold">#{{ o.id or '—' }}</div>
+                    <span class="badge
+                      {% if o.status=='CONFIRMED' %}bg-success
+                      {% elif o.status=='REJECTED' %}bg-danger
+                      {% else %}bg-warning text-dark{% endif %}">
+                      {% if o.status=='CONFIRMED' %}<i class="bi bi-check2-circle me-1"></i>
+                      {% elif o.status=='REJECTED' %}<i class="bi bi-x-circle me-1"></i>
+                      {% else %}<i class="bi bi-clock me-1"></i>{% endif %}
+                      {{ o.status or 'PENDING' }}
+                    </span>
+                  </div>
+                  <div class="order-body">
+                    <div class="meta-row mb-2">
+                      <span><i class="bi bi-clock-history"></i> {{ o.created_at.replace('T',' ') if o.created_at else '—' }}</span>
+                      <span><i class="bi bi-box-seam"></i>
+                        {{ o.lines[0].sku if o.lines and o.lines|length>0 else '-' }}
+                        {% if o.lines and o.lines|length>1 %}<span class="text-secondary"> +{{ o.lines|length - 1 }}</span>{% endif %}
+                      </span>
+                      <span><i class="bi bi-list-ol"></i> {{ o.lines|length if o.lines else 0 }} dòng</span>
+                      <span><i class="bi bi-cash-stack"></i> {{ "{:,}".format(o.total or 0) }} đ</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <a href="{{ url_for('customer.orders') }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-search me-1"></i>Chi tiết
+                      </a>
+                      {% if o.status!='CONFIRMED' and o.status!='REJECTED' %}
+                        <a href="{{ url_for('customer.catalog') }}" class="btn btn-sm btn-outline-primary">
+                          <i class="bi bi-pencil-square me-1"></i>Cập nhật
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty">
+            <i class="bi bi-inbox"></i>
+            <div class="mt-2">Chưa có đơn nào.</div>
+            <a href="{{ url_for('customer.catalog') }}" class="btn btn-brand btn-sm mt-2">
+              <i class="bi bi-bag-plus me-1"></i>Tạo đơn
+            </a>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DONUT CHART (Tổng quan trạng thái) -->
+  <div class="col-12 col-lg-3">
+    <div class="card soft-card h-100">
+      <div class="card-header bg-transparent fw-semibold">
+        <i class="bi bi-pie-chart me-2"></i>Tổng quan trạng thái
+      </div>
+      <div class="card-body">
+        <div class="donut"
+             style="--c: {{ pct_confirm }}%; --p: {{ pct_pending }}%; --r: {{ pct_reject }}%;"
+             data-center="{{ total_grp }}">
+        </div>
+        <div class="mt-3 legend">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge" style="background:#22c55e">&nbsp;</span> <b>CONFIRMED</b>
+            <small class="ms-auto text-secondary">{{ confirmed }}</small>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge" style="background:#facc15">&nbsp;</span> <b>PENDING</b>
+            <small class="ms-auto text-secondary">{{ pending }}</small>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge" style="background:#ef4444">&nbsp;</span> <b>REJECTED</b>
+            <small class="ms-auto text-secondary">{{ rejected }}</small>
+          </div>
+          <div class="small text-secondary mt-2">* Theo % trên tổng số đơn hiện có.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+  
+
+<!-- Tiny JS: count-up KPIs -->
+<script>
+  document.querySelectorAll('.kpi-count').forEach(el=>{
+    const target = +el.dataset.target || 0;
+    let n = 0, step = Math.max(1, Math.ceil(target/30));
+    const tick = ()=>{ n = Math.min(target, n+step); el.textContent = n.toLocaleString('vi-VN'); if(n<target) requestAnimationFrame(tick) };
+    tick();
+  });
+  document.querySelectorAll('.kpi-money').forEach(el=>{
+    const target = +el.dataset.target || 0;
+    let n = 0, step = Math.max(1, Math.ceil(target/40));
+    const tick = ()=>{ n = Math.min(target, n+step); el.textContent = n.toLocaleString('vi-VN')+' đ'; if(n<target) requestAnimationFrame(tick) };
+    tick();
+  });
+</script>
+<div class="card soft-card dss-suggest p-4 mt-4">
+  <h5 class="fw-semibold mb-2">
+    <i class="bi bi-lightbulb-fill text-warning"></i> Gợi ý từ hệ thống DSS
+  </h5>
+  <p class="mb-1 text-secondary small">Dựa trên dữ liệu tuần qua, hệ thống đề xuất:</p>
+  <ul class="mb-0 ps-3 small">
+    <li>Tăng nhập hàng tại kho lạnh miền Nam do nhu cầu tăng 12%.</li>
+    <li>Điều phối đơn hàng tuyến Đông Nam Bộ để giảm chi phí vận tải 8%.</li>
+  </ul>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* Typewriter cho hero banner */
+  const heroTitle = document.querySelector('.hero-banner h2');
+  if(heroTitle){ heroTitle.classList.add('typewriter'); }
+
+  /* KPI bounce sau khi đếm xong */
+  setTimeout(() => {
+    document.querySelectorAll('.kpi-card').forEach(el=>{
+      el.style.animation='bounceIn 1.2s ease';
+    });
+  }, 1800);
+
+  /* Timeline xuất hiện dần */
+  const tlItems = document.querySelectorAll('.tl-item');
+  tlItems.forEach((el,i)=>{
+    setTimeout(()=> el.classList.add('show'), 200*i);
+  });
+
+  /* DSS Suggestion xuất hiện sau 3s */
+  const suggest = document.querySelector('.dss-suggest');
+  if(suggest){ setTimeout(()=> suggest.style.display='block', 3000); }
+
+  /* Donut Chart text số đếm % */
+  const donut = document.querySelector('.donut');
+  if(donut){
+    const center = donut.dataset.center;
+    let n=0;
+    const tick = ()=>{ n=Math.min(center,n+1);
+      donut.setAttribute('data-center',n);
+      if(n<center) requestAnimationFrame(tick);
+    }; tick();
+  }
+});
+
+</script>
+
+
+{% endblock %}

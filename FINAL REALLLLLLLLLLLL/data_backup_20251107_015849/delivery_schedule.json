@@ -1,0 +1,24 @@
+{
+  "delivery_schedule": [
+    {
+      "id": "SCH-3E5D610D",
+      "order_id": "3E5D610D",
+      "customer": "alice",
+      "ship_date": "2025-11-07",
+      "items": [
+        {
+          "sku": "MF01",
+          "qty": 1,
+          "price": 480000
+        },
+        {
+          "sku": "MP01",
+          "qty": 1,
+          "price": 150000
+        }
+      ],
+      "note": "auto-planned",
+      "late": false
+    }
+  ]
+}

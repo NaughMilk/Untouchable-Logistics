@@ -1,0 +1,65 @@
+{
+  "name": "owner-dashboard-desktop",
+  "version": "0.1.0",
+  "description": "Desktop shell for the Owner Dashboard, bundling the existing Flask backend into an Electron application.",
+  "author": "",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development electron .",
+    "dev:full": "concurrently \"npm:flask\" \"npm:dev\"",
+    "flask": "cross-env FLASK_APP=app.py FLASK_ENV=development python ../app.py",
+    "lint": "echo \"No lint setup\"",
+    "build": "npm run build:backend && npm run build:desktop",
+    "build:backend": "python build_backend_exe.py",
+    "build:desktop": "cross-env NODE_ENV=production electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron-log": "^5.1.0",
+    "tree-kill": "^1.2.2",
+    "wait-on": "^7.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.2.2",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.untouchable.owner_dashboard",
+    "productName": "Owner Dashboard",
+    "files": [
+      "!build_backend_exe.py",
+      "!README_DESKTOP.md",
+      "!backend-config.json",
+      "!startup-scripts/**",
+      "**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist/",
+        "to": "backend/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icons/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Owner Dashboard"
+    }
+  }
+}
+
+

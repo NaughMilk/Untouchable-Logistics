@@ -1,0 +1,536 @@
+{% extends "customer_base.html" %}
+{% block title %}Thông báo{% endblock %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern Header */
+  .page-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .page-header-content h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-content p {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  .btn-mark-all-read {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .btn-mark-all-read:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    color: white;
+  }
+  
+  /* Notification cards */
+  .notification-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  
+  .notification-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+    opacity: 0.5;
+  }
+  
+  .notification-card.unread {
+    border-left: 5px solid #f59e0b;
+    box-shadow: 0 10px 40px rgba(245, 158, 11, 0.2);
+  }
+  
+  .notification-card.unread::before {
+    background: linear-gradient(180deg, #f59e0b 0%, #ef4444 100%);
+    opacity: 1;
+    width: 5px;
+  }
+  
+  .notification-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .notification-content {
+    padding: 1.5rem;
+  }
+  
+  .notification-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  
+  .notification-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+  }
+  
+  .notification-title {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #0f172a;
+    margin: 0;
+  }
+  
+  .notification-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+  }
+  
+  .notification-time {
+    color: #64748b;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .notification-message {
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  
+  .notification-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(14, 165, 233, 0.1);
+  }
+  
+  .notification-type-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+  }
+  
+  .notification-type-icon.order_approved {
+    color: #22c55e;
+  }
+  
+  .notification-type-icon.order_rejected {
+    color: #ef4444;
+  }
+  
+  .btn-notification {
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-notification:hover {
+    transform: translateY(-2px);
+  }
+  
+  .btn-view-order {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+  }
+  
+  .btn-view-order:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+  }
+  
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .empty-state-card i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .empty-state-card h5 {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .empty-state-card p {
+    color: #94a3b8;
+    font-size: 1rem;
+  }
+  
+  /* Dark mode */
+  [data-theme="dark"] .notification-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  }
+  
+  [data-theme="dark"] .notification-title {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .notification-message {
+    color: #cbd5e1;
+  }
+  
+  [data-theme="dark"] .notification-time {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .notification-footer {
+    border-top-color: rgba(14, 165, 233, 0.2);
+  }
+  
+  [data-theme="dark"] .empty-state-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  }
+  
+  [data-theme="dark"] .empty-state-card h5 {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .empty-state-card p {
+    color: #64748b;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header-wrapper">
+  <div class="page-header-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h3><i class="bi bi-bell-fill me-2"></i>Thông báo</h3>
+      <p class="mb-0">Theo dõi các cập nhật về đơn hàng của bạn</p>
+    </div>
+    {% if notifs %}
+    <button type="button" class="btn btn-mark-all-read" id="btn-mark-all-read">
+      <i class="bi bi-check2-all me-2"></i>Đánh dấu tất cả đã đọc
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+{% if not notifs %}
+<div class="empty-state-card">
+  <i class="bi bi-bell-slash"></i>
+  <h5>Chưa có thông báo</h5>
+  <p>Bạn sẽ nhận được thông báo khi đơn hàng được duyệt hoặc hủy.</p>
+</div>
+{% else %}
+{% for n in notifs %}
+<div class="notification-card {% if not n.read %}unread{% endif %}">
+  <div class="notification-content">
+    <div class="notification-header-row">
+      <div class="notification-title-row">
+        {% if n.type == 'order_approved' %}
+          <i class="bi bi-check-circle-fill notification-type-icon order_approved"></i>
+        {% elif n.type == 'order_rejected' %}
+          <i class="bi bi-x-circle-fill notification-type-icon order_rejected"></i>
+        {% else %}
+          <i class="bi bi-info-circle-fill notification-type-icon" style="color: #0ea5e9;"></i>
+        {% endif %}
+        <h5 class="notification-title">{{ n.title }}</h5>
+        {% if not n.read %}
+          <span class="notification-badge">
+            <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Mới
+          </span>
+        {% endif %}
+      </div>
+      <small class="notification-time">
+        <i class="bi bi-clock"></i>
+        {{ n.created_at }}
+      </small>
+    </div>
+    
+    <p class="notification-message">{{ n.message or n.body }}</p>
+    
+    {% if n.order_id %}
+    <div class="notification-footer">
+      <a class="btn btn-sm btn-view-order btn-notification" href="{{ url_for('customer.orders') }}">
+        <i class="bi bi-eye me-1"></i>Xem đơn hàng
+      </a>
+      
+      {% if not n.read %}
+      <button type="button" class="btn btn-sm btn-outline-secondary btn-notification btn-mark-read" data-nid="{{ n.id }}">
+        <i class="bi bi-check2 me-1"></i>Đánh dấu đã đọc
+      </button>
+      {% else %}
+      <button class="btn btn-sm btn-outline-secondary" disabled>
+        <i class="bi bi-check2-circle me-1"></i>Đã đọc
+      </button>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="notification-footer">
+      <div></div>
+      {% if not n.read %}
+      <button type="button" class="btn btn-sm btn-outline-secondary btn-notification btn-mark-read" data-nid="{{ n.id }}">
+        <i class="bi bi-check2 me-1"></i>Đánh dấu đã đọc
+      </button>
+      {% else %}
+      <button class="btn btn-sm btn-outline-secondary" disabled>
+        <i class="bi bi-check2-circle me-1"></i>Đã đọc
+      </button>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Xử lý đánh dấu một thông báo đã đọc
+  document.querySelectorAll('.btn-mark-read').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const nid = this.getAttribute('data-nid');
+      const notificationCard = this.closest('.notification-card');
+      const originalHTML = this.innerHTML;
+      
+      // Disable button và hiển thị loading
+      this.disabled = true;
+      this.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Đang xử lý...';
+      
+      // Gửi AJAX request
+      const url = `/customer/notifications/${nid}/read`;
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Cập nhật UI: xóa badge "Mới", đổi button thành "Đã đọc"
+          const badge = notificationCard.querySelector('.notification-badge');
+          if (badge) {
+            badge.style.transition = 'opacity 0.3s';
+            badge.style.opacity = '0';
+            setTimeout(() => badge.remove(), 300);
+          }
+          
+          // Xóa class "unread"
+          notificationCard.classList.remove('unread');
+          
+          // Đổi button thành disabled "Đã đọc"
+          this.classList.remove('btn-mark-read');
+          this.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Đã đọc';
+          
+          // Cập nhật số lượng thông báo chưa đọc trong navbar nếu có
+          updateUnreadCount();
+        } else {
+          // Nếu lỗi, khôi phục button
+          this.disabled = false;
+          this.innerHTML = originalHTML;
+          alert('Có lỗi xảy ra: ' + (data.error || 'Không thể đánh dấu đã đọc'));
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        this.disabled = false;
+        this.innerHTML = originalHTML;
+        alert('Có lỗi xảy ra khi đánh dấu đã đọc');
+      });
+    });
+  });
+  
+  // Xử lý đánh dấu tất cả đã đọc
+  const btnMarkAllRead = document.getElementById('btn-mark-all-read');
+  if (btnMarkAllRead) {
+    btnMarkAllRead.addEventListener('click', function(e) {
+      e.preventDefault();
+      const originalHTML = this.innerHTML;
+      
+      // Disable button
+      this.disabled = true;
+      this.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Đang xử lý...';
+      
+      // Gửi AJAX request
+      fetch('/customer/notifications/read_all', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Cập nhật tất cả các thông báo
+          document.querySelectorAll('.notification-card.unread').forEach(function(card) {
+            // Xóa badge "Mới"
+            const badge = card.querySelector('.notification-badge');
+            if (badge) {
+              badge.style.transition = 'opacity 0.3s';
+              badge.style.opacity = '0';
+              setTimeout(() => badge.remove(), 300);
+            }
+            
+            // Xóa class "unread"
+            card.classList.remove('unread');
+            
+            // Đổi button thành disabled "Đã đọc"
+            const btn = card.querySelector('.btn-mark-read');
+            if (btn) {
+              btn.classList.remove('btn-mark-read');
+              btn.disabled = true;
+              btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Đã đọc';
+            }
+          });
+          
+          // Khôi phục button "Đánh dấu tất cả"
+          this.disabled = false;
+          this.innerHTML = originalHTML;
+          
+          // Ẩn button nếu không còn thông báo chưa đọc
+          const unreadCount = document.querySelectorAll('.notification-card.unread').length;
+          if (unreadCount === 0) {
+            this.style.opacity = '0.5';
+            this.style.cursor = 'not-allowed';
+          }
+          
+          // Cập nhật số lượng thông báo chưa đọc trong navbar
+          updateUnreadCount();
+        } else {
+          // Nếu lỗi, khôi phục button
+          this.disabled = false;
+          this.innerHTML = originalHTML;
+          alert('Có lỗi xảy ra: ' + (data.error || 'Không thể đánh dấu tất cả đã đọc'));
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        this.disabled = false;
+        this.innerHTML = originalHTML;
+        alert('Có lỗi xảy ra khi đánh dấu tất cả đã đọc');
+      });
+    });
+  }
+  
+  // Hàm cập nhật số lượng thông báo chưa đọc trong navbar
+  function updateUnreadCount() {
+    const unreadCount = document.querySelectorAll('.notification-card.unread').length;
+    const badge = document.querySelector('.badge.bg-danger'); // Badge trong navbar
+    if (badge) {
+      if (unreadCount === 0) {
+        badge.style.display = 'none';
+      } else {
+        badge.textContent = unreadCount;
+        badge.style.display = '';
+      }
+    }
+  }
+});
+</script>
+
+{% endblock %}
+

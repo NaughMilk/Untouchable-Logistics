@@ -1,0 +1,61 @@
+{% extends "owner_base.html" %}
+{% block content %}
+<style>
+  :root{
+    --bg:#f0f2f5;
+    --surface:#ffffff;
+    --border:#e6e8ec;
+    --text:#111827;
+    --muted:#6b7280;
+    --primary:#1877f2;
+    --radius:12px;
+  }
+  .auth-wrap{ min-height: calc(100vh - 120px); display:flex; align-items:center; justify-content:center; background:var(--bg); }
+  .auth-card{ width:min(420px, 96vw); background:var(--surface); border:1px solid var(--border); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+  .auth-header{ padding:18px 22px; border-bottom:1px solid var(--border); }
+  .auth-title{ margin:0; font-weight:700; color:var(--text); }
+  .auth-body{ padding:22px; }
+  .hint{ color:var(--muted); font-size:.9rem; }
+  .form-control{ border-radius:10px; }
+  .btn-primary{ background: var(--primary); border-color: var(--primary); }
+  .btn-primary:hover{ filter: brightness(.95); }
+</style>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h5 class="auth-title">Đặt lại mật khẩu</h5>
+    </div>
+    <div class="auth-body">
+      <p class="hint mb-3">Nhập mật khẩu mới cho tài khoản của bạn.</p>
+      <form method="post" novalidate>
+        <div class="mb-3">
+          <label class="form-label small text-muted">Mật khẩu mới</label>
+          <div class="input-group">
+            <input type="password" id="pwd1" name="password" class="form-control form-control-lg" minlength="6" required>
+            <button class="btn btn-outline-secondary" type="button" onclick="toggle('pwd1')">Hiện</button>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-muted">Nhập lại mật khẩu</label>
+          <div class="input-group">
+            <input type="password" id="pwd2" name="confirm" class="form-control form-control-lg" minlength="6" required>
+            <button class="btn btn-outline-secondary" type="button" onclick="toggle('pwd2')">Hiện</button>
+          </div>
+        </div>
+        <button class="btn btn-primary w-100">Cập nhật mật khẩu</button>
+        <div class="text-center mt-2">
+          <a class="small" href="{{ url_for('owner.login') }}">Quay lại đăng nhập</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggle(id){
+    const i = document.getElementById(id);
+    i.type = (i.type === 'password') ? 'text' : 'password';
+  }
+</script>
+{% endblock %}

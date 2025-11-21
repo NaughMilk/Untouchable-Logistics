@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "alice",
+    "full_name": "Lương Mai Ngọc Lan",
+    "phone": "0949516470",
+    "address_line": "46 Phan Đình Phùng",
+    "ward": "Tân Thành",
+    "district": "Tân Phú",
+    "province": "TP. HCM",
+    "note": "",
+    "created_at": "2025-11-06T23:33:15"
+  }
+]

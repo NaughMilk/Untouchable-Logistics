@@ -1,0 +1,835 @@
+{% extends "customer_base.html" %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Page Header */
+  .page-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Cart Card */
+  .cart-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .cart-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  /* Table styling */
+  .cart-table {
+    margin: 0;
+  }
+  
+  .cart-table thead th {
+    background: rgba(14, 165, 233, 0.05);
+    border-bottom: 3px solid #0ea5e9;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    padding: 1rem 1.25rem;
+  }
+  
+  .cart-table tbody td {
+    padding: 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.05);
+    vertical-align: middle;
+  }
+  
+  .cart-table tbody tr {
+    transition: all 0.3s ease;
+  }
+  
+  .cart-table tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(255,255,255,1));
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+  }
+  
+  .sku-cell {
+    font-weight: 700;
+    color: #0ea5e9;
+    font-size: 0.9rem;
+  }
+  
+  .name-cell {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  
+  .price-cell, .amount-cell, .stock-cell, .qty-cell {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  .amount-cell {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stock-cell {
+    color: #059669;
+  }
+  
+  /* Remove button */
+  .btn-remove-item {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .btn-remove-item:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    color: white;
+  }
+  
+  .btn-remove-item:active {
+    transform: translateY(0) scale(0.95);
+  }
+  
+  .btn-remove-item i {
+    font-size: 1rem;
+  }
+  
+  /* Row animation when removing */
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+  }
+  
+  .cart-table tbody tr.removing {
+    animation: slideOut 0.3s ease forwards;
+  }
+  
+  /* Form styling */
+  .delivery-form {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.03), rgba(255,255,255,1));
+    padding: 2rem;
+    border-radius: 20px;
+    margin-top: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  
+  .form-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+  
+  .form-control {
+    border: 2px solid rgba(14, 165, 233, 0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+    outline: none;
+  }
+  
+  /* Buttons */
+  .btn-primary-custom {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 0.875rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  
+  .btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+  }
+  
+  .btn-secondary-custom {
+    background: rgba(255,255,255,0.95);
+    border: 2px solid #0ea5e9;
+    color: #0ea5e9;
+    font-weight: 700;
+    padding: 0.875rem 2rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  
+  .btn-secondary-custom:hover {
+    background: #0ea5e9;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3);
+  }
+  
+  .total-amount {
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .empty-state-card i {
+    font-size: 5rem;
+    color: #d1d5db;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .empty-state-card h5 {
+    color: #1f2937;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-state-card p {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .empty-state-card .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h3><i class="bi bi-cart-fill me-2"></i>Giỏ hàng của bạn</h3>
+</div>
+
+{% if not items %}
+  <div class="empty-state-card">
+    <i class="bi bi-cart-x"></i>
+    <h5>Giỏ hàng trống</h5>
+    <p>Chưa có sản phẩm trong giỏ hàng của bạn.</p>
+    <a href="{{ url_for('customer.catalog') }}" class="btn btn-primary">
+      <i class="bi bi-bag-fill me-2"></i>Tiếp tục mua sắm
+    </a>
+  </div>
+{% else %}
+  {% if not customer_info_complete %}
+  <div class="alert alert-warning border-0 shadow-sm mb-3" style="border-left: 4px solid #f59e0b !important; border-radius: 12px;">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-exclamation-triangle-fill me-3" style="font-size: 2rem; color: #f59e0b;"></i>
+      <div class="flex-grow-1">
+        <h5 class="alert-heading mb-2" style="color: #92400e; font-weight: 700;">
+          <i class="bi bi-info-circle me-2"></i>Cần cập nhật thông tin
+        </h5>
+        <p class="mb-2" style="color: #78350f;">
+          Vui lòng cập nhật đầy đủ thông tin giao hàng trước khi đặt hàng. Thiếu: <strong>{{ missing_fields|join(', ') }}</strong>
+        </p>
+        <a href="{{ url_for('customer_profile') }}" class="btn btn-warning btn-sm">
+          <i class="bi bi-person-check me-2"></i>Cập nhật thông tin ngay
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  
+  <div class="cart-card">
+    <div class="card-header bg-transparent border-bottom">
+      <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Sản phẩm trong giỏ</h5>
+    </div>
+    <div class="card-body p-0">
+      <table class="table cart-table mb-0">
+        <thead>
+          <tr>
+            <th style="width: 50px;">
+              <input type="checkbox" id="selectAllItems" title="Chọn tất cả">
+            </th>
+            <th><i class="bi bi-upc-scan me-2"></i>Mã</th>
+            <th><i class="bi bi-box-seam me-2"></i>Tên</th>
+            <th class="text-center"><i class="bi bi-123 me-2"></i>Số lượng</th>
+            <th><i class="bi bi-rulers me-2"></i>ĐVT</th>
+            <th class="text-end"><i class="bi bi-currency-dollar me-2"></i>Đơn giá</th>
+            <th class="text-end"><i class="bi bi-calculator me-2"></i>Thành tiền</th>
+            <th class="text-end"><i class="bi bi-box-fill me-2"></i>Tồn</th>
+            <th class="text-center" style="width: 100px;"><i class="bi bi-gear me-2"></i>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in items %}
+            <tr id="cart-item-{{ i.sku }}" data-sku="{{ i.sku }}" data-price="{{ i.price }}" data-stock="{{ i.stock }}">
+              <td class="text-center">
+                <input type="checkbox" class="item-checkbox" data-sku="{{ i.sku }}">
+              </td>
+              <td><span class="sku-cell">{{ i.sku }}</span></td>
+              <td><span class="name-cell">{{ i.name }}</span></td>
+              <td class="text-center">
+                <div class="quantity-controls d-flex align-items-center justify-content-center gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary qty-decrease" 
+                          data-sku="{{ i.sku }}" 
+                          {% if i.qty <= 1 %}disabled{% endif %}
+                          style="width: 32px; height: 32px; padding: 0; line-height: 1;">
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <input type="number" 
+                         class="form-control form-control-sm qty-input text-center" 
+                         value="{{ i.qty }}" 
+                         min="1" 
+                         max="{{ i.stock }}"
+                         data-sku="{{ i.sku }}"
+                         style="width: 60px;">
+                  <button type="button" class="btn btn-sm btn-outline-secondary qty-increase" 
+                          data-sku="{{ i.sku }}"
+                          {% if i.qty >= i.stock %}disabled{% endif %}
+                          style="width: 32px; height: 32px; padding: 0; line-height: 1;">
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+              </td>
+              <td><span class="badge bg-light text-dark">{{ i.unit }}</span></td>
+              <td class="text-end price-cell">{{ "{:,}".format(i.price) }}đ</td>
+              <td class="text-end amount-cell">{{ "{:,}".format(i.amount) }}đ</td>
+              <td class="text-end stock-cell">
+                <span class="badge bg-success">{{ i.stock }}</span>
+              </td>
+              <td class="text-center">
+                <button 
+                  class="btn btn-remove-item" 
+                  data-sku="{{ i.sku }}"
+                  data-name="{{ i.name }}"
+                  title="Xóa khỏi giỏ hàng">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FORM GỬI ĐƠN -->
+  <div class="delivery-form">
+    <form method="post" action="{{ url_for('customer.cart') }}">
+      <div class="row g-4 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">
+            <i class="bi bi-calendar-event me-2"></i>Giao sớm nhất sau (ngày)
+          </label>
+          <input name="window_min" type="number" min="0" max="30"
+                 class="form-control" value="1" required>
+        </div>
+        
+        <div class="col-md-4">
+          <label class="form-label">
+            <i class="bi bi-calendar-check me-2"></i>Giao muộn nhất sau (ngày)
+          </label>
+          <input name="window_max" type="number" min="0" max="60"
+                 class="form-control" value="5" required>
+        </div>
+
+        <div class="col-md-4">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex gap-2">
+              <button type="button" id="removeSelected" class="btn btn-outline-danger btn-sm" style="display: none;">
+                <i class="bi bi-trash me-1"></i>Xóa đã chọn
+              </button>
+            </div>
+            <div class="d-flex gap-3 justify-content-end">
+              <a href="{{ url_for('customer.catalog') }}" class="btn btn-secondary-custom">
+                <i class="bi bi-arrow-left me-2"></i>Mua thêm
+              </a>
+              <button type="submit" class="btn btn-primary-custom" {% if not customer_info_complete %}disabled title="Vui lòng cập nhật thông tin trước khi đặt hàng"{% endif %}>
+                <i class="bi bi-check-circle me-2"></i>
+                Gửi đơn
+                <span class="total-amount ms-2">({{ "{:,}".format(total) }}đ)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+{% endif %}
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ==========================================
+  // Quantity Controls
+  // ==========================================
+  function updateCartItem(sku, newQty) {
+    return fetch('{{ url_for("customer.cart_update") }}', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: `sku=${encodeURIComponent(sku)}&qty=${encodeURIComponent(newQty)}`
+    })
+    .then(response => response.json())
+    .catch(error => {
+      console.error('Error updating cart:', error);
+      return { success: false, error: 'Lỗi khi cập nhật giỏ hàng' };
+    });
+  }
+  
+  function updateRowTotal(row, qty, price) {
+    const amountCell = row.querySelector('.amount-cell');
+    if (amountCell) {
+      const total = qty * price;
+      amountCell.textContent = total.toLocaleString('vi-VN') + 'đ';
+    }
+    
+    // Update total amount in form
+    updateTotalAmount();
+  }
+  
+  function updateTotalAmount() {
+    let total = 0;
+    document.querySelectorAll('.amount-cell').forEach(cell => {
+      const amount = parseFloat(cell.textContent.replace(/[^\d]/g, ''));
+      if (!isNaN(amount)) {
+        total += amount;
+      }
+    });
+    
+    document.querySelectorAll('.total-amount').forEach(span => {
+      span.textContent = '(' + total.toLocaleString('vi-VN') + 'đ)';
+    });
+  }
+  
+  // Quantity decrease
+  document.querySelectorAll('.qty-decrease').forEach(btn => {
+    btn.addEventListener('click', async function() {
+      const sku = this.dataset.sku;
+      const row = document.getElementById(`cart-item-${sku}`);
+      const input = row.querySelector('.qty-input');
+      const currentQty = parseInt(input.value) || 1;
+      
+      if (currentQty > 1) {
+        const newQty = currentQty - 1;
+        input.value = newQty;
+        
+        // Update buttons state
+        this.disabled = newQty <= 1;
+        row.querySelector('.qty-increase').disabled = false;
+        
+        // Update cart
+        const result = await updateCartItem(sku, newQty);
+        if (result.success) {
+          const price = parseFloat(row.dataset.price) || 0;
+          updateRowTotal(row, newQty, price);
+        } else {
+          input.value = currentQty; // Revert on error
+          alert(result.error || 'Lỗi khi cập nhật số lượng');
+        }
+      }
+    });
+  });
+  
+  // Quantity increase
+  document.querySelectorAll('.qty-increase').forEach(btn => {
+    btn.addEventListener('click', async function() {
+      const sku = this.dataset.sku;
+      const row = document.getElementById(`cart-item-${sku}`);
+      const input = row.querySelector('.qty-input');
+      const stock = parseInt(row.dataset.stock) || 0;
+      const currentQty = parseInt(input.value) || 1;
+      
+      if (currentQty < stock) {
+        const newQty = currentQty + 1;
+        input.value = newQty;
+        
+        // Update buttons state
+        this.disabled = newQty >= stock;
+        row.querySelector('.qty-decrease').disabled = false;
+        
+        // Update cart
+        const result = await updateCartItem(sku, newQty);
+        if (result.success) {
+          const price = parseFloat(row.dataset.price) || 0;
+          updateRowTotal(row, newQty, price);
+        } else {
+          input.value = currentQty; // Revert on error
+          alert(result.error || 'Lỗi khi cập nhật số lượng');
+        }
+      }
+    });
+  });
+  
+  // Quantity input change
+  document.querySelectorAll('.qty-input').forEach(input => {
+    input.addEventListener('change', async function() {
+      const sku = this.dataset.sku;
+      const row = document.getElementById(`cart-item-${sku}`);
+      const stock = parseInt(row.dataset.stock) || 0;
+      let newQty = parseInt(this.value) || 1;
+      
+      // Validate
+      if (newQty < 1) newQty = 1;
+      if (newQty > stock) newQty = stock;
+      
+      this.value = newQty;
+      
+      // Update buttons state
+      row.querySelector('.qty-decrease').disabled = newQty <= 1;
+      row.querySelector('.qty-increase').disabled = newQty >= stock;
+      
+      // Update cart
+      const result = await updateCartItem(sku, newQty);
+      if (result.success) {
+        const price = parseFloat(row.dataset.price) || 0;
+        updateRowTotal(row, newQty, price);
+      } else {
+        alert(result.error || 'Lỗi khi cập nhật số lượng');
+      }
+    });
+  });
+  
+  // ==========================================
+  // Bulk Actions
+  // ==========================================
+  const selectAllCheckbox = document.getElementById('selectAllItems');
+  const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+  const removeSelectedBtn = document.getElementById('removeSelected');
+  
+  function updateRemoveSelectedButton() {
+    const selectedCount = document.querySelectorAll('.item-checkbox:checked').length;
+    if (removeSelectedBtn) {
+      if (selectedCount > 0) {
+        removeSelectedBtn.style.display = 'block';
+        removeSelectedBtn.innerHTML = `<i class="bi bi-trash me-1"></i>Xóa ${selectedCount} mục đã chọn`;
+      } else {
+        removeSelectedBtn.style.display = 'none';
+      }
+    }
+  }
+  
+  if (selectAllCheckbox) {
+    selectAllCheckbox.addEventListener('change', function() {
+      itemCheckboxes.forEach(cb => {
+        cb.checked = this.checked;
+      });
+      updateRemoveSelectedButton();
+    });
+  }
+  
+  itemCheckboxes.forEach(cb => {
+    cb.addEventListener('change', function() {
+      // Update select all checkbox
+      if (selectAllCheckbox) {
+        const allChecked = Array.from(itemCheckboxes).every(c => c.checked);
+        selectAllCheckbox.checked = allChecked;
+      }
+      updateRemoveSelectedButton();
+    });
+  });
+  
+  if (removeSelectedBtn) {
+    removeSelectedBtn.addEventListener('click', async function() {
+      const selected = Array.from(itemCheckboxes)
+        .filter(cb => cb.checked)
+        .map(cb => cb.dataset.sku);
+      
+      if (selected.length === 0) return;
+      
+      if (!confirm(`Bạn có chắc chắn muốn xóa ${selected.length} sản phẩm khỏi giỏ hàng?`)) {
+        return;
+      }
+      
+      // Remove all selected items
+      for (const sku of selected) {
+        const row = document.getElementById(`cart-item-${sku}`);
+        if (row) {
+          row.classList.add('removing');
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          // Remove via API
+          await fetch('{{ url_for("customer.cart_remove") }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: `sku=${encodeURIComponent(sku)}`
+          });
+          
+          row.remove();
+        }
+      }
+      
+      // Update total
+      updateTotalAmount();
+      updateRemoveSelectedButton();
+      
+      // Check if cart is empty
+      const tbody = document.querySelector('tbody');
+      if (tbody && tbody.children.length === 0) {
+        location.reload(); // Reload to show empty state
+      }
+    });
+  }
+  
+  // ==========================================
+  // Remove Single Item
+  // ==========================================
+  const removeButtons = document.querySelectorAll('.btn-remove-item');
+  
+  removeButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      const sku = this.getAttribute('data-sku');
+      const name = this.getAttribute('data-name') || 'Sản phẩm';
+      const row = document.getElementById(`cart-item-${sku}`);
+      
+      // Confirm dialog
+      if (!confirm(`Bạn có chắc chắn muốn xóa "${name}" khỏi giỏ hàng?`)) {
+        return;
+      }
+      
+      // Disable button during request
+      this.disabled = true;
+      this.innerHTML = '<i class="bi bi-hourglass-split"></i>';
+      
+      // Add removing animation class
+      if (row) {
+        row.classList.add('removing');
+      }
+      
+      // Send delete request
+      fetch(`{{ url_for('customer.cart_remove') }}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: `sku=${encodeURIComponent(sku)}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Wait for animation to complete
+          setTimeout(() => {
+            if (row) {
+              // Get item amount before removing
+              const amountCell = row.querySelector('.amount-cell');
+              const itemAmount = amountCell ? parseFloat(amountCell.textContent.replace(/[^\d]/g, '')) : 0;
+              
+              row.remove();
+              
+              // Check if cart is empty
+              const tbody = row.parentElement;
+              if (tbody && tbody.children.length === 0) {
+                // Show empty state without reloading
+                const cartCard = document.querySelector('.cart-card');
+                const deliveryForm = document.querySelector('.delivery-form');
+                const warningAlert = document.querySelector('.alert-warning');
+                
+                // Hide cart card, form, and warning alert
+                [cartCard, deliveryForm, warningAlert].forEach(el => {
+                  if (el) {
+                    el.style.transition = 'opacity 0.3s, transform 0.3s';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(-20px)';
+                  }
+                });
+                
+                // Show empty state after animation
+                setTimeout(() => {
+                  if (cartCard) cartCard.remove();
+                  if (deliveryForm) deliveryForm.remove();
+                  if (warningAlert) warningAlert.remove();
+                  
+                  // Create empty state
+                  const emptyState = document.createElement('div');
+                  emptyState.className = 'empty-state-card';
+                  emptyState.innerHTML = `
+                    <i class="bi bi-cart-x"></i>
+                    <h5>Giỏ hàng trống</h5>
+                    <p>Chưa có sản phẩm trong giỏ hàng của bạn.</p>
+                    <a href="{{ url_for('customer.catalog') }}" class="btn btn-primary">
+                      <i class="bi bi-bag-fill me-2"></i>Tiếp tục mua sắm
+                    </a>
+                  `;
+                  emptyState.style.animation = 'fadeInUp 0.6s ease';
+                  
+                  // Insert after page header
+                  const pageHeader = document.querySelector('.page-header');
+                  if (pageHeader && pageHeader.nextSibling) {
+                    pageHeader.parentNode.insertBefore(emptyState, pageHeader.nextSibling);
+                  } else if (pageHeader) {
+                    pageHeader.parentNode.appendChild(emptyState);
+                  }
+                }, 300);
+              } else {
+                // Update total amount
+                updateTotalAmount();
+                
+                // Update page header if exists
+                const pageHeader = document.querySelector('.page-header h3');
+                if (pageHeader) {
+                  // Optional: update header with item count
+                  const itemCount = tbody.children.length;
+                  // You can add item count display here if needed
+                }
+                
+                // Show success message
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+                alert.style.zIndex = '9999';
+                alert.style.maxWidth = '500px';
+                alert.innerHTML = `
+                  <i class="bi bi-check-circle me-2"></i>Đã xóa "${name}" khỏi giỏ hàng
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                // Auto remove alert after 3 seconds
+                setTimeout(() => {
+                  alert.classList.remove('show');
+                  setTimeout(() => alert.remove(), 300);
+                }, 3000);
+              }
+            }
+          }, 300);
+        } else {
+          // Remove animation class
+          if (row) {
+            row.classList.remove('removing');
+          }
+          
+          alert('Lỗi: ' + (data.error || 'Không thể xóa sản phẩm'));
+          this.disabled = false;
+          this.innerHTML = '<i class="bi bi-trash3"></i>';
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        // Remove animation class
+        if (row) {
+          row.classList.remove('removing');
+        }
+        
+        alert('Lỗi khi xóa sản phẩm. Vui lòng thử lại.');
+        this.disabled = false;
+        this.innerHTML = '<i class="bi bi-trash3"></i>';
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

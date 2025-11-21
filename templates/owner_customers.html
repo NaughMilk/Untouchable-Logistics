@@ -1,0 +1,434 @@
+{% extends "owner_base.html" %}
+{% block extra_head %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Modern Header */
+  .page-header-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .page-header-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  .page-header-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .page-header-content h3 {
+    color: white;
+    font-weight: 900;
+    font-size: 2rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-header-content p {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.05rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  /* Search form styling */
+  .search-form-wrapper {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .search-form {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  
+  .search-input {
+    background: rgba(255,255,255,0.95);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    color: #0f172a;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .search-input:focus {
+    outline: none;
+    border-color: rgba(255,255,255,0.6);
+    background: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+  
+  .search-input::placeholder {
+    color: #64748b;
+  }
+  
+  .btn-search {
+    background: rgba(255,255,255,0.95);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: #667eea;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  
+  .btn-search:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    color: #764ba2;
+  }
+  
+  .btn-search i {
+    font-size: 1.1rem;
+  }
+  
+  /* Customers card */
+  .customers-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .customers-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  
+  .customers-card .card-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    padding: 1.5rem;
+  }
+  
+  .customers-card .card-header h5 {
+    color: white;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  
+  .customers-card .card-header i {
+    font-size: 1.5rem;
+  }
+  
+  /* Table styling */
+  .customers-card .table {
+    margin: 0;
+  }
+  
+  .customers-card thead th {
+    background: rgba(14, 165, 233, 0.05);
+    border-bottom: 3px solid #0ea5e9;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    padding: 1rem 1.5rem;
+  }
+  
+  .customers-card tbody td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.05);
+  }
+  
+  .customers-card tbody tr {
+    transition: all 0.3s ease;
+  }
+  
+  .customers-card tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(255,255,255,1));
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+  }
+  
+  .customers-card tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .customer-id {
+    font-weight: 700;
+    color: #0ea5e9;
+    font-size: 0.95rem;
+  }
+  
+  .username-cell {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 1rem;
+  }
+  
+  .fullname-cell {
+    color: #475569;
+    font-weight: 600;
+  }
+  
+  .phone-cell {
+    color: #64748b;
+    font-weight: 500;
+  }
+  
+  .address-cell {
+    color: #475569;
+    font-size: 0.9rem;
+    max-width: 360px;
+  }
+  
+  .date-cell {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .btn-view {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 0.5rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+  }
+  
+  .btn-view:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+  }
+  
+  /* Empty state */
+  .empty-state-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 4rem 2rem;
+    text-align: center;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .empty-state-card i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .empty-state-card h5 {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .empty-state-card p {
+    color: #94a3b8;
+    font-size: 1rem;
+  }
+  
+  /* Dark mode styles */
+  [data-theme="dark"] .customers-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  }
+  
+  [data-theme="dark"] .customers-card thead th {
+    background: rgba(14, 165, 233, 0.1);
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .customers-card tbody tr {
+    background-color: rgba(30, 41, 59, 0.5);
+  }
+  
+  [data-theme="dark"] .customers-card tbody tr:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(30, 41, 59, 0.9));
+  }
+  
+  [data-theme="dark"] .username-cell {
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .fullname-cell,
+  [data-theme="dark"] .address-cell {
+    color: #cbd5e1;
+  }
+  
+  [data-theme="dark"] .phone-cell,
+  [data-theme="dark"] .date-cell {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .search-input {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .search-input:focus {
+    background: rgba(30, 41, 59, 1);
+    border-color: rgba(255,255,255,0.2);
+  }
+  
+  [data-theme="dark"] .btn-search {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255,255,255,0.1);
+    color: #cbd5e1;
+  }
+  
+  [data-theme="dark"] .btn-search:hover {
+    background: rgba(30, 41, 59, 1);
+    color: #e2e8f0;
+  }
+  
+  [data-theme="dark"] .empty-state-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  }
+  
+  [data-theme="dark"] .empty-state-card h5 {
+    color: #94a3b8;
+  }
+  
+  [data-theme="dark"] .empty-state-card p {
+    color: #64748b;
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-header-wrapper">
+  <div class="page-header-content d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h3><i class="bi bi-people-fill me-2"></i>Khách hàng</h3>
+      <p class="mb-0">Quản lý và xem thông tin khách hàng</p>
+    </div>
+    <div class="search-form-wrapper">
+      <form class="search-form" method="get">
+        <input 
+          name="q" 
+          class="search-input" 
+          placeholder="Tìm theo ID, username, Họ tên, SĐT..." 
+          value="{{ q or '' }}"
+        >
+        <button type="submit" class="btn-search">
+          <i class="bi bi-search"></i> Tìm kiếm
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if rows %}
+<div class="customers-card card">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-table me-2"></i>Danh sách khách hàng</h5>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width:72px">ID</th>
+            <th>Username</th>
+            <th>Họ tên</th>
+            <th>SĐT</th>
+            <th>Địa chỉ</th>
+            <th style="width:160px">Ngày tạo</th>
+            <th style="width:120px"></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for c in rows %}
+          <tr>
+            <td class="customer-id">{{ c.id }}</td>
+            <td class="username-cell">{{ c.username }}</td>
+            <td class="fullname-cell">{{ c.full_name or '—' }}</td>
+            <td class="phone-cell">{{ c.phone or '—' }}</td>
+            <td class="address-cell text-truncate" style="max-width: 360px;">
+              {{ c.address_line }}
+              {% if c.ward %}, {{ c.ward }}{% endif %}
+              {% if c.district %}, {{ c.district }}{% endif %}
+              {% if c.province %}, {{ c.province }}{% endif %}
+            </td>
+            <td class="date-cell">{{ c.created_at }}</td>
+            <td class="text-end">
+              <a class="btn btn-view" href="{{ url_for('owner.customer_detail', cid=c.id) }}">
+                <i class="bi bi-eye me-1"></i>Xem
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="empty-state-card">
+  <i class="bi bi-people"></i>
+  <h5>Chưa có khách hàng</h5>
+  <p>Hiện tại chưa có khách hàng nào trong hệ thống.</p>
+</div>
+{% endif %}
+
+{% endblock %}

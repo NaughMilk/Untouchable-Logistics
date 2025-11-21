@@ -1,0 +1,871 @@
+{% extends "customer_base.html" %}
+{% block content %}
+
+<style>
+  /* Đẹp hơn cho trang orders */
+  .orders-page {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  h5 {
+    color: var(--text-primary);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid #16a34a;
+    display: inline-block;
+    padding-right: 2rem;
+  }
+  
+  /* Ẩn scrollbar khi hover */
+  .table-responsive {
+    border-radius: 16px;
+    overflow-x: auto;
+    overflow-y: visible;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background: var(--card-bg);
+    position: relative;
+  }
+  
+  .table-responsive > table {
+    overflow: visible;
+  }
+  
+  /* Đảm bảo table không clip content */
+  .table-responsive table {
+    overflow: visible !important;
+  }
+  
+  /* Ẩn scrollbar nhưng vẫn scroll được */
+  .table-responsive::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .table-responsive:hover::-webkit-scrollbar-thumb {
+    background: #16a34a;
+  }
+  
+  /* Table styling đẹp hơn */
+  .table {
+    margin-bottom: 0;
+    color: var(--text-primary);
+  }
+  
+  .table thead {
+    background: linear-gradient(135deg, #0d6efd, #17a2b8);
+    color: white;
+  }
+  
+  .table thead th {
+    border: none;
+    padding: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .table tbody td {
+    padding: 1.25rem;
+    vertical-align: middle;
+    border-color: var(--border-color);
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+  }
+  
+  .table tbody td strong {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  
+  .table tbody td .text-primary {
+    font-weight: 700;
+  }
+  
+  /* Đảm bảo cột chi tiết có z-index cao hơn */
+  .table tbody td:last-child {
+    position: relative;
+    z-index: 50;
+  }
+  
+  /* Đảm bảo tbody và tr không tạo stacking context */
+  .table tbody {
+    position: relative;
+  }
+  
+  .table-hover tbody tr {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    position: relative;
+  }
+  
+  /* Khi hover vào dropdown, tr có z-index cao hơn */
+  .table-hover tbody tr:has(.order-details-dropdown:hover) {
+    z-index: 200;
+  }
+  
+  .table-hover tbody tr:hover {
+    background: linear-gradient(90deg, rgba(22,163,74,0.08), transparent);
+    border-left-color: #16a34a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  
+  /* Add info icon */
+  .order-row::after {
+    content: 'ℹ️';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .order-row:hover::after {
+    opacity: 0.3;
+  }
+  
+  .table-hover tbody tr:hover td {
+    padding-left: 1.75rem;
+  }
+  
+  /* Badge styling đẹp hơn */
+  .badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .badge.bg-info {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+    box-shadow: 0 2px 8px rgba(14,165,233,0.3);
+  }
+  
+  .badge.bg-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+    box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+  }
+  
+  .badge.bg-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.3);
+  }
+  
+  /* Button styling */
+  .btn-outline-danger {
+    border-radius: 20px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-outline-danger::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-outline-danger:hover::before {
+    left: 100%;
+  }
+  
+  .btn-outline-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+  }
+  
+  /* Empty state */
+  .empty-orders {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .empty-orders i {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Ẩn scrollbar trong table-responsive */
+  .table-responsive::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 3px;
+  }
+  
+  .table-responsive:hover::-webkit-scrollbar-thumb {
+    background: rgba(22, 163, 74, 0.3);
+  }
+  
+  /* Modal styling đẹp hơn */
+  .modal-content {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+  
+  .modal-header {
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+    color: var(--text-primary);
+  }
+  
+  .modal-body h6 {
+    color: var(--text-primary);
+  }
+  
+  .modal-body strong {
+    color: var(--text-primary);
+  }
+  
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .modal-title {
+    font-weight: 700;
+    color: white;
+  }
+  
+  /* Styling cho border-danger trong modal */
+  .border-danger.rounded.p-3 {
+    background: var(--card-bg);
+    border: 2px solid #ef4444 !important;
+    color: var(--text-primary);
+  }
+  
+  .border-danger.rounded.p-3 i {
+    color: #ef4444;
+  }
+  
+  .border-danger.rounded.p-3 strong {
+    color: var(--text-primary);
+  }
+  
+  /* Alert styling trong modal */
+  .alert-danger {
+    border: none;
+    background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(239,68,68,0.05));
+    border-left: 4px solid #ef4444;
+    border-radius: 12px;
+    color: var(--text-primary) !important;
+  }
+  
+  .alert-danger strong {
+    color: var(--text-primary) !important;
+  }
+  
+  .alert-info {
+    border: none;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(14,165,233,0.05));
+    border-left: 4px solid #0ea5e9;
+    border-radius: 12px;
+    color: var(--text-primary) !important;
+  }
+  
+  .alert-info strong {
+    color: var(--text-primary) !important;
+  }
+  
+  .border-danger {
+    background: var(--card-bg);
+    border-radius: 12px;
+  }
+  
+  /* Text color cho modal */
+  .modal-body p {
+    color: var(--text-primary);
+  }
+  
+  .modal-body .text-danger {
+    color: var(--text-primary) !important;
+  }
+  
+  .modal-body .text-muted {
+    color: var(--text-secondary) !important;
+  }
+  
+  /* Dark mode adjustments */
+  [data-theme="dark"] .table thead {
+    background: linear-gradient(135deg, #1e40af, #0891b2);
+  }
+  
+  [data-theme="dark"] .empty-orders a {
+    color: #60a5fa;
+    text-decoration: underline;
+  }
+  
+  [data-theme="dark"] .empty-orders a:hover {
+    color: #93c5fd;
+  }
+  
+  /* Dropdown chi tiết đơn hàng */
+  .order-details-dropdown {
+    position: relative;
+    display: inline-block;
+    z-index: 100;
+  }
+  
+  .order-details-btn {
+    background: none;
+    border: none;
+    color: #0ea5e9;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .order-details-btn:hover {
+    background: rgba(14, 165, 233, 0.15);
+    transform: scale(1.15) rotate(5deg);
+    color: #0284c7;
+  }
+  
+  .order-details-content {
+    display: none;
+    position: fixed;
+    background: var(--card-bg);
+    min-width: 400px;
+    max-width: 550px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25), 0 0 20px rgba(14, 165, 233, 0.1);
+    border-radius: 16px;
+    z-index: 10000 !important;
+    padding: 1.5rem;
+    animation: dropdownSlideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid #0ea5e9;
+    pointer-events: all;
+    transform-origin: top right;
+  }
+  
+  @keyframes dropdownSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  /* Thêm class cho trạng thái hiển thị */
+  .order-details-content.show {
+    display: block;
+  }
+  
+  .order-details-header {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    padding: 1rem 1.25rem;
+    margin: -1.5rem -1.5rem 1.25rem -1.5rem;
+    border-radius: 14px 14px 0 0;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  .order-details-items {
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  
+  .order-details-items::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .order-details-items::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+  }
+  
+  .order-details-items::-webkit-scrollbar-thumb {
+    background: #0ea5e9;
+    border-radius: 10px;
+  }
+  
+  .order-details-items::-webkit-scrollbar-thumb:hover {
+    background: #0284c7;
+  }
+  
+  .order-details-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+  }
+  
+  .order-details-item:hover {
+    background: rgba(14, 165, 233, 0.05);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    border-radius: 8px;
+  }
+  
+  .order-details-item:last-child {
+    border-bottom: none;
+  }
+  
+  .order-details-item-left {
+    flex: 1;
+  }
+  
+  .order-details-item-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+  
+  .order-details-item-sku {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .order-details-item-right {
+    text-align: right;
+  }
+  
+  .order-details-item-qty {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .order-details-item-total {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  
+  .order-details-footer {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .order-details-footer-label {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+  }
+  
+  .order-details-footer-total {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #16a34a;
+    text-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+  }
+</style>
+
+<div class="orders-page">
+  <h5><i class="bi bi-receipt-cutoff me-2"></i>Đơn đã gửi</h5>
+  
+  <!-- Search and Filter Section -->
+  {% if orders %}
+  <div class="card shadow-sm mb-4" style="background: linear-gradient(135deg, rgba(13,110,253,0.05), rgba(22,163,74,0.05)); border: none; border-radius: 16px;">
+    <div class="card-body p-3">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-2"><i class="bi bi-search me-2"></i>Tìm kiếm</label>
+          <input type="text" id="searchOrders" class="form-control" placeholder="Tìm theo ID đơn, ngày, trạng thái...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-bold mb-2"><i class="bi bi-funnel me-2"></i>Lọc theo trạng thái</label>
+          <select id="filterStatus" class="form-select">
+            <option value="">Tất cả trạng thái</option>
+            <option value="NEW">Mới</option>
+            <option value="CONFIRMED">Đã duyệt</option>
+            <option value="REJECTED">Bị từ chối</option>
+            <option value="PENDING">Đang xử lý</option>
+            <option value="APPROVED">Đã phê duyệt</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-bold mb-2"><i class="bi bi-calendar me-2"></i>Lọc theo ngày</label>
+          <input type="date" id="filterDate" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <button type="button" id="resetFilters" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+          </button>
+        </div>
+      </div>
+      <div class="mt-2">
+        <small class="text-muted">
+          <span id="resultCount">{{ orders|length }}</span> đơn hàng
+        </small>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  
+{% if not orders %}
+  <div class="empty-orders">
+    <i class="bi bi-inbox"></i>
+    <h6 class="mt-3">Chưa có đơn hàng nào</h6>
+    <p class="text-muted">Bạn có thể tạo đơn hàng mới từ <a href="{{ url_for('customer.catalog') }}">catalog sản phẩm</a></p>
+  </div>
+{% else %}
+<div class="table-responsive" style="max-height: 70vh;">
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Thời gian</th>
+        <th>Tổng</th>
+        <th>Trạng thái</th>
+        <th>Chi tiết</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+      <tr class="order-row" 
+          data-order-id="{{ o.id }}"
+          data-status="{{ o.status }}"
+          data-date="{{ o.created_at[:10] }}"
+          data-total="{{ o.total }}">
+        <td><strong>{{ o.id }}</strong></td>
+        <td>{{ o.created_at[:10] }} {{ o.created_at[11:16] }}</td>
+        <td><strong class="text-primary">{{ "{:,}".format(o.total) }}₫</strong></td>
+        <td>
+          {% if o.status == 'NEW' %}
+            <span class="badge bg-info">Mới</span>
+          {% elif o.status == 'CONFIRMED' %}
+            <span class="badge bg-success">Đã duyệt</span>
+          {% elif o.status == 'REJECTED' %}
+            <span class="badge bg-danger">Bị từ chối</span>
+          {% else %}
+            <span class="badge bg-secondary">{{ o.status }}</span>
+          {% endif %}
+        </td>
+        <td>
+          <div class="order-details-dropdown">
+            <button class="order-details-btn" type="button">
+              <i class="bi bi-info-circle"></i>
+            </button>
+            <div class="order-details-content">
+              <div class="order-details-header">
+                <i class="bi bi-box-seam me-2"></i>Chi tiết đơn hàng #{{ o.id }}
+              </div>
+              {% if o.get('lines') %}
+                <div class="order-details-items">
+                  {% for line in o.lines %}
+                  {% set product_name = (sku_lookup.get(line.sku, {})).get('name', line.sku) %}
+                  <div class="order-details-item">
+                    <div class="order-details-item-left">
+                      <div class="order-details-item-name">{{ product_name }}</div>
+                      <div class="order-details-item-sku">
+                        <span><i class="bi bi-upc me-1"></i>SKU: {{ line.sku }}</span>
+                        <span>•</span>
+                        <span>{{ line.qty }} × {{ "{:,}".format(line.price) }}₫</span>
+                      </div>
+                    </div>
+                    <div class="order-details-item-right">
+                      <div class="order-details-item-qty">{{ "{:,}".format(line.qty * line.price) }}₫</div>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="order-details-footer">
+                  <div class="order-details-footer-label">Tổng cộng:</div>
+                  <div class="order-details-footer-total">{{ "{:,}".format(o.total) }}₫</div>
+                </div>
+              {% else %}
+                <div class="text-center text-muted py-3">
+                  <i class="bi bi-info-circle me-2"></i>Không có thông tin chi tiết
+                </div>
+              {% endif %}
+              {% if o.get('window') %}
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(14, 165, 233, 0.1); border-radius: 8px; border-left: 3px solid #0ea5e9; font-size: 0.85rem; color: var(--text-secondary);">
+                  <i class="bi bi-calendar-range me-2"></i>Cửa sổ giao: {{ o.window.min }}-{{ o.window.max }} ngày
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </td>
+      </tr>
+      
+      {% if o.status == 'REJECTED' %}
+      <!-- Modal hiển thị lý do từ chối -->
+      <div class="modal fade" id="rejectDetail{{ loop.index }}" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+              <h5 class="modal-title">
+                <i class="bi bi-x-circle me-2"></i>Đơn hàng bị từ chối
+              </h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+                <div>
+                  <strong>Đơn hàng #{{ o.id }} đã bị từ chối</strong>
+                  <div class="mt-2">Tổng tiền: <strong>{{ "{:,}".format(o.total) }}₫</strong></div>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <h6 class="text-danger mb-2"><i class="bi bi-info-circle me-2"></i>Lý do từ chối:</h6>
+                <div class="border border-danger rounded p-3 bg-light">
+                  <p class="mb-0">
+                    {% if o.get('reject_reason') %}
+                      <i class="bi bi-arrow-right-circle text-danger me-2"></i>
+                      <strong>{{ o.reject_reason }}</strong>
+                    {% else %}
+                      <i class="bi bi-dash-circle text-muted me-2"></i>
+                      <span class="text-muted">Không có lý do cụ thể</span>
+                    {% endif %}
+                  </p>
+                </div>
+              </div>
+              
+              <div class="alert alert-info">
+                <i class="bi bi-lightbulb me-2"></i>
+                <strong>Lưu ý:</strong> Vui lòng liên hệ với chúng tôi nếu bạn cần giải đáp thêm về lý do từ chối này.
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+              <a href="{{ url_for('landing') }}" class="btn btn-primary">
+                <i class="bi bi-cart-plus me-1"></i> Đặt đơn mới
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ==========================================
+  // Search and Filter Functionality
+  // ==========================================
+  const searchInput = document.getElementById('searchOrders');
+  const filterStatus = document.getElementById('filterStatus');
+  const filterDate = document.getElementById('filterDate');
+  const resetBtn = document.getElementById('resetFilters');
+  const resultCount = document.getElementById('resultCount');
+  const orderRows = document.querySelectorAll('.order-row');
+  
+  function filterOrders() {
+    const searchTerm = (searchInput?.value || '').toLowerCase();
+    const statusFilter = filterStatus?.value || '';
+    const dateFilter = filterDate?.value || '';
+    
+    let visibleCount = 0;
+    
+    orderRows.forEach(row => {
+      const orderId = (row.dataset.orderId || '').toLowerCase();
+      const status = row.dataset.status || '';
+      const date = row.dataset.date || '';
+      const total = row.dataset.total || '';
+      
+      // Search filter
+      const matchesSearch = !searchTerm || 
+        orderId.includes(searchTerm) ||
+        status.toLowerCase().includes(searchTerm) ||
+        date.includes(searchTerm) ||
+        total.includes(searchTerm);
+      
+      // Status filter
+      const matchesStatus = !statusFilter || status === statusFilter;
+      
+      // Date filter
+      const matchesDate = !dateFilter || date === dateFilter;
+      
+      // Show/hide row
+      if (matchesSearch && matchesStatus && matchesDate) {
+        row.style.display = '';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+    
+    // Update result count
+    if (resultCount) {
+      resultCount.textContent = visibleCount;
+    }
+    
+    // Show empty state if no results
+    const tbody = document.querySelector('tbody');
+    const emptyState = document.querySelector('.empty-orders');
+    if (visibleCount === 0 && tbody && !emptyState) {
+      const emptyRow = document.createElement('tr');
+      emptyRow.className = 'empty-orders-row';
+      emptyRow.innerHTML = `
+        <td colspan="5" class="text-center py-5">
+          <i class="bi bi-search" style="font-size: 3rem; color: var(--text-secondary); opacity: 0.3;"></i>
+          <h6 class="mt-3 text-muted">Không tìm thấy đơn hàng nào</h6>
+          <p class="text-muted">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+        </td>
+      `;
+      tbody.appendChild(emptyRow);
+    } else if (visibleCount > 0) {
+      const emptyRow = document.querySelector('.empty-orders-row');
+      if (emptyRow) {
+        emptyRow.remove();
+      }
+    }
+  }
+  
+  function resetFilters() {
+    if (searchInput) searchInput.value = '';
+    if (filterStatus) filterStatus.value = '';
+    if (filterDate) filterDate.value = '';
+    filterOrders();
+  }
+  
+  // Event listeners
+  if (searchInput) {
+    searchInput.addEventListener('input', filterOrders);
+  }
+  if (filterStatus) {
+    filterStatus.addEventListener('change', filterOrders);
+  }
+  if (filterDate) {
+    filterDate.addEventListener('change', filterOrders);
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetFilters);
+  }
+  
+  // ==========================================
+  // Order Details Dropdown
+  // ==========================================
+  const dropdowns = document.querySelectorAll('.order-details-dropdown');
+  
+  dropdowns.forEach(dropdown => {
+    const btn = dropdown.querySelector('.order-details-btn');
+    const content = dropdown.querySelector('.order-details-content');
+    
+    function positionDropdown() {
+      const rect = btn.getBoundingClientRect();
+      
+      // Position dropdown bên dưới và căn bên phải với nút
+      content.style.top = (rect.bottom + 10) + 'px';
+      content.style.right = (window.innerWidth - rect.right) + 'px';
+    }
+    
+    // Click để toggle dropdown
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      
+      // Đóng các dropdown khác
+      dropdowns.forEach(d => {
+        if (d !== dropdown) {
+          d.querySelector('.order-details-content').classList.remove('show');
+        }
+      });
+      
+      // Toggle dropdown hiện tại
+      if (content.classList.contains('show')) {
+        content.classList.remove('show');
+      } else {
+        positionDropdown();
+        content.classList.add('show');
+      }
+    });
+    
+    // Đóng khi click ra ngoài
+    document.addEventListener('click', function(e) {
+      if (!dropdown.contains(e.target)) {
+        content.classList.remove('show');
+      }
+    });
+    
+    // Reposition khi scroll nếu dropdown đang hiển thị
+    window.addEventListener('scroll', function() {
+      if (content.classList.contains('show')) {
+        positionDropdown();
+      }
+    });
+  });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{
+  "owner": [
+    {
+      "id": "N251106224414",
+      "title": "Đơn hàng mới #6B96F754",
+      "body": "Khách hàng Lương Mai Ngọc Lan (alice) đã tạo đơn hàng #6B96F754 với tổng giá trị 10,648,000 VNĐ. Vui lòng xem và xử lý.",
+      "created_at": "2025-11-06T22:44:14",
+      "read": true
+    },
+    {
+      "id": "bcd138a011",
+      "type": "order_new",
+      "order_id": "6B96F754",
+      "customer": "alice",
+      "created_at": "2025-11-06T22:44:14",
+      "title": "Đơn hàng mới #6B96F754",
+      "message": "Khách alice vừa gửi đơn #6B96F754. Yêu cầu giao trong 1–5 ngày. Ngày giao dự kiến: 2025-11-07",
+      "read": true
+    },
+    {
+      "id": "N251106224432",
+      "title": "Đơn hàng mới #24A32B33",
+      "body": "Khách hàng Lương Mai Ngọc Lan (alice) đã tạo đơn hàng #24A32B33 với tổng giá trị 7,345,000 VNĐ. Vui lòng xem và xử lý.",
+      "created_at": "2025-11-06T22:44:32",
+      "read": true
+    },
+    {
+      "id": "bddaead87f",
+      "type": "order_new",
+      "order_id": "24A32B33",
+      "customer": "alice",
+      "created_at": "2025-11-06T22:44:32",
+      "title": "Đơn hàng mới #24A32B33",
+      "message": "Khách alice vừa gửi đơn #24A32B33. Yêu cầu giao trong 1–5 ngày. Ngày giao dự kiến: 2025-11-08",
+      "read": true
+    },
+    {
+      "id": "N251106224501",
+      "title": "Đơn hàng mới #0F9BE782",
+      "body": "Khách hàng Lương Mai Ngọc Lan (alice) đã tạo đơn hàng #0F9BE782 với tổng giá trị 21,949,000 VNĐ. Vui lòng xem và xử lý.",
+      "created_at": "2025-11-06T22:45:01",
+      "read": true
+    },
+    {
+      "id": "1b979ae736",
+      "type": "order_new",
+      "order_id": "0F9BE782",
+      "customer": "alice",
+      "created_at": "2025-11-06T22:45:01",
+      "title": "Đơn hàng mới #0F9BE782",
+      "message": "Khách alice vừa gửi đơn #0F9BE782. Yêu cầu giao trong 1–5 ngày. Ngày giao dự kiến: 2025-12-11 (Ngoài khoảng mong muốn)",
+      "read": true
+    },
+    {
+      "id": "N251106224521",
+      "title": "Đơn hàng mới #5FFCA05E",
+      "body": "Khách hàng Lương Mai Ngọc Lan (alice) đã tạo đơn hàng #5FFCA05E với tổng giá trị 13,661,000 VNĐ. Vui lòng xem và xử lý.",
+      "created_at": "2025-11-06T22:45:21",
+      "read": true
+    },
+    {
+      "id": "57a759aeb4",
+      "type": "order_new",
+      "order_id": "5FFCA05E",
+      "customer": "alice",
+      "created_at": "2025-11-06T22:45:21",
+      "title": "Đơn hàng mới #5FFCA05E",
+      "message": "Khách alice vừa gửi đơn #5FFCA05E. Yêu cầu giao trong 1–5 ngày. Ngày giao dự kiến: 2025-12-11 (Ngoài khoảng mong muốn)",
+      "read": true
+    }
+  ],
+  "customer": {
+    "alice": [
+      {
+        "id": "N251106224816",
+        "type": "order_rejected",
+        "title": "Đơn hàng #6B96F754 đã bị từ chối",
+        "message": "Đơn hàng #6B96F754 của bạn đã bị từ chối. Lý do: Vượt quá khả năng cung cấp",
+        "order_id": "6B96F754",
+        "created_at": "2025-11-06T22:48:16",
+        "read": true
+      },
+      {
+        "id": "N251106224810",
+        "type": "order_rejected",
+        "title": "Đơn hàng #0F9BE782 đã bị từ chối",
+        "message": "Đơn hàng #0F9BE782 của bạn đã bị từ chối. Lý do: Không đáp ứng yêu cầu chất lượng",
+        "order_id": "0F9BE782",
+        "created_at": "2025-11-06T22:48:10",
+        "read": true
+      },
+      {
+        "id": "N251106224753",
+        "type": "order_rejected",
+        "title": "Đơn hàng #5FFCA05E đã bị từ chối",
+        "message": "Đơn hàng #5FFCA05E của bạn đã bị từ chối. Lý do: Hết hàng trong kho",
+        "order_id": "5FFCA05E",
+        "created_at": "2025-11-06T22:47:53",
+        "read": true
+      },
+      {
+        "id": "N251106224747",
+        "type": "order_approved",
+        "title": "Đơn hàng #24A32B33 đã được duyệt",
+        "message": "Đơn hàng #24A32B33 của bạn đã được duyệt và sẽ được giao hàng sớm nhất.",
+        "order_id": "24A32B33",
+        "created_at": "2025-11-06T22:47:47",
+        "read": true
+      }
+    ]
+  }
+}
